@@ -28,18 +28,16 @@ Avvio
 Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, oro per le selezioni.
 
 ### Brani
-- Elenco alfabetico, una riga per brano: titolo, poi "120 · 4/4 · Drop D" in grigio, a destra l'icona della modalità del click.
+- Elenco alfabetico, una riga per brano: titolo, poi "120 · 4/4" in grigio, a destra l'icona della modalità del click.
 - Ricerca in alto, pulsante "+ Brano".
 
 ### Brano (modulo)
 - Titolo.
-- BPM: numero grande con − e +, pulsante "Tap" per batterlo (proposta).
+- BPM: numero grande con − e +, pulsante "Tap" per batterlo.
 - Metro: scelta tra 2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 12/8, altro.
 - Click: tre opzioni affiancate, **Attacco** (2 battute) · **Continuo** · **Nessuno**.
 - **Anteprima:** riquadro sotto BPM, metro e click, con ▶/■ grande e i pallini dei battiti. Suona come nel Live; cambiando BPM o metro mentre suona, il click si aggiorna alla battuta successiva.
-- Tonalità: elenco (Do, Do#, Re… maggiore/minore) con voce libera.
-- Accordatura: elenco (Standard, Mezzo tono sotto, Drop D, Drop C…) con voce libera; eventuale capotasto nella stessa voce.
-- Note: testo libero, consigliate 3–4 righe (nel live si leggono da lontano).
+- Note: testo libero, consigliate 3–4 righe (nel live si leggono da lontano): accordatura, capotasto, suono, cambi di tempo.
 
 ### Scalette
 - Elenco: nome, data e luogo, numero di brani. La più recente in alto.
@@ -53,14 +51,14 @@ Pensato per un telefono su asta o leggio, letto da 1–2 metri. Fondo nero puro 
 |---|---|
 | Crema `#f6eee9` | Brano in corso. |
 | Grigio `#a18e8a` | Brano successivo, etichette. |
-| Oro `#f2c14e` | Attenzione: cambio di accordatura, battito accentato. |
+| Oro `#f2c14e` | Battito accentato, selezioni. |
 | Rosa `#b85b65` | Comandi: Avanti, Click. |
 
 ### Scegli la scaletta
 Elenco delle scalette con caratteri grandi; un tocco apre la vista scaletta.
 
 ### Vista scaletta
-La scaletta di carta, in grande: numero, titolo, BPM e accordatura per ogni brano; i cambi di accordatura in oro; il brano in corso segnato in rosa. Un tocco su un brano apre la vista brano da lì. In alto il nome della scaletta e "Esci" (pressione prolungata).
+La scaletta di carta, in grande: numero, titolo, BPM e metro per ogni brano; il brano in corso segnato in rosa. Un tocco su un brano apre la vista brano da lì. In alto il nome della scaletta e "Esci" (pressione prolungata).
 
 ### Vista brano
 
@@ -70,7 +68,6 @@ La scaletta di carta, in grande: numero, titolo, BPM e accordatura per ogni bran
 │                               │
 │ NERO SU NERO                  │  titolo, ≥ 48 sp
 │ 120 BPM · 4/4                 │  ≥ 40 sp
-│ Mi minore · Drop D            │
 │ ┌───────────────────────────┐ │
 │ │ Parte Franz da solo,      │ │  note, ≥ 22 sp
 │ │ 4 giri. Finale secco.     │ │
@@ -80,8 +77,7 @@ La scaletta di carta, in grande: numero, titolo, BPM e accordatura per ogni bran
 │ │   ▶ CLICK · Attacco ×2    │ │  ≥ 72 dp
 │ └───────────────────────────┘ │
 │ DOPO                          │
-│ Lampi · 140 · Standard        │  ≥ 28 sp
-│ ⚠ Cambio accordatura          │  oro
+│ Lampi · 140                   │  ≥ 28 sp
 │ ┌──────┐ ┌──────────────────┐ │
 │ │  ‹   │ │   AVANTI  ›      │ │  ≥ 72 dp
 │ └──────┘ └──────────────────┘ │

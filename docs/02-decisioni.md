@@ -13,6 +13,10 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Anteprima del metronomo in Modifica.** Nel modulo del brano si ascolta il click con BPM, metro e modalità che si stanno impostando, anche prima di salvare.
 - **2026-12-05 · 6/8 da decidere ascoltando.** Comportamento di partenza: BPM sulla semiminima, click su tutte le crome, accento sulla prima e accento più leggero sulla quarta. La prova tecnica fa ascoltare anche le varianti (semiminima puntata, solo battiti principali); la scelta finale si registra qui.
 - **2026-12-05 · Dati del brano:** titolo, BPM, metro, modalità del click, tonalità, accordatura, note libere. Niente testo e niente struttura del brano per ora.
+- **2026-12-06 · Dati del brano: titolo, BPM, metro, modalità del click, note.** Sostituisce la decisione del 2026-12-05: tonalità e accordatura non ci sono, perché troppo legate alla chitarra. Quello che serve (accordatura, capotasto, suono, strumento) si scrive nelle note. Nel Live niente evidenza del cambio di accordatura.
+- **2026-12-06 · Un solo BPM per brano.** Un cambio di tempo dentro il brano (intro lenta, poi veloce) si scrive nelle note; il BPM è quello su cui serve il click.
+- **2026-12-06 · Niente durata del brano per ora.** Si potrà aggiungere più avanti con una migrazione del database.
+- **2026-12-06 · Tap tempo nel modulo del brano:** si batte il tempo e l'app propone il BPM.
 - **2026-12-05 · "Brano in corso" = il brano che la band sta suonando,** segnato dall'utente avanzando nella scaletta. Il metronomo è indipendente: avviarlo non cambia il brano in corso.
 - **2026-12-05 · Durante il live si mostrano sempre il brano in corso e quello successivo.**
 - **2026-12-05 · Avanzamento nel live:** pulsante grande e swipe.
@@ -39,4 +43,6 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Versione minima: Android 12 (API 31),** il telefono più vecchio disponibile, usato come riserva e per il collaudo.
 - **2026-12-05 · Modulo nativo del metronomo nostro,** Kotlin + C++ su Oboe, non `react-native-audio-api`. Lo scheduler C++ è testato sul Mac.
 - **2026-12-05 · Pacchetto Android provvisorio `com.electriccircus.setlist`,** da confermare prima di distribuire l'app.
+- **2026-12-06 · Navigazione con Expo Router.** Le rotte stanno in `src/app/`; la radice di composizione resta in `src/root/`.
+- **2026-12-06 · Database locale SQLite (`expo-sqlite`)** con migrazioni versionate nel codice (RNF-07).
 - **2026-12-05 · Identità grafica di ec-cash:** solo tema scuro, primario rosa `#b85b65`, oro `#f2c14e` per le selezioni, Open Sans, logo Electric Circus.

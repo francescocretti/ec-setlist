@@ -6,9 +6,9 @@ L'app è sempre in verticale. Ha due modalità: **Modifica** (archivio dei brani
 
 ## Archivio dei brani (Modifica)
 
-**CU-01 · Aggiungere un brano.** A casa o in sala prove. Titolo (obbligatorio), BPM, metro, modalità del metronomo (Attacco, Continuo o nessuno), tonalità, accordatura, note. Esito: il brano è nell'archivio e si può usare in qualunque scaletta.
+**CU-01 · Aggiungere un brano.** A casa o in sala prove. Titolo (obbligatorio), BPM, metro, modalità del metronomo (Attacco, Continuo o nessuno), note (accordatura, capotasto, suono, cambi di tempo: tutto quello che serve ricordare). Esito: il brano è nell'archivio e si può usare in qualunque scaletta.
 
-**CU-02 · Trovare il BPM giusto (proposta).** Mentre si inserisce o si modifica un brano, si batte il tempo con un pulsante ("tap tempo") e l'app propone il BPM. Si prova subito con l'anteprima (CU-02b).
+**CU-02 · Trovare il BPM giusto.** Mentre si inserisce o si modifica un brano, si batte il tempo con un pulsante ("tap tempo") e l'app propone il BPM. Si prova subito con l'anteprima (CU-02b).
 
 **CU-02b · Ascoltare l'anteprima del click.** Nel modulo del brano, dopo aver impostato BPM, metro e modalità, si tocca ▶ e si sente il click esattamente come suonerà nel Live, con l'indicatore dei battiti. Cambiando BPM o metro mentre suona, il click si aggiorna sulla battuta successiva, senza fermarsi. Si ferma con ■, salvando o uscendo dal modulo. Funziona anche prima di salvare.
 
@@ -16,7 +16,7 @@ L'app è sempre in verticale. Ha due modalità: **Modifica** (archivio dei brani
 
 **CU-04 · Eliminare un brano.** Chiede conferma. Se il brano è in qualche scaletta, l'app dice in quante e lo toglie anche da lì.
 
-**CU-05 · Consultare l'archivio.** Elenco dei brani in ordine alfabetico, con BPM, metro e accordatura. Ricerca per titolo.
+**CU-05 · Consultare l'archivio.** Elenco dei brani in ordine alfabetico, con BPM e metro. Ricerca per titolo.
 
 ## Scalette (Modifica)
 
@@ -38,11 +38,11 @@ Il Live ha due viste: la **vista scaletta** (la scaletta completa, come quella d
 
 **CU-12 · Entrare nel Live.** Si passa alla modalità Live e si sceglie la scaletta (oppure "Avvia live" dalla scaletta in Modifica). Si apre la vista scaletta. Da qui in poi lo schermo non si spegne e le barre di sistema sono nascoste, finché non si esce dal Live.
 
-**CU-13 · Leggere la scaletta.** La vista scaletta mostra tutti i brani numerati, a caratteri grandi, con BPM e accordatura; i cambi di accordatura sono evidenziati. Il brano in corso (l'ultimo aperto) è segnato.
+**CU-13 · Leggere la scaletta.** La vista scaletta mostra tutti i brani numerati, a caratteri grandi, con BPM e metro. Il brano in corso (l'ultimo aperto) è segnato.
 
 **CU-14 · Iniziare dal primo brano, o da un altro.** Toccando un brano qualsiasi si apre la vista brano su quel brano: di solito il primo, ma anche un altro se si salta un pezzo o si cambia ordine all'ultimo momento.
 
-**CU-15 · Vedere a che punto si è.** Nella vista brano sono sempre visibili: brano in corso (titolo grande, BPM, metro, tonalità, accordatura, note), brano successivo, posizione ("5 / 14").
+**CU-15 · Vedere a che punto si è.** Nella vista brano sono sempre visibili: brano in corso (titolo grande, BPM, metro, note), brano successivo, posizione ("5 / 14").
 
 **CU-16 · Passare al brano successivo.** Pulsante grande "Avanti" oppure swipe verso sinistra. Il successivo diventa il corrente. Swipe verso destra per tornare al precedente (es. un tocco sbagliato).
 
@@ -53,8 +53,6 @@ Il Live ha due viste: la **vista scaletta** (la scaletta completa, come quella d
 Il click parte solo con il pulsante, mai da solo quando si avanza. Nel live non si regola niente: BPM, metro e modalità sono quelli del brano. Il tempo resta esatto anche dopo molti minuti di continuo (metronomo nativo, senza deriva). Il click esce in cuffia (cablata o Bluetooth) e lo sente solo chi usa l'app. Insieme al suono, un indicatore visivo dei battiti. Se il brano non ha click, il pulsante non c'è.
 
 **CU-18 · Fermare il click e cambiare brano.** Passare a un altro brano o tornare alla scaletta ferma il click (proposta).
-
-**CU-19 · Prepararsi al brano dopo.** Se il brano successivo ha un'accordatura diversa da quella in corso, l'app lo evidenzia (proposta: in oro, "Cambio accordatura: Drop D").
 
 **CU-20 · Tornare alla scaletta.** Dalla vista brano, il pulsante "Scaletta" (in alto) riporta alla vista scaletta, con il brano in corso segnato. Da lì si tocca un altro brano per saltarci.
 

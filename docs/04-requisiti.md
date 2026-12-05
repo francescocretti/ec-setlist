@@ -6,7 +6,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 
 | Entità | Campi | Regole |
 |---|---|---|
-| Brano | id, titolo, bpm, metro, modalità_click, tonalità, accordatura, note, creato_il, modificato_il | Titolo obbligatorio, non vuoto. BPM intero da 30 a 300, facoltativo (senza BPM niente metronomo). Metro come numeratore/denominatore (2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 12/8...), predefinito 4/4. Nel 6/8 il BPM è riferito alla semiminima; di partenza il click suona tutte le crome con accento sulla 1 e accento leggero sulla 4 (da confermare ascoltando). Modalità del click: attacco, continuo o nessuno; predefinita attacco. Tonalità e accordatura facoltative, da elenco con voce libera. Note: testo libero, poche righe. |
+| Brano | id, titolo, bpm, metro, modalità_click, note, creato_il, modificato_il | Titolo obbligatorio, non vuoto. BPM intero da 30 a 300, facoltativo (senza BPM niente metronomo). Metro come numeratore/denominatore (2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 12/8...), predefinito 4/4. Nel 6/8 il BPM è riferito alla semiminima; di partenza il click suona tutte le crome con accento sulla 1 e accento leggero sulla 4 (da confermare ascoltando). Modalità del click: attacco, continuo o nessuno; predefinita attacco. Accordatura, capotasto, suono o cambio di tempo si scrivono nelle note. Note: testo libero, poche righe. |
 | Scaletta | id, nome, data, luogo, elementi, creata_il, modificata_il | Nome obbligatorio. Data e luogo facoltativi. |
 | Elemento di scaletta | posizione, tipo (brano o separatore), id_brano o etichetta | Lo stesso brano può comparire una sola volta per scaletta (proposta). |
 | Stato del live | id_scaletta, posizione_corrente, avviato_il | Salvato a ogni cambio di brano, per riprendere dopo un'interruzione. |
@@ -25,8 +25,8 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 |---|---|---|---|
 | RF-01 | Creare, modificare ed eliminare un brano con i campi del modello. | M | 01, 03, 04 |
 | RF-02 | Eliminando un brano presente in scalette, avvisare con il numero di scalette e toglierlo da tutte dopo conferma. | M | 04 |
-| RF-03 | Elenco alfabetico dei brani con BPM, metro e accordatura; ricerca per titolo. | M | 05 |
-| RF-04 | Tap tempo nel modulo del brano: dalla media degli ultimi 4–8 tocchi propone il BPM. **(proposta)** | S | 02 |
+| RF-03 | Elenco alfabetico dei brani con BPM e metro; ricerca per titolo. | M | 05 |
+| RF-04 | Tap tempo nel modulo del brano: dalla media degli ultimi 4–8 tocchi propone il BPM. | M | 02 |
 | RF-05 | Anteprima del click nel modulo del brano: ▶/■ suona con BPM, metro e modalità correnti, anche non salvati, con lo stesso motore e gli stessi suoni del Live e l'indicatore dei battiti. | M | 02b |
 | RF-06 | Durante l'anteprima, un cambio di BPM o metro si applica dall'inizio della battuta successiva, senza fermare il click e senza scatti. | M | 02b |
 | RF-07 | L'anteprima si ferma salvando, annullando, uscendo dal modulo o mandando l'app in secondo piano. | M | 02b |
@@ -48,13 +48,12 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 |---|---|---|---|
 | RF-20 | Entrare nel Live da una scaletta con almeno un brano. Si apre la vista scaletta. | M | 12 |
 | RF-21 | Schermo sempre acceso e tutto schermo (barre di sistema nascoste) finché il Live è attivo, in entrambe le viste. | M | 12 |
-| RF-22 | Vista scaletta: tutti gli elementi numerati, caratteri grandi, BPM e accordatura, cambi di accordatura evidenziati, brano in corso segnato. | M | 13 |
+| RF-22 | Vista scaletta: tutti gli elementi numerati, caratteri grandi, BPM e metro, brano in corso segnato. | M | 13 |
 | RF-23 | Toccando un brano della vista scaletta si apre la vista brano su quel brano, che diventa il corrente. | M | 14 |
-| RF-24 | Vista brano: brano corrente (titolo, BPM, metro, tonalità, accordatura, note), brano successivo (titolo, BPM, accordatura), posizione "n / totale". | M | 15 |
+| RF-24 | Vista brano: brano corrente (titolo, BPM, metro, note), brano successivo (titolo, BPM), posizione "n / totale". | M | 15 |
 | RF-25 | Vista brano: Avanti con pulsante grande e swipe a sinistra; precedente con swipe a destra. | M | 16 |
 | RF-26 | Vista brano: pulsante "Scaletta" per tornare alla vista scaletta. | M | 20 |
 | RF-27 | All'ultimo brano il successivo è "Fine"; Avanti è disattivato. | M | 21 |
-| RF-28 | Evidenziare il cambio di accordatura tra corrente e successivo. **(proposta)** | S | 19 |
 | RF-29 | Uscire dal Live solo dalla vista scaletta, con conferma o pressione prolungata. Il tasto Indietro di Android: dalla vista brano torna alla scaletta, dalla scaletta chiede conferma per uscire. | M | 22 |
 | RF-2A | Salvare scaletta e brano corrente a ogni cambio e proporre di riprendere il Live alla riapertura. | M | 23 |
 
