@@ -39,7 +39,6 @@ export const BeatDots = ({ accents, beat }: Props): ReactElement => (
       return (
         <View
           // The dots are positional: the index is their identity.
-
           key={index}
           style={[
             styles.dot,
