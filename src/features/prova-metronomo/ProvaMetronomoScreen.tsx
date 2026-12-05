@@ -143,7 +143,13 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
       <View style={styles.bpmRow}>
         {stepButton(-LARGE_BPM_STEP)}
         {stepButton(-SMALL_BPM_STEP)}
-        <Text accessibilityLabel={`${String(bpm)} BPM`} style={styles.bpm}>{bpm}</Text>
+        <Text
+          accessibilityLabel={`${String(bpm)} BPM`}
+          accessibilityLiveRegion="polite"
+          style={styles.bpm}
+        >
+          {bpm}
+        </Text>
         {stepButton(SMALL_BPM_STEP)}
         {stepButton(LARGE_BPM_STEP)}
       </View>

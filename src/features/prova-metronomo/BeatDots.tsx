@@ -65,7 +65,8 @@ const styles = StyleSheet.create({
     height: DOT_SIZE,
     borderRadius: RADIUS_PILL,
     borderWidth: BORDER_THICK,
-    borderColor: COLORS.border,
+    // WCAG 1.4.11: at least 3:1 on the background (COLORS.border is 1.3:1).
+    borderColor: COLORS.muted,
   },
   strong: { borderColor: COLORS.gold },
 })
