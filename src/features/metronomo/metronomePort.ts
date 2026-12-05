@@ -32,8 +32,11 @@ export type MetronomeListener = {
 export type MetronomePort = {
   /** `bars` 0 plays until stopped. Returns false if audio could not start. */
   start: (pattern: ClickPattern, bars: number) => boolean
-  /** Applies a new pattern from the next bar line, without stopping. */
-  update: (pattern: ClickPattern) => void
+  /**
+   * Applies a new pattern from the next bar line, without stopping.
+   * Returns false if the engine refused it: the old pattern keeps playing.
+   */
+  update: (pattern: ClickPattern) => boolean
   stop: () => void
   getStats: () => MetronomeStats
   subscribe: (listener: MetronomeListener) => () => void

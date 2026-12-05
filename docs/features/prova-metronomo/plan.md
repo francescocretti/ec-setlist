@@ -132,6 +132,12 @@ scaffold del progetto con la Foundation adattata a Expo.
   la Foundation vieta i numeri letterali fuori dai file di costanti.
 - La misura dello scarto si azzera solo quando cambia il tempo (ogni evento
   porta il tempo con cui è stato generato), così copre tutto il continuo.
+- Dopo la revisione: `MetronomePort.update` restituisce l'esito; se il motore
+  rifiuta un cambio durante il click, il click si ferma e la schermata lo dice
+  (mai un BPM a schermo diverso da quello che suona). Il modulo Kotlin libera
+  il motore solo dopo che il ciclo di lettura degli eventi è terminato.
+- `.gitignore` ignora solo la cartella `android/` generata alla radice, non
+  i sorgenti di `modules/metronome/android/`.
 
 ## Pull request description
 

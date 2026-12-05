@@ -26,11 +26,11 @@ type FakeMetronome = MetronomePort & {
   emit: () => MetronomeListener
 }
 
-const createFakeMetronome = (startResult = true): FakeMetronome => {
+const createFakeMetronome = (startResult = true, updateResult = true): FakeMetronome => {
   let listener: MetronomeListener | null = null
   return {
     start: jest.fn(() => startResult),
-    update: jest.fn(),
+    update: jest.fn(() => updateResult),
     stop: jest.fn(),
     getStats: () => STATS,
     subscribe: (next) => {
@@ -82,6 +82,41 @@ describe('ProvaMetronomoScreen', () => {
 
     expect(metronome.update).toHaveBeenCalledWith({ pulsesPerMinute: 125, accents: [2, 0, 0, 0] })
     expect(metronome.start).toHaveBeenCalledTimes(1)
+  })
+
+  it('sends a metre change while playing as an update, without restarting', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await press('Avvia il click')
+    await fireEvent.press(screen.getByRole('radio', { name: '3/4' }))
+
+    expect(metronome.update).toHaveBeenCalledWith({ pulsesPerMinute: 120, accents: [2, 0, 0] })
+    expect(metronome.start).toHaveBeenCalledTimes(1)
+  })
+
+  it('restarts with the new bars when the mode changes while playing', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await press('Avvia il click')
+    await fireEvent.press(screen.getByRole('radio', { name: 'Continuo' }))
+
+    expect(metronome.start).toHaveBeenCalledTimes(2)
+    expect(metronome.start).toHaveBeenLastCalledWith(expect.anything(), 0)
+    expect(metronome.update).not.toHaveBeenCalled()
+  })
+
+  it('stops and says so when the engine refuses a change while playing', async () => {
+    const metronome = createFakeMetronome(true, false)
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await press('Avvia il click')
+    await press('Aumenta di 5 BPM')
+
+    expect(metronome.stop).toHaveBeenCalled()
+    expect(screen.getByText(/cambio non è stato applicato/)).toBeOnTheScreen()
+    expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
   })
 
   it('offers the 6/8 variants and plays every eighth by default', async () => {

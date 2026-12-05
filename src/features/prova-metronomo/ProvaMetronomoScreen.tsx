@@ -74,6 +74,7 @@ const clampBpm = (bpm: number): number => Math.min(MAX_BPM, Math.max(MIN_BPM, bp
 const STATUS_MESSAGES = {
   interrupted: 'Uscita audio persa (cuffia scollegata?): click fermato.',
   failed: 'Non riesco ad avviare l\'audio del telefono.',
+  rejected: 'Il cambio non è stato applicato: click fermato. Premi di nuovo CLICK.',
 } as const
 
 /** Technical test of the native metronome (docs/features/prova-metronomo). */
@@ -131,9 +132,9 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
     </Pressable>
   )
 
-  const message = session.status === 'interrupted' || session.status === 'failed'
-    ? STATUS_MESSAGES[session.status]
-    : null
+  const message = session.status === 'idle' || session.status === 'playing'
+    ? null
+    : STATUS_MESSAGES[session.status]
 
   return (
     <ScrollView contentContainerStyle={styles.content} style={styles.screen}>

@@ -5,9 +5,7 @@ import type { MetronomePort } from '../../features/metronomo/metronomePort'
 /** STRUCT-PORT-001: the metronome port on the native Oboe engine. */
 export const createNativeMetronome = (): MetronomePort => ({
   start: (pattern, bars) => Metronome.start(pattern.pulsesPerMinute, pattern.accents, bars),
-  update: (pattern) => {
-    Metronome.update(pattern.pulsesPerMinute, pattern.accents)
-  },
+  update: (pattern) => Metronome.update(pattern.pulsesPerMinute, pattern.accents),
   stop: () => {
     Metronome.stop()
   },

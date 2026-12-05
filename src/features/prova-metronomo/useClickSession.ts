@@ -3,7 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { BeatEvent, MetronomePort } from '../metronomo/metronomePort'
 import type { ClickPattern } from '../metronomo/metronomo.types'
 
-type ClickSessionStatus = 'idle' | 'playing' | 'interrupted' | 'failed'
+/**
+ * `failed`: the audio did not start. `rejected`: a change while playing was
+ * refused, so the click was stopped rather than left on the old tempo.
+ */
+type ClickSessionStatus = 'idle' | 'playing' | 'interrupted' | 'failed' | 'rejected'
 
 export type ClickSession = {
   status: ClickSessionStatus
@@ -36,9 +40,14 @@ export const useClickSession = (port: MetronomePort, pattern: ClickPattern): Cli
 
   // RF-06: a change while playing applies from the next bar line.
   useEffect(() => {
-    if (status === 'playing' && sentPattern.current !== pattern) {
-      port.update(pattern)
-      sentPattern.current = pattern
+    if (status !== 'playing' || sentPattern.current === pattern) {
+      return
+    }
+    sentPattern.current = pattern
+    if (!port.update(pattern)) {
+      port.stop()
+      setStatus('rejected')
+      setBeat(null)
     }
   }, [port, pattern, status])
 
