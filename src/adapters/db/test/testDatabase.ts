@@ -9,6 +9,8 @@ const bind = (params: SqlValue[]): SQLInputValue[] => params
 /** The SqlDatabase contract on an in-memory node:sqlite database. */
 export const createTestDatabase = (): SqlDatabase => {
   const db = new DatabaseSync(':memory:')
+  // As on the phone (openDatabase.ts).
+  db.exec('PRAGMA foreign_keys = ON')
   return {
     execAsync: (source) => {
       db.exec(source)

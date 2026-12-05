@@ -16,6 +16,27 @@ export const MIGRATIONS: readonly string[] = [
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL
   )`,
+  // 2: setlists and their items (docs/features/scalette/plan.md).
+  `CREATE TABLE setlists (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+    date TEXT CHECK (date IS NULL OR date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    venue TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE TABLE setlist_items (
+    setlist_id INTEGER NOT NULL REFERENCES setlists (id) ON DELETE CASCADE,
+    position INTEGER NOT NULL CHECK (position >= 0),
+    kind TEXT NOT NULL CHECK (kind IN ('song', 'separator')),
+    song_id INTEGER REFERENCES songs (id) ON DELETE CASCADE,
+    label TEXT,
+    PRIMARY KEY (setlist_id, position),
+    UNIQUE (setlist_id, song_id),
+    CHECK ((kind = 'song' AND song_id IS NOT NULL AND label IS NULL)
+      OR (kind = 'separator' AND song_id IS NULL AND length(trim(label)) > 0))
+  );
+  CREATE INDEX setlist_items_song ON setlist_items (song_id)`,
 ]
 
 type VersionRow = { user_version: number }
