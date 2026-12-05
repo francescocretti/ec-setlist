@@ -144,7 +144,7 @@ describe('ProvaMetronomoScreen', () => {
     await act(() => {
       metronome.emit().onBeat({ bar: 0, pulseInBar: 1, accent: 0, pattern: FOUR_FOUR })
     })
-    expect(screen.getByLabelText('Battito 2 di 4')).toBeOnTheScreen()
+    expect(screen.getByLabelText('Battito 2 di 4, normale')).toBeOnTheScreen()
 
     await act(() => {
       metronome.emit().onEnded()
@@ -164,12 +164,12 @@ describe('ProvaMetronomoScreen', () => {
     await act(() => {
       metronome.emit().onBeat({ bar: 0, pulseInBar: 3, accent: 0, pattern: FOUR_FOUR })
     })
-    expect(screen.getByLabelText('Battito 4 di 4')).toBeOnTheScreen()
+    expect(screen.getByLabelText('Battito 4 di 4, normale')).toBeOnTheScreen()
 
     await act(() => {
       metronome.emit().onBeat({ bar: 1, pulseInBar: 0, accent: 2, pattern: THREE_FOUR })
     })
-    expect(screen.getByLabelText('Battito 1 di 3')).toBeOnTheScreen()
+    expect(screen.getByLabelText('Battito 1 di 3, accento forte')).toBeOnTheScreen()
   })
 
   it('ignores a beat that arrives after Stop', async () => {
@@ -182,7 +182,7 @@ describe('ProvaMetronomoScreen', () => {
       metronome.emit().onBeat({ bar: 0, pulseInBar: 1, accent: 0, pattern: FOUR_FOUR })
     })
 
-    expect(screen.getByLabelText('4 battiti per battuta')).toBeOnTheScreen()
+    expect(screen.getByLabelText('4 battiti per battuta, accento forte su 1')).toBeOnTheScreen()
   })
 
   it('tells the user when the audio output is lost', async () => {
