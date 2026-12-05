@@ -1,5 +1,7 @@
 #include "OboeEngine.h"
 
+#include <android/log.h>
+
 #include <cmath>
 #include <ctime>
 
@@ -8,6 +10,13 @@ namespace metronome {
 namespace {
 constexpr double kNanosPerSecond = 1e9;
 constexpr double kNanosPerMillisecond = 1e6;
+constexpr const char* kLogTag = "Metronome";
+
+// CORE-LOG-001: why the audio failed, for the manual tests on the phone.
+// Only Oboe results are logged: there is no personal data here.
+void logFailure(const char* what, oboe::Result result) {
+  __android_log_print(ANDROID_LOG_ERROR, kLogTag, "%s: %s", what, oboe::convertToText(result));
+}
 }  // namespace
 
 OboeEngine::~OboeEngine() {
@@ -28,7 +37,9 @@ bool OboeEngine::openStream() {
       ->setContentType(oboe::ContentType::Music)
       ->setDataCallback(this)
       ->setErrorCallback(this);
-  if (builder.openStream(stream_) != oboe::Result::OK) {
+  const oboe::Result opened = builder.openStream(stream_);
+  if (opened != oboe::Result::OK) {
+    logFailure("openStream failed", opened);
     stream_.reset();
     return false;
   }
@@ -60,13 +71,17 @@ bool OboeEngine::start(const Pattern& pattern, int32_t bars, int64_t sequence) {
   // On failure the stream is closed, so that a retry starts clean instead of
   // reusing a stream opened but not started, with a start already queued.
   if (!scheduler_->start(pattern, bars, run_, sequence)) {
+    __android_log_print(ANDROID_LOG_ERROR, kLogTag, "scheduler refused the start");
     closeStream();
     return false;
   }
-  if (stream_->getState() != oboe::StreamState::Started
-      && stream_->requestStart() != oboe::Result::OK) {
-    closeStream();
-    return false;
+  if (stream_->getState() != oboe::StreamState::Started) {
+    const oboe::Result started = stream_->requestStart();
+    if (started != oboe::Result::OK) {
+      logFailure("requestStart failed", started);
+      closeStream();
+      return false;
+    }
   }
   return true;
 }
@@ -91,7 +106,8 @@ oboe::DataCallbackResult OboeEngine::onAudioReady(oboe::AudioStream* /*stream*/,
   return oboe::DataCallbackResult::Continue;
 }
 
-void OboeEngine::onErrorAfterClose(oboe::AudioStream* /*stream*/, oboe::Result /*error*/) {
+void OboeEngine::onErrorAfterClose(oboe::AudioStream* /*stream*/, oboe::Result error) {
+  logFailure("stream closed", error);
   // Oboe has already closed the stream; the poll thread reports and cleans up.
   disconnected_.store(true);
 }

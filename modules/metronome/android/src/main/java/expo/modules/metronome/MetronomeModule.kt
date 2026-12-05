@@ -1,5 +1,6 @@
 package expo.modules.metronome
 
+import android.util.Log
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.concurrent.Executors
@@ -11,6 +12,7 @@ private const val ON_BEAT = "onBeat"
 private const val ON_ENDED = "onEnded"
 private const val ON_INTERRUPTED = "onInterrupted"
 private const val ON_ERROR = "onError"
+private const val TAG = "Metronome"
 
 // How often due beats are forwarded to JavaScript. Only the visual indicator
 // depends on it: the sound is scheduled by the audio thread, to the frame.
@@ -96,6 +98,8 @@ class MetronomeModule : Module() {
     try {
       forwardDueEvents()
     } catch (error: Throwable) {
+      // CORE-LOG-001: the cause, for the manual tests on the phone.
+      Log.e(TAG, "poll failed, click stopped", error)
       stopPolling()
       runCatching { NativeEngine.stop(handle) }
       runCatching { sendEvent(ON_ERROR, emptyMap<String, Any>()) }
