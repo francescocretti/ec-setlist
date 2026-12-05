@@ -7,8 +7,8 @@ Scaffold fatto il 2026-12-05 (branch `feat/prova-metronomo`, piano in [features/
 | Area | Scelta proposta | Perché |
 |---|---|---|
 | Piattaforma | Expo SDK 58.1.1, React Native 0.88.1, React 19.3.0, TypeScript 6.0.3 (il massimo accettato da typescript-eslint 8.70), solo Android, minimo API 31 | Decisione del 2026-12-05. Expo gestisce build, permessi e moduli nativi senza toccare Gradle a mano. |
-| Navigazione (dopo) | Expo Router | Una schermata per file, come gli indirizzi di ec-cash. |
-| Dati (dopo) | `expo-sqlite` con migrazioni versionate | Relazioni brano–scaletta, ordinamento, transazioni; nessuna rete. |
+| Navigazione | Expo Router (rotte in `src/app/`) | Una schermata per file, come gli indirizzi di ec-cash. |
+| Dati | `expo-sqlite` con migrazioni versionate (`PRAGMA user_version`) | Relazioni brano–scaletta, ordinamento, transazioni; nessuna rete. |
 | Audio del metronomo | Modulo Expo nostro, `modules/metronome/`: Kotlin + C++ su Oboe 1.11.2 (AAudio). Il C++ genera i click nel flusso audio contando i campioni; JavaScript manda solo comandi e riceve gli eventi dei battiti al momento in cui escono. `react-native-audio-api` scartato: dipendenza più grande per un solo compito. | RNF-02: niente timer JavaScript, niente deriva. |
 | Schermo acceso | `expo-keep-awake` | RF-21. Già usato nella schermata di prova. |
 | Tutto schermo | `expo-status-bar`; `expo-navigation-bar` (dopo) | RF-21. |
@@ -27,17 +27,19 @@ Organizzata per capacità (`STRUCT-FEATURE-001`), con le dipendenze esterne diet
 
 ```
 src/
-  root/                 radice di composizione: collega gli adattatori alle funzioni
-  app/                  rotte di Expo Router, quando arriverà (solo composizione)
+  app/                  rotte di Expo Router (solo composizione)
+  root/                 radice di composizione: apre il database, crea gli adattatori
   features/
-    brani/              archivio, modulo del brano
-    scalette/           elenco, editor
-    live/               scelta, esecuzione, ripresa
-    metronomo/          logica pura (battute, accenti, tap tempo) + porta audio
-    backup/             esporta/importa
-  lib/
-    db/                 porta del database, migrazioni, adattatore SQLite
-    audio/              adattatore del motore audio
+    brani/              modello, tap tempo, ricerca, porta SongRepository, schermate
+    metronomo/          regole dei metri, porta audio, sessione del click, pallini
+    prova-metronomo/    schermata delle misure, raggiungibile da Altro
+    scalette/           elenco, editor (da fare)
+    live/               scelta, esecuzione, ripresa (da fare)
+    backup/             esporta/importa (da fare)
+  adapters/
+    db/                 migrazioni e adattatore SQLite (expo-sqlite solo qui)
+    metronome/          adattatore del modulo nativo
+  ui/                   componenti condivisi (scelte a pulsanti)
   theme/                colori, caratteri, misure (da ec-cash)
 ```
 
