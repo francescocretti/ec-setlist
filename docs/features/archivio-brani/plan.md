@@ -106,6 +106,9 @@ Live. È la base delle scalette e del Live.
    archivio in memoria.
 8. `docs: piano dell'archivio e stack aggiornato` — questo piano,
    `docs/06-stack-e-foundation.md`.
+9. `test: rotte, radice di composizione e errori del modulo` — rotte con
+   `renderRouter` (test in `src/root/`: in `src/app/` sarebbero rotte),
+   `DependenciesProvider`, errori di salvataggio ed eliminazione.
 
 ## Acceptance
 
