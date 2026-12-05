@@ -5,4 +5,11 @@ export default {
   roots: ['<rootDir>/src', '<rootDir>/modules'],
   testPathIgnorePatterns: ['/node_modules/', '/android/'],
   clearMocks: true,
+  // Coverage scope for the premerge diff coverage: the TypeScript source.
+  // The native C++ and Kotlin code is covered by native-tests and by hand.
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    'modules/*/src/**/*.ts',
+    '!**/*.test.{ts,tsx}',
+  ],
 }

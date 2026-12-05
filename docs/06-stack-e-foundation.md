@@ -82,7 +82,7 @@ La Foundation 3.1.0 supporta solo progetti TypeScript web (React+Vite, Fastify, 
 | Regola | Come la applichiamo | Dove |
 |---|---|---|
 | Profilo React+Vite (`REACT-*`) | Sostituito dal profilo `expo` descritto qui: struttura per capacità e test a livelli sì, regole Vite e browser no. | `.engineering-foundation.yml`, `docs/foundation/README.md` |
-| Test con Vitest | Jest + `jest-expo` + Testing Library; in più i test nativi C++. Il comando `test` li esegue tutti. | `package.json` |
+| Test con Vitest | Jest + `jest-expo` + Testing Library; in più i test nativi C++. Il comando `test` li esegue tutti e traduce le opzioni di copertura di Vitest che `premerge` gli passa in quelle di Jest. | `package.json`, `scripts/test.mjs`, `jest.config.js` |
 | `A11Y-TEST-AXE-001` | Eccezione: niente DOM, niente axe. Compensata da test per ruolo ed etichetta e da Accessibility Scanner e TalkBack prima di ogni versione. | `docs/exceptions.yml` |
 | `A11Y-TEST-STATIC-001` | Eccezione: jsx-a11y resta attivo ma non vede i componenti React Native. Compensata dai test di accessibilità. | `docs/exceptions.yml` |
 | `A11Y-REFLOW-001` | Eccezione: niente orizzontale, l'app è bloccata in verticale. Compensata da layout che scorrono e dalla prova con il carattere di sistema più grande. | `docs/exceptions.yml` |

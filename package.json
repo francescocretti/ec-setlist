@@ -21,7 +21,7 @@
     "lint:foundation": "node .config/foundation/check-foundation.mjs",
     "lint:secrets": "secretlint --secretlintignore .gitignore \"**/*\"",
     "typecheck": "tsc --noEmit",
-    "test": "yarn test:js && yarn test:native",
+    "test": "node scripts/test.mjs",
     "test:js": "jest --ci",
     "test:native": "node scripts/test-native.mjs",
     "premerge": "yarn lint && yarn typecheck && yarn build && knip --no-progress && node .config/foundation/premerge.mjs",
