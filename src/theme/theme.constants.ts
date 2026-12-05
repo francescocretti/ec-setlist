@@ -15,6 +15,7 @@ export const COLORS = {
   success: '#7fbf8a',
 } as const
 
+export const SPACING_XS = 4
 export const SPACING_SM = 8
 export const SPACING_MD = 12
 export const SPACING_LG = 16
