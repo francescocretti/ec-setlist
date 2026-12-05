@@ -41,6 +41,7 @@ const setUp = () => {
     onBeat: (event) => beats.push(event),
     onEnded: jest.fn(),
     onInterrupted: jest.fn(),
+    onError: jest.fn(),
   })
   return { port, beats }
 }

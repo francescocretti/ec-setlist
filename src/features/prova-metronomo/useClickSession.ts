@@ -6,8 +6,9 @@ import type { ClickPattern } from '../metronomo/metronomo.types'
 /**
  * `failed`: the audio did not start. `rejected`: a change while playing was
  * refused, so the click was stopped rather than left on the old tempo.
+ * `error`: the engine failed while playing and stopped the click.
  */
-type ClickSessionStatus = 'idle' | 'playing' | 'interrupted' | 'failed' | 'rejected'
+type ClickSessionStatus = 'idle' | 'playing' | 'interrupted' | 'failed' | 'rejected' | 'error'
 
 export type ClickSession = {
   status: ClickSessionStatus
@@ -45,6 +46,9 @@ export const useClickSession = (port: MetronomePort, pattern: ClickPattern): Cli
     },
     onInterrupted: () => {
       settle('interrupted')
+    },
+    onError: () => {
+      settle('error')
     },
   }), [port, settle])
 

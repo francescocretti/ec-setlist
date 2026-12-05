@@ -10,6 +10,7 @@ import java.util.concurrent.TimeUnit
 private const val ON_BEAT = "onBeat"
 private const val ON_ENDED = "onEnded"
 private const val ON_INTERRUPTED = "onInterrupted"
+private const val ON_ERROR = "onError"
 
 // How often due beats are forwarded to JavaScript. Only the visual indicator
 // depends on it: the sound is scheduled by the audio thread, to the frame.
@@ -30,7 +31,7 @@ class MetronomeModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("Metronome")
 
-    Events(ON_BEAT, ON_ENDED, ON_INTERRUPTED)
+    Events(ON_BEAT, ON_ENDED, ON_INTERRUPTED, ON_ERROR)
 
     Function("start") { pulsesPerMinute: Double, accents: List<Int>, bars: Int, sequence: Int ->
       val started = NativeEngine.start(handle, pulsesPerMinute, accents.toIntArray(), bars, sequence)
@@ -88,7 +89,20 @@ class MetronomeModule : Module() {
     polling = null
   }
 
+  // An exception escaping a scheduled task cancels it without a word: beats,
+  // the end of the count-in and interruptions would stop reaching JavaScript
+  // while the screen still shows the click playing. Stop and say so instead.
   private fun pollOnce() {
+    try {
+      forwardDueEvents()
+    } catch (error: Throwable) {
+      stopPolling()
+      runCatching { NativeEngine.stop(handle) }
+      runCatching { sendEvent(ON_ERROR, emptyMap<String, Any>()) }
+    }
+  }
+
+  private fun forwardDueEvents() {
     val flat = NativeEngine.poll(handle, System.nanoTime())
     var i = 0
     while (i + NativeEngine.EVENT_FIELDS <= flat.size) {

@@ -197,6 +197,19 @@ describe('ProvaMetronomoScreen', () => {
     expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
   })
 
+  it('stops and says so when the engine fails while playing', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await press('Avvia il click')
+
+    await act(() => {
+      metronome.emit().onError()
+    })
+
+    expect(screen.getByText(/Errore dell'audio/)).toBeOnTheScreen()
+    expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
+  })
+
   it('reports an audio start failure', async () => {
     await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} />)
 

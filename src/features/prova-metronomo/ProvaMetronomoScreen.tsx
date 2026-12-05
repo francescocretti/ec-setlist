@@ -75,6 +75,7 @@ const STATUS_MESSAGES = {
   interrupted: 'Uscita audio persa (cuffia scollegata?): click fermato.',
   failed: 'Non riesco ad avviare l\'audio del telefono.',
   rejected: 'Il cambio non è stato applicato: click fermato. Premi di nuovo CLICK.',
+  error: 'Errore dell\'audio: click fermato. Premi di nuovo CLICK.',
 } as const
 
 /** Technical test of the native metronome (docs/features/prova-metronomo). */

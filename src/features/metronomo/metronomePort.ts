@@ -31,6 +31,8 @@ export type MetronomeListener = {
   onEnded: () => void
   /** The audio output was lost, for example headphones unplugged (RF-3B). */
   onInterrupted: () => void
+  /** The engine failed while playing and stopped the click. */
+  onError: () => void
 }
 
 /** STRUCT-PORT-001: the click engine as the features see it. */

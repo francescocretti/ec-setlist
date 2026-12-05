@@ -49,6 +49,7 @@ export const createNativeMetronome = (): MetronomePort => {
         }),
         Metronome.addListener('onEnded', listener.onEnded),
         Metronome.addListener('onInterrupted', listener.onInterrupted),
+        Metronome.addListener('onError', listener.onError),
       ]
       return () => {
         for (const subscription of subscriptions) {

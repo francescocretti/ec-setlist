@@ -28,4 +28,6 @@ export type MetronomeEvents = {
   onBeat: (event: MetronomeBeatEvent) => void
   onEnded: () => void
   onInterrupted: () => void
+  /** The engine failed while playing and stopped the click. */
+  onError: () => void
 }
