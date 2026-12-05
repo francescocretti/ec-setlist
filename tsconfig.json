@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": ["expo/tsconfig.base", "./.config/typescript/tsconfig.base.json"],
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["jest"]
+  },
+  "include": ["index.ts", "src", "modules/*/index.ts", "modules/*/src"]
+}
