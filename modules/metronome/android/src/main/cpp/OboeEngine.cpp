@@ -158,11 +158,22 @@ std::vector<DueEvent> OboeEngine::poll(int64_t nowNanos, bool& interrupted) {
       }
       measure(ready, presentedAt);
     }
+    const bool ended = ready.type == EventType::Ended;
     due.push_back(DueEvent{ready.type, ready.bar, ready.pulseInBar, ready.accent,
                            ready.pulseIndex, ready.sequence});
     waiting_.pop_front();
+    if (ended) {
+      // Only events of the current run reach here (see the run filter above).
+      closeStream();
+      break;
+    }
   }
   return due;
+}
+
+bool OboeEngine::isActive() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  return scheduler_ != nullptr;
 }
 
 Stats OboeEngine::stats() {

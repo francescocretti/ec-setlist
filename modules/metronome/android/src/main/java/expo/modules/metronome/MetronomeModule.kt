@@ -117,17 +117,20 @@ class MetronomeModule : Module() {
             "sequence" to flat[i + 5].toInt(),
           ),
         )
-        NativeEngine.TYPE_ENDED -> {
-          stopPolling()
-          NativeEngine.stop(handle)
-          sendEvent(ON_ENDED, emptyMap<String, Any>())
-        }
-        NativeEngine.TYPE_INTERRUPTED -> {
-          stopPolling()
-          sendEvent(ON_INTERRUPTED, emptyMap<String, Any>())
-        }
+        // The engine has already stopped itself (see OboeEngine::poll).
+        NativeEngine.TYPE_ENDED -> sendEvent(ON_ENDED, emptyMap<String, Any>())
+        NativeEngine.TYPE_INTERRUPTED -> sendEvent(ON_INTERRUPTED, emptyMap<String, Any>())
       }
       i += NativeEngine.EVENT_FIELDS
     }
+    stopPollingIfIdle()
+  }
+
+  // Polling stops when no run is left. The check and the cancel share the
+  // lock of startPolling, and `start` starts the engine before startPolling:
+  // a start in between either keeps polling alive or schedules it again.
+  @Synchronized
+  private fun stopPollingIfIdle() {
+    if (!NativeEngine.isActive(handle)) stopPolling()
   }
 }

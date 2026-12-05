@@ -22,6 +22,7 @@ internal object NativeEngine {
   ): Boolean
   external fun update(handle: Long, pulsesPerMinute: Double, accents: IntArray, sequence: Int): Boolean
   external fun stop(handle: Long)
+  external fun isActive(handle: Long): Boolean
   external fun poll(handle: Long, nowNanos: Long): DoubleArray
   external fun stats(handle: Long): DoubleArray
 }

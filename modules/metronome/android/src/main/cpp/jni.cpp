@@ -77,6 +77,12 @@ Java_expo_modules_metronome_NativeEngine_update(JNIEnv* env, jobject /*thiz*/, j
   return engineOf(handle)->update(pattern, sequence) ? JNI_TRUE : JNI_FALSE;
 }
 
+JNIEXPORT jboolean JNICALL
+Java_expo_modules_metronome_NativeEngine_isActive(JNIEnv* /*env*/, jobject /*thiz*/,
+                                                  jlong handle) {
+  return engineOf(handle)->isActive() ? JNI_TRUE : JNI_FALSE;
+}
+
 JNIEXPORT void JNICALL
 Java_expo_modules_metronome_NativeEngine_stop(JNIEnv* /*env*/, jobject /*thiz*/, jlong handle) {
   engineOf(handle)->stop();

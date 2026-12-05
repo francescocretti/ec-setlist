@@ -50,7 +50,12 @@ class OboeEngine : public oboe::AudioStreamDataCallback,
   // Poll thread: events whose sound reaches the output at or before nowNanos
   // (CLOCK_MONOTONIC). `interrupted` turns true once if the output device was
   // lost, for example headphones unplugged.
+  // When the count-in of the current run ends, the engine stops itself here,
+  // under the same lock as start(): a start that comes in between is never
+  // stopped by the end of the run it replaced.
   std::vector<DueEvent> poll(int64_t nowNanos, bool& interrupted);
+  // True while a run is playing or about to play.
+  bool isActive();
   Stats stats();
 
   oboe::DataCallbackResult onAudioReady(oboe::AudioStream* stream, void* audioData,
