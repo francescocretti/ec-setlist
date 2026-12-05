@@ -8,8 +8,9 @@ import {
   SPACING_MD,
   RADIUS_MD,
   BORDER_THIN,
-} from '../../theme/theme.constants'
-import { BODY_FONT_SIZE, LABEL_FONT_SIZE } from './prova-metronomo.constants'
+  FONT_SIZE_BODY,
+  FONT_SIZE_LABEL,
+} from '../theme/theme.constants'
 
 export type Choice<T> = { value: T, label: string }
 
@@ -49,7 +50,7 @@ const styles = StyleSheet.create({
   group: { gap: SPACING_SM },
   label: {
     color: COLORS.muted,
-    fontSize: LABEL_FONT_SIZE,
+    fontSize: FONT_SIZE_LABEL,
     textTransform: 'uppercase',
   },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING_SM },
@@ -65,6 +66,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surfaceRaised,
   },
   selected: { borderColor: COLORS.gold, backgroundColor: COLORS.goldSoft },
-  text: { color: COLORS.text, fontSize: BODY_FONT_SIZE },
+  text: { color: COLORS.text, fontSize: FONT_SIZE_BODY },
   selectedText: { color: COLORS.gold, fontWeight: '700' },
 })

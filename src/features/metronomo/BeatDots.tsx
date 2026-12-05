@@ -1,15 +1,15 @@
 import type { ReactElement } from 'react'
 import { StyleSheet, View } from 'react-native'
 
-import type { BeatEvent } from '../metronomo/metronomePort'
-import type { AccentLevel } from '../metronomo/metronomo.types'
+import type { BeatEvent } from './metronomePort'
+import type { AccentLevel } from './metronomo.types'
 import {
   COLORS,
   SPACING_MD,
   RADIUS_PILL,
   BORDER_THICK,
 } from '../../theme/theme.constants'
-import { DOT_SIZE, DOT_SIZE_SECONDARY, DOT_SIZE_STRONG } from './prova-metronomo.constants'
+import { DOT_SIZE, DOT_SIZE_SECONDARY, DOT_SIZE_STRONG } from './metronomo.constants'
 
 type Props = {
   accents: readonly AccentLevel[]

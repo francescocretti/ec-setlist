@@ -9,8 +9,9 @@ import {
   SPACING_LG,
   RADIUS_LG,
   BORDER_THIN,
+  FONT_SIZE_BODY,
+  FONT_SIZE_LABEL,
 } from '../../theme/theme.constants'
-import { BODY_FONT_SIZE, LABEL_FONT_SIZE } from './prova-metronomo.constants'
 import { formatStats } from './statsFormat'
 
 type Props = { stats: MetronomeStats | null }
@@ -44,9 +45,9 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor: COLORS.surface,
   },
-  title: { color: COLORS.text, fontSize: BODY_FONT_SIZE, fontWeight: '700' },
+  title: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontWeight: '700' },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: SPACING_MD },
-  label: { color: COLORS.muted, fontSize: BODY_FONT_SIZE, flexShrink: 1 },
-  value: { color: COLORS.text, fontSize: BODY_FONT_SIZE, fontVariant: ['tabular-nums'] },
-  note: { color: COLORS.muted, fontSize: LABEL_FONT_SIZE },
+  label: { color: COLORS.muted, fontSize: FONT_SIZE_BODY, flexShrink: 1 },
+  value: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontVariant: ['tabular-nums'] },
+  note: { color: COLORS.muted, fontSize: FONT_SIZE_LABEL },
 })

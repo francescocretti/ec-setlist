@@ -17,16 +17,16 @@ Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo co
 6. **Metri in ottavi (6/8, 12/8, 7/8…).** Si decide ascoltando, nella prova tecnica. Partenza: BPM sulla semiminima, click su tutte le crome, accento sulla 1 e accento leggero sulla 4. Varianti da ascoltare: semiminima puntata al posto della semiminima; solo i battiti principali al posto di tutte le crome. Poi: la stessa regola per 12/8, 9/8 e 7/8?
 7. **Accento:** solo il primo battito della battuta, o anche accenti personalizzati per i metri dispari (7/8 = 2+2+3)?
 8. **Attacco di 2 battute sempre**, o un numero diverso per brano (RF-3A)?
-9. **Brani con cambio di tempo** (es. intro lenta e poi veloce): servono due BPM, o basta scriverlo nelle note?
+9. **Brani con cambio di tempo** Chiusa il 2026-12-06 (vedi decisioni).
 10. **Lampo dello schermo** sul primo battito: utile o fastidioso sul palco?
 
 ## Dati del brano e delle scalette
 
-11. **Durata del brano:** serve, per avere la durata stimata della scaletta (RF-15)?
+11. **Durata del brano:** Chiusa il 2026-12-06 (vedi decisioni).
 12. **Note diverse per scaletta:** una nota che vale solo in una scaletta (es. "stasera in medley con il successivo") oltre alle note del brano?
 13. **Separatori** (Pausa, Bis, Set 2): servono (RF-13)?
 14. **Lo stesso brano due volte** nella stessa scaletta (es. ripetuto nel bis): possibile?
-15. **Elenchi di tonalità e accordature:** quali voci usate davvero? (Proposta: elenco base più voce libera.)
+15. **Elenchi di tonalità e accordature:** Chiusa il 2026-12-06 (vedi decisioni).
 
 ## Dati e dispositivo
 
@@ -38,8 +38,8 @@ Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo co
 Chiuse il 2026-12-05: Yarn come gestore pacchetti, build dell'APK in locale.
 
 
-18. **Remoto Git:** GitHub, GitLab, nessuno per ora?
-19. **Prova tecnica dell'audio:** confermi che il primo passo dell'implementazione sia una prova del metronomo nativo su un telefono vero (deriva su 10 minuti, latenza, cuffia cablata e Bluetooth, varianti del 6/8, cambio di BPM durante l'anteprima), prima delle schermate? Serve Android Studio per compilare il modulo nativo: sul Mac non è installato (verificato il 2026-12-05: mancano Android Studio, SDK e JDK).
+18. **Remoto Git:** Chiusa: GitHub (`francescocretti/ec-setlist`); prova tecnica fatta (`docs/features/prova-metronomo/plan.md`).
+19. **Prova tecnica dell'audio:** Chiusa: GitHub (`francescocretti/ec-setlist`); prova tecnica fatta (`docs/features/prova-metronomo/plan.md`).
 
 ## Ordine di lavoro proposto
 
