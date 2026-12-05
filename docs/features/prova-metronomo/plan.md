@@ -139,6 +139,25 @@ scaffold del progetto con la Foundation adattata a Expo.
   il motore solo dopo che il ciclo di lettura degli eventi è terminato.
 - `.gitignore` ignora solo la cartella `android/` generata alla radice, non
   i sorgenti di `modules/metronome/android/`.
+- Seconda revisione:
+  - ogni partenza ha un numero, stampato sui suoi eventi: il motore scarta
+    quelli delle partenze precedenti;
+  - ogni partenza e ogni cambio hanno un numero di sequenza, stampato sui
+    battiti: i pallini disegnano il pattern che suona, non quello scelto;
+  - la sessione ignora i battiti quando il click non suona;
+  - il confine nativo rifiuta tempi non finiti o sopra 900 pulsazioni al
+    minuto (`isPlayable`, limite condiviso con `MAX_PULSES_PER_MINUTE`);
+  - un errore nel ciclo Kotlin che inoltra gli eventi ferma il click e manda
+    `onError`;
+  - il messaggio di stato resta sempre montato, così TalkBack lo annuncia;
+  - la radice di composizione è in `src/root/`: `src/app/` resta alle rotte
+    di Expo Router.
+- Test nativi: le regole che si possono provare sul Mac stanno nello
+  scheduler (`isPlayable`, numero di partenza e di sequenza sugli eventi) e
+  hanno test host. Restano senza test automatico solo le parti che
+  richiedono Android: il flusso Oboe, il filtro degli eventi in
+  `OboeEngine::poll`, JNI e il modulo Kotlin. Si verificano sul Pixel 7a con
+  le prove manuali.
 
 ## Pull request description
 
