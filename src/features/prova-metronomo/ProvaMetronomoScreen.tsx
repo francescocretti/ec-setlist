@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
   },
   stepText: { color: COLORS.text, fontSize: BODY_FONT_SIZE, fontWeight: '700' },
   play: {
-    height: PLAY_BUTTON_HEIGHT,
+    minHeight: PLAY_BUTTON_HEIGHT,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: RADIUS_LG,
