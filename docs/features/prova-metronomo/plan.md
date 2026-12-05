@@ -158,6 +158,11 @@ scaffold del progetto con la Foundation adattata a Expo.
   richiedono Android: il flusso Oboe, il filtro degli eventi in
   `OboeEngine::poll`, JNI e il modulo Kotlin. Si verificano sul Pixel 7a con
   le prove manuali.
+- `premerge` chiama `yarn test` con le opzioni di copertura di Vitest:
+  `scripts/test.mjs` le traduce in quelle di Jest e poi esegue i test nativi.
+  L'ambito della copertura (`collectCoverageFrom` in `jest.config.js`) è il
+  sorgente TypeScript; C++ e Kotlin restano ai test nativi e alle prove
+  manuali.
 
 ## Pull request description
 
