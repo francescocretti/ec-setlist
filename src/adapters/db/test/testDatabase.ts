@@ -2,7 +2,7 @@
 // Tests only: Node's SQLite, so the adapter runs the phone's SQL in Jest.
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 
-import type { SqlDatabase, SqlValue } from './sqlDatabase'
+import type { SqlDatabase, SqlValue } from '../sqlDatabase'
 
 const bind = (params: SqlValue[]): SQLInputValue[] => params
 

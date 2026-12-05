@@ -3,7 +3,7 @@ import { Alert, AppState, type AppStateStatus } from 'react-native'
 
 import type { MetronomeListener, MetronomePort } from '../metronomo/metronomePort'
 import type { SongDraft } from './brani.types'
-import { createMemorySongRepository } from './memorySongRepository'
+import { createMemorySongRepository } from './test/memorySongRepository'
 import { EMPTY_SONG } from './song'
 import { SongFormScreen } from './SongFormScreen'
 

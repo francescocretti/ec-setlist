@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 
 import { EMPTY_SONG } from './song'
-import { createMemorySongRepository } from './memorySongRepository'
+import { createMemorySongRepository } from './test/memorySongRepository'
 import type { SongRepository } from './songRepository'
 import { SongListScreen } from './SongListScreen'
 

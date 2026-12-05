@@ -2,7 +2,7 @@ import type { SongDraft } from '../../features/brani/brani.types'
 import { EMPTY_SONG } from '../../features/brani/song'
 import { migrate, MIGRATIONS, schemaVersion } from './migrations'
 import { createSqliteSongRepository } from './sqliteSongRepository'
-import { createTestDatabase } from './testDatabase'
+import { createTestDatabase } from './test/testDatabase'
 
 const LAMPI: SongDraft = { ...EMPTY_SONG, title: 'Lampi', bpm: 140, notes: 'Drop D' }
 

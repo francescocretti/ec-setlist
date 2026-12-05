@@ -11,5 +11,6 @@ export default {
     'src/**/*.{ts,tsx}',
     'modules/*/src/**/*.ts',
     '!**/*.test.{ts,tsx}',
+    '!**/test/**',
   ],
 }

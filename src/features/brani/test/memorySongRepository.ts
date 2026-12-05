@@ -1,5 +1,5 @@
-import type { Song, SongDraft } from './brani.types'
-import type { SongRepository } from './songRepository'
+import type { Song, SongDraft } from '../brani.types'
+import type { SongRepository } from '../songRepository'
 
 /** Tests only: the archive in memory, with the repository contract. */
 export const createMemorySongRepository = (initial: readonly SongDraft[] = []): SongRepository & {
