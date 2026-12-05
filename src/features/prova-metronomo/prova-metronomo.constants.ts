@@ -12,11 +12,6 @@ export const SECONDS_PER_MINUTE = 60
 export const DEFAULT_METRE_LABEL = '4/4'
 
 export const PLAY_BUTTON_HEIGHT = 76
-export const BPM_FONT_SIZE = 44
-export const TITLE_FONT_SIZE = 24
-export const BODY_FONT_SIZE = 16
-export const LABEL_FONT_SIZE = 13
-export const PLAY_FONT_SIZE = 22
 
 export const DECIMALS_MS = 2
 export const DECIMALS_PPM = 1

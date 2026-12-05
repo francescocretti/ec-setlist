@@ -34,19 +34,19 @@ import {
   RADIUS_LG,
   BORDER_THIN,
   BORDER_THICK,
+  FONT_SIZE_BODY,
+  FONT_SIZE_DISPLAY,
+  FONT_SIZE_LARGE,
+  FONT_SIZE_TITLE,
 } from '../../theme/theme.constants'
-import { type Choice, ChoiceGroup } from './ChoiceGroup'
+import { type Choice, ChoiceGroup } from '../../ui/ChoiceGroup'
 import {
-  BODY_FONT_SIZE,
-  BPM_FONT_SIZE,
   DEFAULT_BPM,
   DEFAULT_METRE_LABEL,
   LARGE_BPM_STEP,
   PLAY_BUTTON_HEIGHT,
-  PLAY_FONT_SIZE,
   SMALL_BPM_STEP,
   STATS_INTERVAL_MS,
-  TITLE_FONT_SIZE,
 } from './prova-metronomo.constants'
 import { StatsPanel } from './StatsPanel'
 import { BeatDots } from '../metronomo/BeatDots'
@@ -214,7 +214,7 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background },
   content: { gap: SPACING_XL, padding: SPACING_LG, paddingTop: SPACING_XXL },
-  title: { color: COLORS.text, fontSize: TITLE_FONT_SIZE, fontWeight: '800' },
+  title: { color: COLORS.text, fontSize: FONT_SIZE_TITLE, fontWeight: '800' },
   bpmRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   bpm: {
     flex: 1,
     color: COLORS.text,
-    fontSize: BPM_FONT_SIZE,
+    fontSize: FONT_SIZE_DISPLAY,
     fontWeight: '800',
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     backgroundColor: COLORS.surfaceRaised,
   },
-  stepText: { color: COLORS.text, fontSize: BODY_FONT_SIZE, fontWeight: '700' },
+  stepText: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontWeight: '700' },
   play: {
     minHeight: PLAY_BUTTON_HEIGHT,
     justifyContent: 'center',
@@ -249,6 +249,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   playing: { backgroundColor: COLORS.primary },
-  playText: { color: COLORS.onPrimary, fontSize: PLAY_FONT_SIZE, fontWeight: '800' },
-  message: { color: COLORS.danger, fontSize: BODY_FONT_SIZE },
+  playText: { color: COLORS.onPrimary, fontSize: FONT_SIZE_LARGE, fontWeight: '800' },
+  message: { color: COLORS.danger, fontSize: FONT_SIZE_BODY },
 })
