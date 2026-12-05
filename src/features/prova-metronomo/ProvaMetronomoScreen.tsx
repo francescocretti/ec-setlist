@@ -14,6 +14,7 @@ import {
   COUNT_IN_BARS,
   EIGHTHS_PER_WHOLE,
   MAX_BPM,
+  METRE_LABELS,
   MIN_BPM,
 } from '../metronomo/metronomo.constants'
 import type {
@@ -41,7 +42,6 @@ import {
   DEFAULT_BPM,
   DEFAULT_METRE_LABEL,
   LARGE_BPM_STEP,
-  METRE_CHOICES,
   PLAY_BUTTON_HEIGHT,
   PLAY_FONT_SIZE,
   SMALL_BPM_STEP,
@@ -66,7 +66,7 @@ const SUBDIVISION_CHOICES: readonly Choice<CompoundSubdivision>[] = [
   { value: 'crome', label: 'Tutte le crome' },
   { value: 'principali', label: 'Solo battiti principali' },
 ]
-const metreChoices: readonly Choice<string>[] = METRE_CHOICES
+const metreChoices: readonly Choice<string>[] = METRE_LABELS
   .map((label) => ({ value: label, label }))
 
 const clampBpm = (bpm: number): number => Math.min(MAX_BPM, Math.max(MIN_BPM, bpm))
