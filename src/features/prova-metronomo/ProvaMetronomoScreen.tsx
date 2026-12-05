@@ -1,6 +1,6 @@
 import { useKeepAwake } from 'expo-keep-awake'
 import { type ReactElement, useEffect, useMemo, useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 import {
   barsForMode,
@@ -137,6 +137,15 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
     ? null
     : STATUS_MESSAGES[session.status]
 
+  // A11Y-STATUS-001: every new notice is announced, also the same failure
+  // twice in a row, which a live region would not repeat because its text
+  // does not change. `session.change` marks each new status.
+  useEffect(() => {
+    if (message !== null) {
+      AccessibilityInfo.announceForAccessibility(message)
+    }
+  }, [message, session.change])
+
   return (
     <ScrollView contentContainerStyle={styles.content} style={styles.screen}>
       <Text accessibilityRole="header" style={styles.title}>Prova del metronomo</Text>
@@ -195,11 +204,7 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
         <Text style={styles.playText}>{playing ? '■ STOP' : '▶ CLICK'}</Text>
       </Pressable>
 
-      {/*
-        Always mounted: TalkBack announces a live region whose text changes,
-        not reliably one that is added (A11Y-STATUS-001).
-      */}
-      <Text accessibilityLiveRegion="assertive" style={styles.message}>{message ?? ''}</Text>
+      <Text style={styles.message}>{message ?? ''}</Text>
 
       <StatsPanel stats={stats} />
     </ScrollView>

@@ -12,6 +12,8 @@ type ClickSessionStatus = 'idle' | 'playing' | 'interrupted' | 'failed' | 'rejec
 
 export type ClickSession = {
   status: ClickSessionStatus
+  /** Counts status changes: tells two equal failures in a row apart. */
+  change: number
   beat: BeatEvent | null
   play: (pattern: ClickPattern, bars: number) => void
   stop: () => void
@@ -21,6 +23,7 @@ export type ClickSession = {
 export const useClickSession = (port: MetronomePort, pattern: ClickPattern): ClickSession => {
   const [status, setStatus] = useState<ClickSessionStatus>('idle')
   const [beat, setBeat] = useState<BeatEvent | null>(null)
+  const [change, setChange] = useState(0)
   const sentPattern = useRef<ClickPattern | null>(null)
   // Beats reach JavaScript asynchronously: one sent just before a stop can
   // arrive after it. Only a playing session shows beats; the ref changes with
@@ -30,6 +33,7 @@ export const useClickSession = (port: MetronomePort, pattern: ClickPattern): Cli
   const settle = useCallback((next: ClickSessionStatus) => {
     playing.current = next === 'playing'
     setStatus(next)
+    setChange((count) => count + 1)
     if (next !== 'playing') {
       setBeat(null)
     }
@@ -79,5 +83,5 @@ export const useClickSession = (port: MetronomePort, pattern: ClickPattern): Cli
     settle('idle')
   }, [port, settle])
 
-  return { status, beat, play, stop }
+  return { status, change, beat, play, stop }
 }

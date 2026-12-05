@@ -149,7 +149,8 @@ scaffold del progetto con la Foundation adattata a Expo.
     minuto (`isPlayable`, limite condiviso con `MAX_PULSES_PER_MINUTE`);
   - un errore nel ciclo Kotlin che inoltra gli eventi ferma il click e manda
     `onError`;
-  - il messaggio di stato resta sempre montato, così TalkBack lo annuncia;
+  - ogni nuovo avviso è annunciato a TalkBack con `announceForAccessibility`,
+    anche lo stesso errore due volte di fila;
   - la radice di composizione è in `src/root/`: `src/app/` resta alle rotte
     di Expo Router.
 - Test nativi: le regole che si possono provare sul Mac stanno nello

@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import { AccessibilityInfo } from 'react-native'
 
 import type { MetronomeListener, MetronomePort, MetronomeStats } from '../metronomo/metronomePort'
 import type { ClickPattern } from '../metronomo/metronomo.types'
@@ -208,6 +209,17 @@ describe('ProvaMetronomoScreen', () => {
 
     expect(screen.getByText(/Errore dell'audio/)).toBeOnTheScreen()
     expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
+  })
+
+  it('announces every failure to TalkBack, also the same one twice in a row', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility')
+    await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} />)
+
+    await press('Avvia il click')
+    await press('Avvia il click')
+
+    expect(announce).toHaveBeenCalledTimes(2)
+    expect(announce).toHaveBeenLastCalledWith(expect.stringMatching(/Non riesco ad avviare/))
   })
 
   it('reports an audio start failure', async () => {
