@@ -3,7 +3,7 @@ issue: "nessuno (progetto senza issue tracker): docs/07-domande-aperte.md, prova
 # draft: under analysis; ready: analysis complete, no blocking question;
 # in-progress: being implemented; done: merged; superseded: overtaken before
 # it was implemented, with superseded-by naming the decision or plan.
-status: in-progress
+status: done
 risk-reassessment: "no: suono generato in locale, nessuna rete, nessun dato salvato, nessun permesso nuovo"
 ---
 
@@ -106,6 +106,10 @@ scaffold del progetto con la Foundation adattata a Expo.
 - [ ] Scollegando la cuffia il click si ferma e non esce dall'altoparlante — manual: musicista
 - [ ] L'app si installa e parte su Android 12 — manual: musicista
 - [ ] TalkBack annuncia cuffia scollegata, cambio rifiutato, errore audio e audio non partito — manual: musicista
+
+Le prove manuali ancora aperte passano al piano della funzione successiva
+(archivio dei brani) e vanno fatte prima della prima versione da usare dal
+vivo (decisione del 2026-12-05).
 
 ## Tests
 
