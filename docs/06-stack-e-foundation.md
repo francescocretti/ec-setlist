@@ -1,22 +1,24 @@
 # Stack e Foundation
 
-Proposta, da confermare prima dello scaffold.
+Scaffold fatto il 2026-12-05 (branch `feat/prova-metronomo`, piano in [features/prova-metronomo/plan.md](features/prova-metronomo/plan.md)). Le righe senza "(dopo)" sono già nel progetto.
 
 ## Stack
 
 | Area | Scelta proposta | Perché |
 |---|---|---|
-| Piattaforma | React Native con Expo (SDK stabile più recente), TypeScript, solo Android | Decisione del 2026-12-05. Expo gestisce build, permessi e moduli nativi senza toccare Gradle a mano. |
-| Navigazione | Expo Router | Una schermata per file, come gli indirizzi di ec-cash. |
-| Dati | `expo-sqlite` con migrazioni versionate | Relazioni brano–scaletta, ordinamento, transazioni; nessuna rete. |
-| Audio del metronomo | Motore nativo: **modulo Expo in Kotlin/C++ su Oboe (AAudio)** che genera i click direttamente nel flusso audio, contando i campioni. JavaScript manda solo comandi (avvia attacco, avvia continuo, ferma, con BPM e metro) e riceve gli eventi dei battiti per l'indicatore visivo. Alternativa da confrontare nella prova tecnica: `react-native-audio-api` (motore C++ nativo, scheduling al campione). | RNF-02: niente timer JavaScript, niente deriva. Il motore audio non dipende dal thread di JavaScript né dall'interfaccia. |
-| Schermo acceso | `expo-keep-awake` | RF-21. |
-| Tutto schermo | `expo-navigation-bar` e `expo-status-bar` | RF-21. |
-| Orientamento | `expo-screen-orientation` | RNF-09. |
-| Gesti | `react-native-gesture-handler` e `react-native-reanimated` | Swipe del live, trascinamento nelle scalette. |
-| Esportazione | `expo-file-system` e `expo-sharing`, `expo-document-picker` per l'import | RF-40, RF-41. |
-| Font | Open Sans con `expo-font` | Identità ec-cash. |
-| Test | Jest con `jest-expo` e React Native Testing Library | Vitest non è supportato bene da React Native. |
+| Piattaforma | Expo SDK 58.1.1, React Native 0.88.1, React 19.3.0, TypeScript 6.0.3 (il massimo accettato da typescript-eslint 8.70), solo Android, minimo API 31 | Decisione del 2026-12-05. Expo gestisce build, permessi e moduli nativi senza toccare Gradle a mano. |
+| Navigazione (dopo) | Expo Router | Una schermata per file, come gli indirizzi di ec-cash. |
+| Dati (dopo) | `expo-sqlite` con migrazioni versionate | Relazioni brano–scaletta, ordinamento, transazioni; nessuna rete. |
+| Audio del metronomo | Modulo Expo nostro, `modules/metronome/`: Kotlin + C++ su Oboe 1.11.2 (AAudio). Il C++ genera i click nel flusso audio contando i campioni; JavaScript manda solo comandi e riceve gli eventi dei battiti al momento in cui escono. `react-native-audio-api` scartato: dipendenza più grande per un solo compito. | RNF-02: niente timer JavaScript, niente deriva. |
+| Schermo acceso | `expo-keep-awake` | RF-21. Già usato nella schermata di prova. |
+| Tutto schermo | `expo-status-bar`; `expo-navigation-bar` (dopo) | RF-21. |
+| Orientamento | `orientation: portrait` in `app.json` | Tutta l'app in verticale (decisione del 2026-12-05). |
+| Gesti (dopo) | `react-native-gesture-handler` e `react-native-reanimated` | Swipe del live, trascinamento nelle scalette. |
+| Esportazione (dopo) | `expo-file-system` e `expo-sharing`, `expo-document-picker` per l'import | RF-40, RF-41. |
+| Font (dopo) | Open Sans con `expo-font` | Identità ec-cash. |
+| Test | Jest 30 con `jest-expo`, React Native Testing Library 14 (API asincrone) con `test-renderer` 1.3; test nativi C++ compilati con clang sul Mac (`yarn test:native`) | Vitest non è supportato bene da React Native; lo scheduler va provato senza telefono. |
+| Tema scuro di sistema | `expo-system-ui` | Serve a `userInterfaceStyle: dark` su Android. |
+| Aggiornamenti remoti | `expo-updates` disattivato | RNF-01, app offline. |
 | Build | APK in locale: `expo prebuild` + Gradle (Android Studio) | Decisione del 2026-12-05. Nessun servizio esterno. |
 
 ## Struttura del codice
@@ -40,17 +42,28 @@ src/
 
 La logica del metronomo che si può verificare senza audio (posizione in campioni di ogni battito, accenti, fine dell'attacco dopo le battute previste, BPM dal tap) è pura e testata. La generazione del suono vive nel modulo nativo e applica le stesse regole: il battito n cade al campione `round(n × 60 / BPM × frequenza)`, contato dall'inizio del flusso, mai sommando intervalli.
 
-### Modulo nativo del metronomo
+## Ambiente di sviluppo
 
-- `modules/metronome/` (Expo Modules API, Kotlin + C++ con Oboe), con test nativi sulla posizione dei battiti.
-- Comandi: `start({ bpm, numeratore, denominatore, modalità, battuteAttacco })`, `stop()`.
-- Eventi verso JavaScript: `beat({ indice, battuta, accentato })`, `ended()` alla fine dell'attacco. Gli eventi servono solo all'indicatore visivo: un ritardo dell'interfaccia non sposta mai il suono.
-- Suoni del click (accentato e normale) caricati in memoria all'avvio, nessuna lettura da disco durante il click.
-- Il modulo nativo è un'eccezione alla regola "solo TypeScript" della Foundation, da registrare.
+Installato il 2026-12-05 sul Mac di sviluppo:
+
+- JDK 17: `brew install openjdk@17` (la versione Zulu chiede la password di amministratore).
+- Android Studio: `brew install --cask android-studio`.
+- SDK in `~/Library/Android/sdk`: platform-tools, platform 36, build-tools 36, cmdline-tools (con `sdkmanager`). NDK e altre parti le scarica Gradle alla prima build.
+- In `~/.zshrc`: `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`, `ANDROID_HOME=$HOME/Library/Android/sdk`, e `platform-tools` e `cmdline-tools/latest/bin` nel `PATH`.
+- APK: `corepack yarn android:apk` rigenera `android/` da `app.json` (non versionata) e compila la release. La release è firmata con la chiave di debug del template: va bene per installarla a mano, non per uno store.
+
+## Modulo nativo del metronomo
+
+- `modules/metronome/` (Expo Modules API, Kotlin + C++ con Oboe). Lo scheduler (`android/src/main/cpp/core/`) non dipende da Android ed è provato sul Mac da `native-tests/`.
+- Comandi: `start(pulsazioniAlMinuto, accenti, battute)` (battute 0 = continuo), `update(pulsazioniAlMinuto, accenti)` dalla battuta successiva, `stop()`, `getStats()` per le misure della prova.
+- Le regole musicali (quante pulsazioni per battuta, quali accentate, varianti del 6/8) stanno in TypeScript, in `src/features/metronomo/clickPattern.ts`: il motore riceve solo pulsazioni e accenti.
+- Eventi verso JavaScript: `onBeat({ bar, pulseInBar, accent, pulseIndex })` quando il click esce dall'uscita audio (tempo di presentazione di Oboe, che include la latenza della cuffia), `onEnded` alla fine dell'attacco, `onInterrupted` se l'uscita audio si perde.
+- Tre suoni del click (forte, secondario, normale) sintetizzati in memoria all'apertura del flusso audio: nessuna lettura da disco durante il click.
+- Nessun requisito della Foundation vieta il codice nativo; il confinamento in `modules/metronome/` è una regola del progetto, scritta in `AGENTS.md`.
 
 ## Software Engineering Foundation
 
-La Foundation 3.1.0 supporta solo progetti TypeScript web (React+Vite, Fastify, Nest, Supabase): React Native non è tra i profili. Il generatore `bootstrap-web-project` non si può usare così com'è. Proposta: applichiamo a mano le regole condivise e registriamo le differenze.
+La Foundation 3.1.0 supporta solo progetti TypeScript web (React+Vite, Fastify, Nest, Supabase): React Native non è tra i profili. Il generatore `bootstrap-web-project` non si può usare così com'è: abbiamo generato un progetto React+Vite di riferimento, preso tutti gli strumenti condivisi (configurazioni ESLint, TypeScript, controllo del registro, premerge, knip, dependency-cruiser, secretlint, husky, commitlint) senza modificarli, e sostituito solo la parte Vite con Expo. Il profilo registrato in `.engineering-foundation.yml` è `expo`.
 
 ### Si applica com'è
 
@@ -63,14 +76,16 @@ La Foundation 3.1.0 supporta solo progetti TypeScript web (React+Vite, Fastify, 
 - **Dipendenze** (`DEP-*`): Yarn via Corepack, runtime fissato, lockfile, dipendenze di produzione giustificate, ESLint come formattatore.
 - **Comandi**: `lint`, `lint:fix`, `typecheck`, `test`, `build`, `validate`, `premerge`.
 
-### Si adatta (eccezioni da registrare)
+### Si adatta
 
-| Regola | Adattamento | Motivo |
+| Regola | Come la applichiamo | Dove |
 |---|---|---|
-| Codice nativo (Kotlin/C++) | Ammesso solo in `modules/metronome/`, con test nativi | Precisione audio (RNF-02). |
-| Profilo React+Vite | Sostituito da un profilo "Expo" scritto da noi in questo documento | Il profilo non esiste nella Foundation. |
-| Test con Vitest | Jest + `jest-expo` | Ecosistema React Native. |
-| Accessibilità WCAG 2.2 AA per il web | Stessi criteri tradotti per Android: contrasto, bersagli ≥ 48 dp, etichette TalkBack, testo scalabile | Non c'è DOM: niente axe/Playwright. Controlli con test di Testing Library e Accessibility Scanner di Android. |
-| Livello di sicurezza (R1/R2/R3) | Proposta: R1, senza autenticazione, senza rete, senza dati personali | Da confermare con la classificazione `SEC-RISK-001`. |
-| CI GitLab | Nessuna CI per ora, solo hook locali e `validate` | Progetto personale, nessun remoto definito. |
-| `build` | `expo export` per il controllo e build dell'APK separata | La build Android è lenta per il gate locale. |
+| Profilo React+Vite (`REACT-*`) | Sostituito dal profilo `expo` descritto qui: struttura per capacità e test a livelli sì, regole Vite e browser no. | `.engineering-foundation.yml`, `docs/foundation/README.md` |
+| Test con Vitest | Jest + `jest-expo` + Testing Library; in più i test nativi C++. Il comando `test` li esegue tutti. | `package.json` |
+| `A11Y-TEST-AXE-001` | Eccezione: niente DOM, niente axe. Compensata da test per ruolo ed etichetta e da Accessibility Scanner e TalkBack prima di ogni versione. | `docs/exceptions.yml` |
+| `A11Y-TEST-STATIC-001` | Eccezione: jsx-a11y resta attivo ma non vede i componenti React Native. Compensata dai test di accessibilità. | `docs/exceptions.yml` |
+| `A11Y-REFLOW-001` | Eccezione: niente orizzontale, l'app è bloccata in verticale. Compensata da layout che scorrono e dalla prova con il carattere di sistema più grande. | `docs/exceptions.yml` |
+| Sicurezza | R1: nessuna autenticazione, nessuna rete, nessun dato personale. | `.engineering-foundation.yml` |
+| CI | Nessuna per ora: hook locali (husky, lint-staged, commitlint) e `validate` / `premerge`. | — |
+| `build` | `expo export --platform android` controlla il bundle JavaScript; l'APK si compila a parte con `android:apk`, troppo lento per il gate. | `package.json` |
+| Numeri letterali | Regola applicata com'è: i valori stanno nei file `*.constants.ts`, i metri della schermata sono etichette (`'6/8'`). | `src/**` |

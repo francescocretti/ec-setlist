@@ -37,4 +37,6 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Build dell'APK in locale** (`expo prebuild` + Gradle, Android Studio), senza EAS.
 - **2026-12-05 · Telefono di riferimento: Pixel 7a con Android 17.** Prova tecnica e collaudo si fanno su questo telefono.
 - **2026-12-05 · Versione minima: Android 12 (API 31),** il telefono più vecchio disponibile, usato come riserva e per il collaudo.
+- **2026-12-05 · Modulo nativo del metronomo nostro,** Kotlin + C++ su Oboe, non `react-native-audio-api`. Lo scheduler C++ è testato sul Mac.
+- **2026-12-05 · Pacchetto Android provvisorio `com.electriccircus.setlist`,** da confermare prima di distribuire l'app.
 - **2026-12-05 · Identità grafica di ec-cash:** solo tema scuro, primario rosa `#b85b65`, oro `#f2c14e` per le selezioni, Open Sans, logo Electric Circus.
