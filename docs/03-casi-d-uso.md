@@ -24,7 +24,7 @@ L'app è sempre in verticale. Ha due modalità: **Modifica** (archivio dei brani
 
 **CU-07 · Riordinare una scaletta.** Trascinando i brani. Si può anche togliere un brano dalla scaletta senza toglierlo dall'archivio.
 
-**CU-08 · Dividere in set (proposta).** Separatori dentro la scaletta: "Pausa", "Bis", "Set 2". Nel live il separatore si vede come un brano, ma senza metronomo.
+**CU-08 · Dividere in set.** Separatori dentro la scaletta: "Pausa", "Bis", "Set 2". Nel live il separatore si vede come un brano, ma senza metronomo.
 
 **CU-09 · Duplicare una scaletta.** Per partire da quella della sera prima.
 

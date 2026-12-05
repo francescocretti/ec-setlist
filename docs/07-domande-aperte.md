@@ -23,9 +23,9 @@ Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo co
 ## Dati del brano e delle scalette
 
 11. **Durata del brano:** Chiusa il 2026-12-06 (vedi decisioni).
-12. **Note diverse per scaletta:** una nota che vale solo in una scaletta (es. "stasera in medley con il successivo") oltre alle note del brano?
-13. **Separatori** (Pausa, Bis, Set 2): servono (RF-13)?
-14. **Lo stesso brano due volte** nella stessa scaletta (es. ripetuto nel bis): possibile?
+12. **Note diverse per scaletta:** Chiusa il 2026-12-06 (vedi decisioni).
+13. **Separatori:** Chiusa il 2026-12-06 (vedi decisioni).
+14. **Lo stesso brano due volte:** Chiusa il 2026-12-06 (vedi decisioni).
 15. **Elenchi di tonalità e accordature:** Chiusa il 2026-12-06 (vedi decisioni).
 
 ## Dati e dispositivo
