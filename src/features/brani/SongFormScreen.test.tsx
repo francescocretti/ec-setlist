@@ -1,30 +1,13 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { Alert, AppState, type AppStateStatus } from 'react-native'
 
-import type { MetronomeListener, MetronomePort } from '../metronomo/metronomePort'
+import { createFakeMetronome } from '../metronomo/test/fakeMetronome'
 import type { SongDraft } from './brani.types'
 import { createMemorySongRepository } from './test/memorySongRepository'
 import { EMPTY_SONG } from './song'
 import { SongFormScreen } from './SongFormScreen'
 
 const LAMPI: SongDraft = { ...EMPTY_SONG, title: 'Lampi', bpm: 140, notes: 'Drop D' }
-
-const createFakeMetronome = () => {
-  let listener: MetronomeListener | null = null
-  const metronome = {
-    start: jest.fn(() => true),
-    update: jest.fn(() => true),
-    stop: jest.fn(),
-    getStats: jest.fn(),
-    subscribe: (next: MetronomeListener) => {
-      listener = next
-      return () => {
-        listener = null
-      }
-    },
-  }
-  return { metronome: metronome as MetronomePort & typeof metronome, listener: () => listener }
-}
 
 const renderForm = async (songId: number | null, initial: SongDraft[] = []) => {
   const repository = createMemorySongRepository(initial)
@@ -129,7 +112,59 @@ describe('SongFormScreen', () => {
     expect(await screen.findByText(/non c'è più/)).toBeOnTheScreen()
   })
 
+  it('keeps the form and says so when saving fails', async () => {
+    const { repository, onDone } = await renderForm(1, [LAMPI])
+    repository.update = () => Promise.reject(new Error('disk'))
+
+    await press('Salva')
+
+    expect(await screen.findByText('Non riesco a salvare il brano. Riprova.')).toBeOnTheScreen()
+    expect(screen.getByDisplayValue('Lampi')).toBeOnTheScreen()
+    expect(onDone).not.toHaveBeenCalled()
+  })
+
+  it('says so when deleting fails', async () => {
+    jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+      buttons?.find((button) => button.style === 'destructive')?.onPress?.()
+    })
+    const { repository, onDone } = await renderForm(1, [LAMPI])
+    repository.remove = () => Promise.reject(new Error('disk'))
+
+    await press('Elimina brano')
+
+    expect(await screen.findByText('Non riesco a eliminare il brano. Riprova.')).toBeOnTheScreen()
+    expect(onDone).not.toHaveBeenCalled()
+  })
+
+  it('treats an unreadable song as missing', async () => {
+    const repository = createMemorySongRepository()
+    repository.get = () => Promise.reject(new Error('disk'))
+    const onDone = jest.fn()
+    await render(
+      <SongFormScreen
+        metronome={createFakeMetronome().metronome}
+        onDone={onDone}
+        repository={repository}
+        songId={1}
+      />,
+    )
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Torna ai brani' }))
+
+    expect(onDone).toHaveBeenCalled()
+  })
+
   describe('preview', () => {
+    it('stops with the same button', async () => {
+      const { metronome } = await renderForm(1, [LAMPI])
+
+      await press('Ascolta l\'anteprima')
+      await press('Ferma l\'anteprima')
+
+      expect(metronome.stop).toHaveBeenCalled()
+      expect(screen.getByRole('button', { name: 'Ascolta l\'anteprima' })).toBeOnTheScreen()
+    })
+
     it('plays the values being edited, not yet saved', async () => {
       const { metronome } = await renderForm(1, [LAMPI])
 
