@@ -31,3 +31,8 @@ const QUARTER_NOTE = 4
 const EIGHTH_NOTE = 8
 
 export const SUPPORTED_DENOMINATORS = [HALF_NOTE, QUARTER_NOTE, EIGHTH_NOTE] as const
+
+/** A11Y-VISUAL-001: the accent shows in the size too, not only the colour. */
+export const DOT_SIZE = 20
+export const DOT_SIZE_SECONDARY = 28
+export const DOT_SIZE_STRONG = 36

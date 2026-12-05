@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import type { BeatEvent, MetronomePort } from '../metronomo/metronomePort'
-import type { ClickPattern } from '../metronomo/metronomo.types'
+import type { BeatEvent, MetronomePort } from './metronomePort'
+import type { ClickPattern } from './metronomo.types'
 
 /**
  * `failed`: the audio did not start. `rejected`: a change while playing was

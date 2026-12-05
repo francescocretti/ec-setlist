@@ -34,7 +34,6 @@ import {
   BORDER_THIN,
   BORDER_THICK,
 } from '../../theme/theme.constants'
-import { BeatDots } from './BeatDots'
 import { type Choice, ChoiceGroup } from './ChoiceGroup'
 import {
   BODY_FONT_SIZE,
@@ -50,7 +49,8 @@ import {
   TITLE_FONT_SIZE,
 } from './prova-metronomo.constants'
 import { StatsPanel } from './StatsPanel'
-import { useClickSession } from './useClickSession'
+import { BeatDots } from '../metronomo/BeatDots'
+import { useClickSession } from '../metronomo/useClickSession'
 
 type Props = { metronome: MetronomePort }
 
