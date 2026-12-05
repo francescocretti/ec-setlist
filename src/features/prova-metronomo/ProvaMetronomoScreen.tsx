@@ -195,9 +195,11 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
         <Text style={styles.playText}>{playing ? '■ STOP' : '▶ CLICK'}</Text>
       </Pressable>
 
-      {message !== null && (
-        <Text accessibilityLiveRegion="assertive" style={styles.message}>{message}</Text>
-      )}
+      {/*
+        Always mounted: TalkBack announces a live region whose text changes,
+        not reliably one that is added (A11Y-STATUS-001).
+      */}
+      <Text accessibilityLiveRegion="assertive" style={styles.message}>{message ?? ''}</Text>
 
       <StatsPanel stats={stats} />
     </ScrollView>

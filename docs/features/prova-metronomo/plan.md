@@ -105,6 +105,7 @@ scaffold del progetto con la Foundation adattata a Expo.
 - [ ] Scelta della variante del 6/8 dopo l'ascolto, registrata in `docs/02-decisioni.md` — manual: musicista
 - [ ] Scollegando la cuffia il click si ferma e non esce dall'altoparlante — manual: musicista
 - [ ] L'app si installa e parte su Android 12 — manual: musicista
+- [ ] TalkBack annuncia cuffia scollegata, cambio rifiutato, errore audio e audio non partito — manual: musicista
 
 ## Tests
 
