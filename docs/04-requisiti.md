@@ -94,7 +94,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RNF-06 | **Durata della batteria.** Un live di 2 ore con schermo acceso non deve consumare più della batteria che consuma lo schermo stesso: niente animazioni continue a riposo. | M |
 | RNF-07 | **Dati persistenti e sicuri.** Ogni modifica è salvata subito nel database locale; nessuna perdita se l'app viene chiusa. Migrazioni dello schema versionate. | M |
 | RNF-08 | **Accessibilità.** Etichette per TalkBack su tutti i controlli; la dimensione del carattere di sistema non deve rompere il layout del live. | M |
-| RNF-09 | **Android.** Versione minima da decidere (proposta: Android 10, API 29). Tutta l'app solo in verticale. | M |
+| RNF-09 | **Android.** Versione minima Android 12 (API 31); riferimento Pixel 7a con Android 17. Tutta l'app solo in verticale. | M |
 | RNF-10 | **Lingua.** Interfaccia in italiano. | M |
 | RNF-11 | **Identità grafica.** Tema scuro di ec-cash; nessun tema chiaro. | M |
 | RNF-12 | **Privacy.** Nessun dato esce dal telefono se non con un'esportazione esplicita. Nessuna analitica. | M |

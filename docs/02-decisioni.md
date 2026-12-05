@@ -35,4 +35,6 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Software Engineering Foundation adattata.** La Foundation (3.1.0) copre solo progetti web; applichiamo le regole che valgono anche per un'app mobile e registriamo le eccezioni nel registro. Dettagli in [06-stack-e-foundation.md](06-stack-e-foundation.md).
 - **2026-12-05 · Gestore pacchetti: Yarn via Corepack,** come chiede la Foundation (`DEP-YARN-001`).
 - **2026-12-05 · Build dell'APK in locale** (`expo prebuild` + Gradle, Android Studio), senza EAS.
+- **2026-12-05 · Telefono di riferimento: Pixel 7a con Android 17.** Prova tecnica e collaudo si fanno su questo telefono.
+- **2026-12-05 · Versione minima: Android 12 (API 31),** il telefono più vecchio disponibile, usato come riserva e per il collaudo.
 - **2026-12-05 · Identità grafica di ec-cash:** solo tema scuro, primario rosa `#b85b65`, oro `#f2c14e` per le selezioni, Open Sans, logo Electric Circus.

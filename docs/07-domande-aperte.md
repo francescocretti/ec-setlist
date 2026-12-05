@@ -31,16 +31,15 @@ Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo co
 ## Dati e dispositivo
 
 16. **Copia dei dati** (RF-40, RF-41): serve esporta/importa? Altri membri della band useranno mai l'app con le stesse scalette?
-17. **Telefono:** quale modello e quale versione di Android, per fissare la versione minima (proposta: Android 10).
-18. **Distribuzione:** APK installato a mano, oppure Play Store (anche in test interno)?
+17. **Distribuzione:** APK installato a mano, oppure Play Store (anche in test interno)?
 
 ## Tecnico
 
 Chiuse il 2026-12-05: Yarn come gestore pacchetti, build dell'APK in locale.
 
 
-19. **Remoto Git:** GitHub, GitLab, nessuno per ora?
-20. **Prova tecnica dell'audio:** confermi che il primo passo dell'implementazione sia una prova del metronomo nativo su un telefono vero (deriva su 10 minuti, latenza, cuffia cablata e Bluetooth, varianti del 6/8, cambio di BPM durante l'anteprima), prima delle schermate? Serve Android Studio per compilare il modulo nativo.
+18. **Remoto Git:** GitHub, GitLab, nessuno per ora?
+19. **Prova tecnica dell'audio:** confermi che il primo passo dell'implementazione sia una prova del metronomo nativo su un telefono vero (deriva su 10 minuti, latenza, cuffia cablata e Bluetooth, varianti del 6/8, cambio di BPM durante l'anteprima), prima delle schermate? Serve Android Studio per compilare il modulo nativo: sul Mac non è installato (verificato il 2026-12-05: mancano Android Studio, SDK e JDK).
 
 ## Ordine di lavoro proposto
 
