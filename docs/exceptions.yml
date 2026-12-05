@@ -1,0 +1,25 @@
+# Exceptions to foundation requirements (RECORD-EXCEPTION-001).
+#
+# Every intentional deviation from a MUST requirement is recorded here. The
+# lint gate rejects an entry with a missing field, an unknown requirement or an
+# expiry date in the past.
+
+exceptions:
+  - id: A11Y-TEST-AXE-001
+    scope: the whole app (React Native, no DOM)
+    justification: axe-core scans the DOM of a browser; a React Native app renders native Android views, so there is nothing for axe to scan.
+    compensatingControl: Component tests query by accessibility role and label (A11Y-TEST-COMPONENT-001); each screen is checked with Android Accessibility Scanner and TalkBack before a release.
+    owner: maintainer
+    expires: 2027-06-30
+  - id: A11Y-TEST-STATIC-001
+    scope: React Native components
+    justification: The strict jsx-a11y rules stay enabled, but they recognise only DOM elements and cannot see the accessibility props of React Native components.
+    compensatingControl: Accessibility roles, labels and states are asserted in component tests; a React Native accessibility lint plugin is to be evaluated when the screens grow.
+    owner: maintainer
+    expires: 2027-06-30
+  - id: A11Y-REFLOW-001
+    scope: the whole app, landscape orientation
+    justification: The app is locked in portrait (decision 2026-12-05) because it is read from a phone fixed on a stand during a concert, where rotation would move the controls under the hands.
+    compensatingControl: Layouts scroll vertically and are tested with the largest system font size; text resize must not hide any control.
+    owner: maintainer
+    expires: 2027-06-30

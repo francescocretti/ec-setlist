@@ -1,8 +1,8 @@
 node_modules
 .expo
 dist
-android/
-ios/
+/android/
+/ios/
 *.apk
 *.aab
 .env
@@ -11,3 +11,11 @@ ios/
 *.local
 .DS_Store
 *.tsbuildinfo
+coverage/
+*.log
+.yarn/*
+!.yarn/releases
+.cxx/
+.gradle/
+modules/*/android/build/
+build/native-tests/

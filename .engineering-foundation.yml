@@ -1,0 +1,15 @@
+foundationVersion: "3.1.0"
+profiles: ["expo"]
+workspaces: {}
+security:
+  level: "R1"
+  rationale: "App Android locale e offline: nessuna autenticazione, nessuna rete, nessun dato personale; i dati restano nel telefono"
+  asvsVersion: "5.0.0"
+accessibility: "WCAG 2.2 AA"
+packageManager: "yarn@4.18.0"
+ci: "none"
+deploy: "none"
+workflow: "assisted"
+premerge:
+  baseRef: "origin/main"
+  diffCoverage: 80
