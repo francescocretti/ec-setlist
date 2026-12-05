@@ -15,6 +15,9 @@ private const val ON_INTERRUPTED = "onInterrupted"
 // depends on it: the sound is scheduled by the audio thread, to the frame.
 private const val POLL_INTERVAL_MICROS = 2_000L
 
+// How long OnDestroy waits for a poll in progress before freeing the engine.
+private const val SHUTDOWN_TIMEOUT_MILLIS = 500L
+
 /**
  * The click engine for JavaScript. The sound never waits for JavaScript:
  * JavaScript sends commands, and receives events when each click is heard.
@@ -64,7 +67,12 @@ class MetronomeModule : Module() {
     OnDestroy {
       stopPolling()
       poller.shutdownNow()
-      NativeEngine.destroy(handle)
+      // A poll already running still uses the engine: free it only after the
+      // poller has finished. If it does not finish in time, leaking the engine
+      // is safer than freeing memory another thread is reading.
+      if (poller.awaitTermination(SHUTDOWN_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)) {
+        NativeEngine.destroy(handle)
+      }
     }
   }
 
