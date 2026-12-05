@@ -27,7 +27,8 @@ Organizzata per capacità (`STRUCT-FEATURE-001`), con le dipendenze esterne diet
 
 ```
 src/
-  app/                  rotte di Expo Router (solo composizione)
+  root/                 radice di composizione: collega gli adattatori alle funzioni
+  app/                  rotte di Expo Router, quando arriverà (solo composizione)
   features/
     brani/              archivio, modulo del brano
     scalette/           elenco, editor
