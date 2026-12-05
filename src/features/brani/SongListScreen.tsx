@@ -15,11 +15,11 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { useLoaded } from '../../ui/useLoaded'
 import type { Song } from './brani.types'
 import { findSongs } from './search'
 import { CLICK_MODE_LABELS, tempoLine } from './songLabels'
 import type { SongRepository } from './songRepository'
-import { useSongs } from './useSongs'
 
 type Props = {
   repository: SongRepository
@@ -33,10 +33,10 @@ type Props = {
 export const SongListScreen = (
   { repository, reloadKey, onOpen, onCreate }: Props,
 ): ReactElement => {
-  const state = useSongs(repository, reloadKey)
+  const state = useLoaded(repository.list, reloadKey)
   const [query, setQuery] = useState('')
   const songs = useMemo(
-    () => (state.status === 'ready' ? findSongs(state.songs, query) : []),
+    () => (state.status === 'ready' ? findSongs(state.value, query) : []),
     [state, query],
   )
 
@@ -64,7 +64,7 @@ export const SongListScreen = (
     if (state.status === 'failed') {
       return 'Non riesco a leggere l\'archivio dei brani.'
     }
-    return state.songs.length === 0
+    return state.value.length === 0
       ? 'Nessun brano. Tocca "+ Brano" per aggiungere il primo.'
       : 'Nessun brano con questo titolo.'
   }
