@@ -1,0 +1,110 @@
+package expo.modules.metronome
+
+import expo.modules.kotlin.modules.Module
+import expo.modules.kotlin.modules.ModuleDefinition
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.TimeUnit
+
+private const val ON_BEAT = "onBeat"
+private const val ON_ENDED = "onEnded"
+private const val ON_INTERRUPTED = "onInterrupted"
+
+// How often due beats are forwarded to JavaScript. Only the visual indicator
+// depends on it: the sound is scheduled by the audio thread, to the frame.
+private const val POLL_INTERVAL_MICROS = 2_000L
+
+/**
+ * The click engine for JavaScript. The sound never waits for JavaScript:
+ * JavaScript sends commands, and receives events when each click is heard.
+ */
+class MetronomeModule : Module() {
+  private val handle: Long by lazy { NativeEngine.create() }
+  private val poller: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor()
+  private var polling: ScheduledFuture<*>? = null
+
+  override fun definition() = ModuleDefinition {
+    Name("Metronome")
+
+    Events(ON_BEAT, ON_ENDED, ON_INTERRUPTED)
+
+    Function("start") { pulsesPerMinute: Double, accents: List<Int>, bars: Int ->
+      val started = NativeEngine.start(handle, pulsesPerMinute, accents.toIntArray(), bars)
+      if (started) startPolling()
+      started
+    }
+
+    Function("update") { pulsesPerMinute: Double, accents: List<Int> ->
+      NativeEngine.update(handle, pulsesPerMinute, accents.toIntArray())
+    }
+
+    Function("stop") {
+      stopPolling()
+      NativeEngine.stop(handle)
+    }
+
+    Function("getStats") {
+      val s = NativeEngine.stats(handle)
+      mapOf(
+        "beats" to s[0],
+        "lastDeviationMs" to s[1],
+        "maxDeviationMs" to s[2],
+        "elapsedSeconds" to s[3],
+        "xruns" to s[4],
+        "outputLatencyMs" to s[5],
+        "sampleRate" to s[6],
+        "framesPerBurst" to s[7],
+        "lowLatency" to (s[8] > 0.0),
+        "exclusive" to (s[9] > 0.0),
+        "timestamped" to (s[10] > 0.0),
+      )
+    }
+
+    OnDestroy {
+      stopPolling()
+      poller.shutdownNow()
+      NativeEngine.destroy(handle)
+    }
+  }
+
+  @Synchronized
+  private fun startPolling() {
+    if (polling != null) return
+    polling = poller.scheduleWithFixedDelay(::pollOnce, 0, POLL_INTERVAL_MICROS, TimeUnit.MICROSECONDS)
+  }
+
+  @Synchronized
+  private fun stopPolling() {
+    polling?.cancel(false)
+    polling = null
+  }
+
+  private fun pollOnce() {
+    val flat = NativeEngine.poll(handle, System.nanoTime())
+    var i = 0
+    while (i + NativeEngine.EVENT_FIELDS <= flat.size) {
+      when (flat[i].toInt()) {
+        NativeEngine.TYPE_BEAT -> sendEvent(
+          ON_BEAT,
+          mapOf(
+            "bar" to flat[i + 1].toInt(),
+            "pulseInBar" to flat[i + 2].toInt(),
+            "accent" to flat[i + 3].toInt(),
+            "pulseIndex" to flat[i + 4].toInt(),
+          ),
+        )
+        NativeEngine.TYPE_ENDED -> {
+          stopPolling()
+          NativeEngine.stop(handle)
+          sendEvent(ON_ENDED, emptyMap<String, Any>())
+        }
+        NativeEngine.TYPE_INTERRUPTED -> {
+          stopPolling()
+          sendEvent(ON_INTERRUPTED, emptyMap<String, Any>())
+        }
+      }
+      i += NativeEngine.EVENT_FIELDS
+    }
+  }
+}

@@ -1,0 +1,35 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.metronome'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.metronome"
+  ndkVersion rootProject.ext.has("ndkVersion") ? rootProject.ext.ndkVersion : "27.1.12297006"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    externalNativeBuild {
+      cmake {
+        cppFlags "-std=c++17 -Wall -Wextra -Werror"
+        arguments "-DANDROID_STL=c++_shared"
+      }
+    }
+  }
+  buildFeatures {
+    prefab true
+  }
+  externalNativeBuild {
+    cmake {
+      path "src/main/cpp/CMakeLists.txt"
+    }
+  }
+}
+
+dependencies {
+  // RNF-02: low-latency native audio output (AAudio when available).
+  implementation 'com.google.oboe:oboe:1.11.2'
+}
