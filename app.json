@@ -28,6 +28,7 @@
       ]
     },
     "plugins": [
+      "expo-router",
       [
         "expo-build-properties",
         {
@@ -39,6 +40,7 @@
     ],
     "updates": {
       "enabled": false
-    }
+    },
+    "scheme": "setlist"
   }
 }
