@@ -65,6 +65,9 @@ export const BeatDots = ({ accents, beat }: Props): ReactElement => {
   const sounding = beat === null ? undefined : accents[beat.pulseInBar]
   return (
     <View
+      // One TalkBack stop that reads the label, not the dots one by one.
+      accessible
+      accessibilityRole="text"
       accessibilityLabel={beat === null || sounding === undefined
         ? describeBar(accents)
         : `Battito ${String(beat.pulseInBar + 1)} di ${String(accents.length)}, `
