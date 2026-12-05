@@ -3,8 +3,9 @@ import type { ClickPattern } from '../../features/metronomo/metronomo.types'
 import { createNativeMetronome } from './nativeMetronome'
 
 type NativeBeat = { bar: number, pulseInBar: number, accent: 0 | 1 | 2, sequence: number }
+type NativeEvent = NativeBeat | { sequence: number }
 
-const mockHandlers = new Map<string, (event: NativeBeat) => void>()
+const mockHandlers = new Map<string, (event: NativeEvent) => void>()
 const mockStart = jest.fn<boolean, unknown[]>(() => true)
 const mockUpdate = jest.fn<boolean, unknown[]>(() => true)
 
@@ -15,7 +16,7 @@ jest.mock('../../../modules/metronome', () => ({
     update: (...args: unknown[]) => mockUpdate(...args),
     stop: jest.fn(),
     getStats: jest.fn(),
-    addListener: (name: string, handler: (event: NativeBeat) => void) => {
+    addListener: (name: string, handler: (event: NativeEvent) => void) => {
       mockHandlers.set(name, handler)
       return { remove: jest.fn() }
     },
@@ -34,16 +35,21 @@ const beat = (pulseInBar: number, sequence: number) => {
   mockHandlers.get('onBeat')?.({ bar: 0, pulseInBar, accent: 0, sequence })
 }
 
+const ended = (sequence: number) => {
+  mockHandlers.get('onEnded')?.({ sequence })
+}
+
 const setUp = () => {
   const port = createNativeMetronome()
   const beats: BeatEvent[] = []
+  const onEnded = jest.fn()
   port.subscribe({
     onBeat: (event) => beats.push(event),
-    onEnded: jest.fn(),
+    onEnded,
     onInterrupted: jest.fn(),
     onError: jest.fn(),
   })
-  return { port, beats }
+  return { port, beats, onEnded }
 }
 
 describe('createNativeMetronome', () => {
@@ -80,6 +86,25 @@ describe('createNativeMetronome', () => {
     beat(1, sequenceOf(mockStart, 0, START_SEQUENCE_ARG))
 
     expect(beats).toEqual([])
+  })
+
+  it('passes on the end of the current count-in', () => {
+    const { port, onEnded } = setUp()
+
+    port.start(FOUR_FOUR, 2)
+    ended(sequenceOf(mockStart, 0, START_SEQUENCE_ARG))
+
+    expect(onEnded).toHaveBeenCalledTimes(1)
+  })
+
+  it('drops the end of a run replaced by a new start', () => {
+    const { port, onEnded } = setUp()
+
+    port.start(FOUR_FOUR, 2)
+    port.start(FOUR_FOUR, 0)
+    ended(sequenceOf(mockStart, 0, START_SEQUENCE_ARG))
+
+    expect(onEnded).not.toHaveBeenCalled()
   })
 
   it('reports whether the engine accepted an update', () => {

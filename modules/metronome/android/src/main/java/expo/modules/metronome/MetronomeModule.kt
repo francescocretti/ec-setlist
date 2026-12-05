@@ -118,7 +118,7 @@ class MetronomeModule : Module() {
           ),
         )
         // The engine has already stopped itself (see OboeEngine::poll).
-        NativeEngine.TYPE_ENDED -> sendEvent(ON_ENDED, emptyMap<String, Any>())
+        NativeEngine.TYPE_ENDED -> sendEvent(ON_ENDED, mapOf("sequence" to flat[i + 5].toInt()))
         NativeEngine.TYPE_INTERRUPTED -> sendEvent(ON_INTERRUPTED, emptyMap<String, Any>())
       }
       i += NativeEngine.EVENT_FIELDS

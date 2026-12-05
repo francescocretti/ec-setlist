@@ -26,7 +26,8 @@ export type MetronomeStats = {
 
 export type MetronomeEvents = {
   onBeat: (event: MetronomeBeatEvent) => void
-  onEnded: () => void
+  /** `sequence`: the pattern that was playing when the count-in ended. */
+  onEnded: (event: { sequence: number }) => void
   onInterrupted: () => void
   /** The engine failed while playing and stopped the click. */
   onError: () => void

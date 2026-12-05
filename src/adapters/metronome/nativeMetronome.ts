@@ -47,7 +47,15 @@ export const createNativeMetronome = (): MetronomePort => {
           }
           listener.onBeat({ bar, pulseInBar, accent, pattern })
         }),
-        Metronome.addListener('onEnded', listener.onEnded),
+        Metronome.addListener('onEnded', ({ sequence }) => {
+          if (!patterns.has(sequence)) {
+            // The end of a run already stopped or replaced by a new start:
+            // passing it on would show the new run as stopped.
+            return
+          }
+          patterns.clear()
+          listener.onEnded()
+        }),
         Metronome.addListener('onInterrupted', listener.onInterrupted),
         Metronome.addListener('onError', listener.onError),
       ]
