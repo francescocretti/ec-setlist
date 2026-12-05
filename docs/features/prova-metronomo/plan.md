@@ -99,8 +99,8 @@ scaffold del progetto con la Foundation adattata a Expo.
 - [x] Pattern di metri e varianti del 6/8 — auto: `clickPattern.test.ts`
 - [x] Schermata: avvio, continuo, cambio BPM senza riavvio, fine attacco, cuffia scollegata, errore audio — auto: `ProvaMetronomoScreen.test.tsx`
 - [x] APK release compilato in locale — auto: `corepack yarn android:apk`
-- [ ] Nessuno scarto che cresce a salti e xrun a zero in 10 minuti di continuo sul Pixel 7a, cuffia cablata — manual: musicista
-- [ ] Stessa prova con cuffia Bluetooth; i pallini coincidono con il suono — manual: musicista
+- [ ] Nessuno scarto che cresce a salti e xrun a zero in 10 minuti di continuo sul Pixel 7a, cuffia cablata — manual: musicista (2026-12-05, altoparlante: 10:31, scarto massimo 0,74 ms, 0 xrun, 0,0 ppm; manca la prova con la cuffia cablata)
+- [x] Stessa prova con cuffia Bluetooth; i pallini coincidono con il suono — manual: musicista (2026-12-05, Pixel 7a)
 - [ ] Click entro 150 ms dal tocco con cuffia cablata (a orecchio) — manual: musicista
 - [ ] Scelta della variante del 6/8 dopo l'ascolto, registrata in `docs/02-decisioni.md` — manual: musicista
 - [ ] Scollegando la cuffia il click si ferma e non esce dall'altoparlante — manual: musicista
