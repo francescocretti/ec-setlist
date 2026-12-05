@@ -159,6 +159,17 @@ scaffold del progetto con la Foundation adattata a Expo.
   richiedono Android: il flusso Oboe, il filtro degli eventi in
   `OboeEngine::poll`, JNI e il modulo Kotlin. Si verificano sul Pixel 7a con
   le prove manuali.
+- Terza e quarta revisione:
+  - la fine dell'attacco ferma il motore dentro `poll`, sotto il lock di
+    `start`; l'evento porta la sequenza e l'adattatore scarta quello di una
+    partenza già sostituita;
+  - una partenza fallita chiude il flusso; una partenza dopo una
+    disconnessione non ancora letta apre un flusso nuovo;
+  - gli errori audio vanno nel log di Android (tag `Metronome`), con il
+    risultato di Oboe o l'eccezione;
+  - gli accenti si distinguono anche per dimensione e TalkBack legge la riga
+    dei pallini come un solo elemento;
+  - il pulsante CLICK ha un'altezza minima, non fissa.
 - `premerge` chiama `yarn test` con le opzioni di copertura di Vitest:
   `scripts/test.mjs` le traduce in quelle di Jest e poi esegue i test nativi.
   L'ambito della copertura (`collectCoverageFrom` in `jest.config.js`) è il
