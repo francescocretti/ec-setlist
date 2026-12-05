@@ -60,6 +60,14 @@ void OboeEngine::closeStream() {
 
 bool OboeEngine::start(const Pattern& pattern, int32_t bars, int64_t sequence) {
   std::lock_guard<std::mutex> lock(mutex_);
+  if (disconnected_.exchange(false)) {
+    // Oboe already closed this stream (output lost) and no poll has seen it
+    // yet: drop it and open a new one, instead of failing on a closed stream
+    // and reporting a stale interruption later.
+    stream_.reset();
+    scheduler_.reset();
+    waiting_.clear();
+  }
   if (!stream_ && !openStream()) {
     return false;
   }
