@@ -7,6 +7,7 @@
 
 using metronome::Accent;
 using metronome::DueEvent;
+using metronome::isPlayable;
 using metronome::kMaxPulsesPerBar;
 using metronome::OboeEngine;
 using metronome::Pattern;
@@ -22,7 +23,7 @@ OboeEngine* engineOf(jlong handle) { return reinterpret_cast<OboeEngine*>(handle
 // Returns false for a pattern the scheduler cannot play.
 bool readPattern(JNIEnv* env, jdouble pulsesPerMinute, jintArray accents, Pattern& pattern) {
   const jsize count = env->GetArrayLength(accents);
-  if (pulsesPerMinute <= 0.0 || count <= 0 || count > kMaxPulsesPerBar) {
+  if (count <= 0 || count > kMaxPulsesPerBar) {
     return false;
   }
   std::vector<jint> values(static_cast<size_t>(count));
@@ -36,7 +37,8 @@ bool readPattern(JNIEnv* env, jdouble pulsesPerMinute, jintArray accents, Patter
     }
     pattern.accents[static_cast<size_t>(i)] = static_cast<Accent>(value);
   }
-  return true;
+  // Rejects NaN, infinite and out-of-range tempos (CORE-CONTRACT-001).
+  return isPlayable(pattern);
 }
 
 }  // namespace

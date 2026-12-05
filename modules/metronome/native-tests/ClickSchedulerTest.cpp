@@ -182,6 +182,25 @@ void testStopSilencesNewPulses() {
   check(events.size() == 3, "3 beats before the stop, got " + std::to_string(events.size()));
 }
 
+void testRejectsUnplayablePatterns() {
+  std::puts("Contract: only finite tempos up to 900 pulses per minute");
+  check(metronome::isPlayable(fourFour(900.0)), "900 pulses per minute is playable");
+  check(!metronome::isPlayable(fourFour(900.5)), "above 900 is refused");
+  check(!metronome::isPlayable(fourFour(0.0)), "zero is refused");
+  check(!metronome::isPlayable(fourFour(-60.0)), "a negative tempo is refused");
+  check(!metronome::isPlayable(fourFour(std::nan(""))), "NaN is refused");
+  check(!metronome::isPlayable(fourFour(INFINITY)), "infinity is refused");
+  check(!metronome::isPlayable(makePattern(120.0, {})), "an empty bar is refused");
+  Pattern badAccent = fourFour(120.0);
+  badAccent.accents[1] = static_cast<Accent>(7);
+  check(!metronome::isPlayable(badAccent), "an unknown accent is refused");
+  ClickScheduler scheduler(kSampleRate);
+  check(!scheduler.start(fourFour(std::nan("")), 0), "start refuses NaN");
+  check(!scheduler.start(fourFour(120.0), -1), "start refuses negative bars");
+  check(scheduler.start(fourFour(120.0), 0), "start accepts a valid pattern");
+  check(!scheduler.update(fourFour(1e6)), "update refuses an absurd tempo");
+}
+
 void testClickIsShortAndBounded() {
   std::puts("Click sound: 35 ms, within [-1, 1], starts silent");
   const auto click = metronome::makeClick(kSampleRate, 1760.0, 35.0, 0.9F);
@@ -203,6 +222,7 @@ int main() {
   testCountInPlaysTwoBarsThenEnds();
   testUpdateAppliesOnTheNextBarLine();
   testStopSilencesNewPulses();
+  testRejectsUnplayablePatterns();
   testClickIsShortAndBounded();
   if (failures > 0) {
     std::fprintf(stderr, "%d check(s) failed\n", failures);

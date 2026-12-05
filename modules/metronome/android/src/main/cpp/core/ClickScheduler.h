@@ -18,6 +18,10 @@ enum class Accent : int32_t { Normal = 0, Secondary = 1, Strong = 2 };
 
 constexpr int32_t kMaxPulsesPerBar = 32;
 constexpr double kSecondsPerMinute = 60.0;
+// The fastest pattern JavaScript can build: 300 BPM on the dotted quarter with
+// every eighth, 3 x 300. Keep in step with MAX_PULSES_PER_MINUTE in
+// src/features/metronomo/metronomo.constants.ts.
+constexpr double kMaxPulsesPerMinute = 900.0;
 
 // A plain value, copied through the lock-free command queue.
 struct Pattern {
@@ -25,6 +29,10 @@ struct Pattern {
   int32_t pulsesPerBar = 0;
   std::array<Accent, kMaxPulsesPerBar> accents{};
 };
+
+// True for a pattern the scheduler can play: a finite tempo in
+// (0, kMaxPulsesPerMinute], 1 to kMaxPulsesPerBar pulses, known accents.
+bool isPlayable(const Pattern& pattern);
 
 enum class EventType : int32_t { Beat = 0, Ended = 1 };
 
@@ -88,7 +96,8 @@ class ClickScheduler {
 
   explicit ClickScheduler(int32_t sampleRate);
 
-  // Control thread. Each returns false if the command queue is full.
+  // Control thread. Each returns false if the command queue is full or the
+  // pattern is not playable.
   bool start(const Pattern& pattern, int32_t bars);
   bool update(const Pattern& pattern);
   bool stop();

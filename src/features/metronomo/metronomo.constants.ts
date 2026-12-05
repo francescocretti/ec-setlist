@@ -14,6 +14,12 @@ export const MAX_PULSES_PER_BAR = 32
 /** Note lengths, in eighth notes. */
 export const EIGHTHS_PER_QUARTER = 2
 export const EIGHTHS_PER_DOTTED_QUARTER = 3
+/**
+ * The fastest pattern: MAX_BPM on the dotted quarter, every eighth clicked.
+ * The native engine refuses anything faster (kMaxPulsesPerMinute in
+ * modules/metronome/android/src/main/cpp/core/ClickScheduler.h).
+ */
+export const MAX_PULSES_PER_MINUTE = MAX_BPM * EIGHTHS_PER_DOTTED_QUARTER
 export const EIGHTHS_PER_WHOLE = 8
 
 /** Eighths grouped in compound metres (6/8, 9/8, 12/8) and in odd ones. */

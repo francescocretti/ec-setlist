@@ -40,6 +40,24 @@ std::vector<float> makeClick(int32_t sampleRate, double frequencyHz,
   return samples;
 }
 
+bool isPlayable(const Pattern& pattern) {
+  if (!std::isfinite(pattern.pulsesPerMinute) || pattern.pulsesPerMinute <= 0.0
+      || pattern.pulsesPerMinute > kMaxPulsesPerMinute) {
+    return false;
+  }
+  if (pattern.pulsesPerBar <= 0 || pattern.pulsesPerBar > kMaxPulsesPerBar) {
+    return false;
+  }
+  for (int32_t i = 0; i < pattern.pulsesPerBar; ++i) {
+    const auto accent = static_cast<int32_t>(pattern.accents[static_cast<size_t>(i)]);
+    if (accent < static_cast<int32_t>(Accent::Normal)
+        || accent > static_cast<int32_t>(Accent::Strong)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 ClickScheduler::ClickScheduler(int32_t sampleRate) : sampleRate_(sampleRate) {
   clicks_[static_cast<size_t>(Accent::Normal)] =
       makeClick(sampleRate, kNormalHz, kClickMs, kNormalGain);
@@ -50,10 +68,16 @@ ClickScheduler::ClickScheduler(int32_t sampleRate) : sampleRate_(sampleRate) {
 }
 
 bool ClickScheduler::start(const Pattern& pattern, int32_t bars) {
+  if (!isPlayable(pattern) || bars < 0) {
+    return false;
+  }
   return commands_.push(Command{CommandType::Start, pattern, bars});
 }
 
 bool ClickScheduler::update(const Pattern& pattern) {
+  if (!isPlayable(pattern)) {
+    return false;
+  }
   return commands_.push(Command{CommandType::Update, pattern, 0});
 }
 
@@ -133,7 +157,9 @@ void ClickScheduler::triggerPulse() {
 void ClickScheduler::render(float* out, int32_t numFrames) {
   applyCommands();
   for (int32_t i = 0; i < numFrames; ++i) {
-    if (running_ && frame_ == nextPulseFrame_) {
+    // `>=`, not `==`: a pulse due in the past still sounds instead of
+    // silencing the click for good.
+    if (running_ && frame_ >= nextPulseFrame_) {
       triggerPulse();
     }
     float sample = 0.0F;

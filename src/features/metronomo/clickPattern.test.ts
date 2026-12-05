@@ -1,4 +1,5 @@
 import { barsForMode, buildClickPattern } from './clickPattern'
+import { MAX_BPM, MAX_PULSES_PER_MINUTE } from './metronomo.constants'
 
 describe('buildClickPattern', () => {
   describe('simple metres: BPM on the quarter note', () => {
@@ -65,6 +66,15 @@ describe('buildClickPattern', () => {
         .toEqual([2, 0, 1, 0, 0])
       expect(buildClickPattern(120, { numerator: 3, denominator: 8 }).accents).toEqual([2, 0, 0])
     })
+  })
+
+  it('never exceeds the native engine limit of 900 pulses per minute', () => {
+    const fastest = buildClickPattern(MAX_BPM, { numerator: 12, denominator: 8 }, {
+      reference: 'semiminima-puntata',
+      subdivision: 'crome',
+    })
+    expect(fastest.pulsesPerMinute).toBe(MAX_PULSES_PER_MINUTE)
+    expect(MAX_PULSES_PER_MINUTE).toBe(900)
   })
 
   describe('invalid input', () => {
