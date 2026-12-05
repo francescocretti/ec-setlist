@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Setlist · mockup</title>
+<style>
+  :root {
+    --bg: #0d0a0b; --surf: #17110f; --surf2: #221a1c; --line: #2f2427;
+    --testo: #f6eee9; --muto: #a18e8a; --primary: #b85b65; --gold: #f2c14e;
+    --gold-soft: #2a2110; --ok: #7fbf8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #050405; color: var(--testo); font-family: "Open Sans", system-ui, sans-serif; }
+  header.pagina { padding: 28px 24px 8px; max-width: 1400px; margin: 0 auto; }
+  header.pagina h1 { margin: 0 0 6px; font-size: 22px; }
+  header.pagina p { margin: 0; color: var(--muto); font-size: 14px; line-height: 1.5; max-width: 760px; }
+  .gruppo { max-width: 1400px; margin: 0 auto; padding: 18px 24px 8px; }
+  .gruppo h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; }
+  .fila { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { color: var(--muto); font-size: 13px; margin-top: 10px; max-width: 360px; line-height: 1.45; }
+  .tel { width: 360px; height: 760px; background: var(--bg); border: 1px solid var(--line); border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .tel.live { background: #000; }
+
+  /* ---------- Modifica ---------- */
+  .top { display: flex; align-items: center; gap: 10px; padding: 18px 16px 10px; }
+  .top h3 { margin: 0; font-size: 20px; flex: 1; }
+  .logo { height: 22px; opacity: .9; }
+  .btn-live { background: var(--primary); color: #fffaf2; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+  .cerca { margin: 0 16px 10px; background: var(--surf2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; color: var(--muto); font-size: 14px; }
+  .lista { flex: 1; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 8px; }
+  .riga { background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .riga .t { font-weight: 600; font-size: 15px; }
+  .riga .s { color: var(--muto); font-size: 12.5px; margin-top: 2px; }
+  .riga .dx { margin-left: auto; color: var(--muto); font-size: 12px; text-align: right; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muto); }
+  .tag.oro { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  .num { width: 24px; color: var(--muto); font-size: 13px; text-align: right; }
+  .maniglia { color: #5b4a4d; font-size: 16px; letter-spacing: -2px; }
+  .sep { color: var(--gold); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 4px 2px 40px; }
+  .fab { position: absolute; right: 18px; bottom: 84px; background: var(--primary); color: #fffaf2; border-radius: 16px; padding: 14px 18px; font-weight: 700; font-size: 14px; box-shadow: 0 6px 20px #0008; }
+  .tabbar { display: flex; border-top: 1px solid var(--line); background: var(--surf); }
+  .tabbar div { flex: 1; text-align: center; padding: 12px 0 16px; font-size: 12px; color: var(--muto); }
+  .tabbar div.on { color: var(--gold); font-weight: 700; }
+  .tabbar i { display: block; font-style: normal; font-size: 18px; margin-bottom: 2px; }
+
+  .form { flex: 1; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .campo label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muto); margin-bottom: 6px; }
+  .input { background: var(--surf2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 15px; }
+  .bpm { display: flex; align-items: center; gap: 8px; }
+  .bpm .v { flex: 1; text-align: center; font-size: 30px; font-weight: 700; background: var(--surf2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 0; }
+  .q { width: 46px; height: 46px; border-radius: 12px; background: var(--surf2); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .q.tap { width: auto; padding: 0 12px; font-size: 13px; font-weight: 700; }
+  .q.play { color: var(--primary); }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg div { flex: 1; min-width: 52px; text-align: center; padding: 10px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surf2); font-size: 13.5px; }
+  .seg div.on { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+  .seg small { display: block; font-size: 11px; color: var(--muto); font-weight: 400; margin-top: 2px; }
+  .anteprima { display: flex; align-items: center; gap: 14px; background: var(--surf); border: 1px solid var(--primary); border-radius: 14px; padding: 10px 12px; }
+  .anteprima .pl { width: 52px; height: 52px; border-radius: 14px; background: var(--primary); color: #fffaf2; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .anteprima .et { font-size: 12px; color: var(--muto); }
+  .anteprima .bt { display: flex; gap: 10px; margin-top: 8px; }
+  .anteprima .bt i { width: 16px; height: 16px; border-radius: 999px; border: 2px solid #4a3a3d; }
+  .anteprima .bt i.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .due { display: flex; gap: 10px; } .due > * { flex: 1; }
+  .salva { margin: 10px 16px 18px; background: var(--primary); color: #fffaf2; text-align: center; border-radius: 14px; padding: 15px; font-weight: 700; }
+
+  /* ---------- Live ---------- */
+  .lbar { display: flex; align-items: center; gap: 12px; padding: 14px 18px 6px; color: var(--muto); font-size: 14px; }
+  .lbar .x { width: 34px; height: 34px; border-radius: 999px; border: 2px solid #3a2e30; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .lbar .back { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; color: var(--testo); font-weight: 700; font-size: 14px; }
+  .lbar .esci { margin-left: auto; border: 2px solid #3a2e30; border-radius: 10px; padding: 5px 10px; font-size: 13px; color: var(--muto); }
+  .slist { flex: 1; padding: 4px 14px 16px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+  .slist .r { display: flex; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid #1c1517; }
+  .slist .r .n { width: 26px; text-align: right; color: var(--muto); font-size: 18px; font-weight: 700; }
+  .slist .r .t { font-size: 23px; font-weight: 800; text-transform: uppercase; line-height: 1.1; flex: 1; }
+  .slist .r .m { color: var(--muto); font-size: 14px; text-align: right; white-space: nowrap; }
+  .slist .r .m b { color: var(--gold); font-weight: 700; }
+  .slist .r.cur { border-color: var(--primary); background: #1a0f11; }
+  .slist .r.fatto .t { color: #6f5f5c; }
+  .slist .sepL { color: var(--gold); font-size: 12px; letter-spacing: .16em; padding: 4px 0 0 50px; }
+  .lbar .pos { margin-left: auto; font-weight: 700; color: var(--testo); font-size: 18px; border: 1px solid var(--line); border-radius: 10px; padding: 3px 10px; }
+  .corr { padding: 10px 20px 0; }
+  .corr .titolo { font-size: 46px; line-height: 1.02; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; }
+  .corr .bpmL { font-size: 40px; font-weight: 800; margin-top: 10px; }
+  .corr .bpmL span { font-size: 20px; color: var(--muto); font-weight: 600; margin-left: 6px; }
+  .corr .ton { font-size: 20px; color: var(--testo); margin-top: 4px; }
+  .note { margin: 14px 20px 0; border-left: 3px solid var(--primary); padding: 6px 0 6px 12px; font-size: 21px; line-height: 1.3; color: #e9dfd9; }
+  .beats { display: flex; gap: 14px; justify-content: center; margin: 22px 0 10px; }
+  .beats div { width: 22px; height: 22px; border-radius: 999px; border: 2px solid #4a3a3d; }
+  .beats div.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 18px var(--gold); }
+  .beats div.next { border-color: var(--testo); }
+  .conto { text-align: center; color: var(--muto); font-size: 13px; letter-spacing: .1em; margin-bottom: 10px; }
+  .click { margin: 0 20px; height: 76px; border-radius: 18px; border: 2px solid var(--primary); color: var(--testo); display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 800; letter-spacing: .04em; }
+  .click small { font-size: 15px; font-weight: 600; color: var(--muto); letter-spacing: 0; }
+  .click.attivo { background: var(--primary); color: #fffaf2; }
+  .click.attivo small { color: #fffaf2cc; }
+  .dopo { margin: auto 20px 0; padding-top: 14px; border-top: 1px solid #241c1e; }
+  .dopo .et { font-size: 12px; letter-spacing: .16em; color: var(--muto); }
+  .dopo .t { font-size: 28px; font-weight: 700; color: #cbbdb8; margin-top: 2px; }
+  .dopo .s { font-size: 17px; color: var(--muto); margin-top: 2px; }
+  .avviso { display: inline-block; margin-top: 8px; color: var(--gold); border: 1px solid var(--gold); background: var(--gold-soft); border-radius: 10px; padding: 5px 10px; font-size: 15px; font-weight: 700; }
+  .nav { display: flex; gap: 12px; padding: 16px 20px 22px; }
+  .nav div { height: 78px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; }
+  .nav .ind { width: 84px; background: #140f10; border: 1px solid var(--line); color: var(--muto); }
+  .nav .av { flex: 1; background: var(--primary); color: #fffaf2; letter-spacing: .06em; }
+  .nav .av.off { background: #1b1415; color: #5b4a4d; }
+
+  .scelta-live { padding: 4px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .scelta-live .c { border: 1px solid var(--line); background: #0d0a0b; border-radius: 18px; padding: 18px; }
+  .scelta-live .c .t { font-size: 24px; font-weight: 800; }
+  .scelta-live .c .s { color: var(--muto); font-size: 15px; margin-top: 4px; }
+  .scelta-live .c.prima { border-color: var(--primary); }
+  .riprendi { margin: 4px 18px 6px; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 18px; padding: 16px; color: var(--gold); }
+  .riprendi b { display: block; font-size: 18px; color: var(--testo); margin: 4px 0 12px; }
+  .riprendi .b { display: flex; gap: 10px; } .riprendi .b div { flex: 1; text-align: center; border-radius: 12px; padding: 12px; font-weight: 700; }
+  .riprendi .si { background: var(--gold); color: #1a1406; } .riprendi .no { border: 1px solid #5c4a1c; }
+  .pausa { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .pausa .p { font-size: 72px; font-weight: 800; color: var(--gold); letter-spacing: .08em; }
+  .pausa .s { color: var(--muto); font-size: 18px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="pagina">
+  <h1>Setlist · mockup</h1>
+  <p>Bozza delle schermate principali, da discutere. Due modalità: <b>Modifica</b> (archivio dei brani e scalette, stile ec-cash) e <b>Live</b> (tutto schermo, fondo nero, testo grande, leggibile da 1–2 metri; vista scaletta → vista brano). Tutto in verticale. Dati di esempio inventati.</p>
+</header>
+
+<section class="gruppo">
+  <h2>Live</h2>
+  <div class="fila">
+
+    <figure>
+      <div class="tel live">
+        <div class="lbar">Bologna – Covo<div class="esci">Esci ⟳</div></div>
+        <div class="slist">
+          <div class="r fatto"><span class="n">1</span><span class="t">Rito</span><span class="m">— · Std</span></div>
+          <div class="r fatto"><span class="n">2</span><span class="t">Circo elettrico</span><span class="m">168 · Std</span></div>
+          <div class="r fatto"><span class="n">3</span><span class="t">Fumo</span><span class="m">132 · Std</span></div>
+          <div class="r fatto"><span class="n">4</span><span class="t">Sabbia</span><span class="m">110 · Std</span></div>
+          <div class="r cur"><span class="n">5</span><span class="t">Nero su nero</span><span class="m">120 · Std</span></div>
+          <div class="r"><span class="n">6</span><span class="t">Lampi</span><span class="m">140 · <b>Drop D</b></span></div>
+          <div class="r"><span class="n">7</span><span class="t">Ferro</span><span class="m">150 · Drop D</span></div>
+          <div class="sepL">PAUSA</div>
+          <div class="r"><span class="n">8</span><span class="t">Ombre lunghe</span><span class="m">96 · <b>Std</b></span></div>
+          <div class="r"><span class="n">9</span><span class="t">Vetro</span><span class="m">104 · Std</span></div>
+          <div class="r"><span class="n">10</span><span class="t">Corsa</span><span class="m">176 · Std</span></div>
+        </div>
+      </div>
+      <figcaption><b>Vista scaletta (entrata nel Live).</b> La scaletta di carta, in grande. Un tocco su un brano apre la vista brano da lì: è anche il modo di saltare un pezzo. In rosa il brano in corso, in oro i cambi di accordatura. "Esci" con pressione prolungata.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel live">
+        <div class="lbar"><div class="back">‹ Scaletta</div>Bologna – Covo<div class="pos">5 / 14</div></div>
+        <div class="corr">
+          <div class="titolo">Nero su nero</div>
+          <div class="bpmL">120<span>BPM · 4/4</span></div>
+          <div class="ton">Mi minore · Standard</div>
+        </div>
+        <div class="note">Parte Franz da solo, 4 giri.<br>Finale secco sul 4.</div>
+        <div class="beats"><div></div><div></div><div></div><div></div></div>
+        <div class="conto">&nbsp;</div>
+        <div class="click">▶ CLICK <small>Attacco · 2 battute</small></div>
+        <div class="dopo">
+          <div class="et">DOPO</div>
+          <div class="t">Lampi</div>
+          <div class="s">140 BPM · 6/8 · Drop D</div>
+          <div class="avviso">⚠ Cambio accordatura: Drop D</div>
+        </div>
+        <div class="nav"><div class="ind">‹</div><div class="av">AVANTI ›</div></div>
+      </div>
+      <figcaption><b>Vista brano, a riposo.</b> Brano in corso in alto, Dopo in basso, Avanti sotto il pollice. Swipe a sinistra = Avanti. In oro il cambio di accordatura. Il click parte solo con il pulsante.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel live">
+        <div class="lbar"><div class="back">‹ Scaletta</div>Bologna – Covo<div class="pos">5 / 14</div></div>
+        <div class="corr">
+          <div class="titolo">Nero su nero</div>
+          <div class="bpmL">120<span>BPM · 4/4</span></div>
+          <div class="ton">Mi minore · Standard</div>
+        </div>
+        <div class="note">Parte Franz da solo, 4 giri.<br>Finale secco sul 4.</div>
+        <div class="beats"><div class="on"></div><div class="next"></div><div></div><div></div></div>
+        <div class="conto">BATTUTA 2 DI 2</div>
+        <div class="click attivo">■ STOP <small>Attacco in corso</small></div>
+        <div class="dopo">
+          <div class="et">DOPO</div>
+          <div class="t">Lampi</div>
+          <div class="s">140 BPM · 6/8 · Drop D</div>
+          <div class="avviso">⚠ Cambio accordatura: Drop D</div>
+        </div>
+        <div class="nav"><div class="ind">‹</div><div class="av">AVANTI ›</div></div>
+      </div>
+      <figcaption><b>Click in corso.</b> Un solo pulsante: parte nella modalità del brano (qui Attacco, 2 battute) e al suo BPM. Primo battito in oro. Nessun controllo del metronomo nel live.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel live">
+        <div class="lbar"><div class="back">‹ Scaletta</div>Bologna – Covo<div class="pos">14 / 14</div></div>
+        <div class="corr">
+          <div class="titolo">Circo elettrico</div>
+          <div class="bpmL">168<span>BPM · 4/4</span></div>
+          <div class="ton">La maggiore · Standard</div>
+        </div>
+        <div class="note">Lungo, ripetere il ritornello finché Pil non chiude.</div>
+        <div class="beats"><div></div><div></div><div></div><div></div></div>
+        <div class="conto">&nbsp;</div>
+        <div class="click">▶ CLICK <small>Continuo</small></div>
+        <div class="dopo">
+          <div class="et">DOPO</div>
+          <div class="t">Fine</div>
+          <div class="s">Ultimo brano della scaletta</div>
+        </div>
+        <div class="nav"><div class="ind">‹</div><div class="av off">AVANTI ›</div></div>
+      </div>
+      <figcaption><b>Ultimo brano.</b> Dopo dice "Fine", Avanti spento. Con ‹ Scaletta si torna alla vista scaletta.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel live">
+        <div class="lbar"><div class="back">‹ Modifica</div>Live</div>
+        <div class="riprendi">Live interrotto<b>Riprendi Bologna – Covo dal brano 5?</b><div class="b"><div class="no">No</div><div class="si">Riprendi</div></div></div>
+        <div class="scelta-live">
+          <div class="c prima"><div class="t">Bologna – Covo</div><div class="s">Sab 12 dic · 14 brani</div></div>
+          <div class="c"><div class="t">Torino – Spazio 211</div><div class="s">Ven 4 dic · 12 brani</div></div>
+          <div class="c"><div class="t">Set acustico</div><div class="s">8 brani</div></div>
+        </div>
+      </div>
+      <figcaption><b>Scegli la scaletta.</b> Card grandi, un tocco apre la vista scaletta. Se un live si è interrotto, prima la proposta di riprenderlo.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel live">
+        <div class="lbar"><div class="back">‹ Scaletta</div>Bologna – Covo<div class="pos">8 / 14</div></div>
+        <div class="pausa"><div class="p">PAUSA</div><div class="s">Fine del primo set</div></div>
+        <div class="dopo">
+          <div class="et">DOPO</div>
+          <div class="t">Ombre lunghe</div>
+          <div class="s">96 BPM · 3/4 · Standard</div>
+        </div>
+        <div class="nav"><div class="ind">‹</div><div class="av">AVANTI ›</div></div>
+      </div>
+      <figcaption><b>Separatore (proposta).</b> Pausa, Bis o Set 2 come elemento della scaletta, senza click.</figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section class="gruppo">
+  <h2>Modifica</h2>
+  <div class="fila">
+
+    <figure>
+      <div class="tel">
+        <div class="top"><img class="logo" src="ec-logo-cream.png" alt="Electric Circus"><h3>Brani</h3><div class="btn-live">LIVE</div></div>
+        <div class="cerca">Cerca un brano…</div>
+        <div class="lista">
+          <div class="riga"><div><div class="t">Circo elettrico</div><div class="s">168 · 4/4 · La · Standard</div></div><div class="dx"><span class="tag">Continuo</span></div></div>
+          <div class="riga"><div><div class="t">Lampi</div><div class="s">140 · 6/8 · Re min · Drop D</div></div><div class="dx"><span class="tag">Attacco</span></div></div>
+          <div class="riga"><div><div class="t">Nero su nero</div><div class="s">120 · 4/4 · Mi min · Standard</div></div><div class="dx"><span class="tag">Attacco</span></div></div>
+          <div class="riga"><div><div class="t">Ombre lunghe</div><div class="s">96 · 3/4 · Sol · Standard</div></div><div class="dx"><span class="tag">Attacco</span></div></div>
+          <div class="riga"><div><div class="t">Rito</div><div class="s">BPM non impostato</div></div><div class="dx"><span class="tag">Nessuno</span></div></div>
+        </div>
+        <div class="fab">+ Brano</div>
+        <div class="tabbar"><div><i>☰</i>Scalette</div><div class="on"><i>♪</i>Brani</div><div><i>⋯</i>Altro</div></div>
+      </div>
+      <figcaption><b>Archivio dei brani.</b> Un solo archivio, usato da tutte le scalette. Su ogni riga i dati che servono a colpo d'occhio e la modalità del click.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel">
+        <div class="top"><h3>‹ Nero su nero</h3></div>
+        <div class="form">
+          <div class="campo"><label>Titolo</label><div class="input">Nero su nero</div></div>
+          <div class="campo"><label>BPM</label><div class="bpm"><div class="q">−</div><div class="v">120</div><div class="q">+</div><div class="q tap">TAP</div></div></div>
+          <div class="campo"><label>Metro</label><div class="seg"><div>3/4</div><div class="on">4/4</div><div>6/8</div><div>7/8</div><div>Altro</div></div></div>
+          <div class="campo"><label>Click nel live</label><div class="seg"><div class="on">Attacco<small>2 battute</small></div><div>Continuo<small>finché lo fermo</small></div><div>Nessuno<small>&nbsp;</small></div></div></div>
+          <div class="anteprima"><div class="pl">■</div><div><div class="et">Anteprima · Attacco · battuta 1 di 2</div><div class="bt"><i class="on"></i><i></i><i></i><i></i></div></div></div>
+          <div class="due"><div class="campo"><label>Tonalità</label><div class="input">Mi minore</div></div><div class="campo"><label>Accordatura</label><div class="input">Standard</div></div></div>
+          <div class="campo"><label>Note</label><div class="input" style="min-height:52px">Parte Franz da solo, 4 giri. Finale secco sul 4.</div></div>
+        </div>
+        <div class="salva">Salva</div>
+      </div>
+      <figcaption><b>Brano, con anteprima in corso.</b> Qui si decide tutto del metronomo: BPM, metro, modalità del click. L'anteprima suona come nel Live, anche prima di salvare; cambiando BPM o metro si aggiorna alla battuta dopo. TAP (proposta) aiuta a trovare il BPM.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel">
+        <div class="top"><h3>‹ Bologna – Covo</h3></div>
+        <div class="cerca" style="color:var(--testo)">Sab 12 dic · Covo Club · 14 brani</div>
+        <div class="lista">
+          <div class="riga"><span class="num">1</span><div><div class="t">Rito</div><div class="s">— · Standard</div></div><span class="dx maniglia">⋮⋮</span></div>
+          <div class="riga"><span class="num">2</span><div><div class="t">Circo elettrico</div><div class="s">168 · 4/4 · Standard</div></div><span class="dx maniglia">⋮⋮</span></div>
+          <div class="riga"><span class="num">3</span><div><div class="t">Nero su nero</div><div class="s">120 · 4/4 · Standard</div></div><span class="dx maniglia">⋮⋮</span></div>
+          <div class="riga"><span class="num">4</span><div><div class="t">Lampi</div><div class="s">140 · 6/8 · <span class="tag oro">Drop D</span></div></div><span class="dx maniglia">⋮⋮</span></div>
+          <div class="sep">Pausa</div>
+          <div class="riga"><span class="num">5</span><div><div class="t">Ombre lunghe</div><div class="s">96 · 3/4 · Standard</div></div><span class="dx maniglia">⋮⋮</span></div>
+          <div class="riga" style="border-style:dashed;justify-content:center;color:var(--muto)">+ Aggiungi brani &nbsp;·&nbsp; + Separatore</div>
+        </div>
+        <div class="salva">▶ Avvia live</div>
+      </div>
+      <figcaption><b>Scaletta.</b> Brani presi dall'archivio, riordinabili trascinando. In oro i cambi di accordatura rispetto al brano prima.</figcaption>
+    </figure>
+
+    <figure>
+      <div class="tel">
+        <div class="top"><img class="logo" src="ec-logo-cream.png" alt="Electric Circus"><h3>Scalette</h3><div class="btn-live">LIVE</div></div>
+        <div class="lista" style="padding-top:6px">
+          <div class="riga"><div><div class="t">Bologna – Covo</div><div class="s">Sab 12 dic · Covo Club</div></div><div class="dx">14 brani</div></div>
+          <div class="riga"><div><div class="t">Torino – Spazio 211</div><div class="s">Ven 4 dic</div></div><div class="dx">12 brani</div></div>
+          <div class="riga"><div><div class="t">Set acustico</div><div class="s">Senza data</div></div><div class="dx">8 brani</div></div>
+        </div>
+        <div class="fab">+ Scaletta</div>
+        <div class="tabbar"><div class="on"><i>☰</i>Scalette</div><div><i>♪</i>Brani</div><div><i>⋯</i>Altro</div></div>
+      </div>
+      <figcaption><b>Scalette.</b> Più scalette dallo stesso archivio. Duplica (pressione lunga) per partire da quella della sera prima.</figcaption>
+    </figure>
+
+  </div>
+</section>
+<div style="height:40px"></div>
+</body>
+</html>
