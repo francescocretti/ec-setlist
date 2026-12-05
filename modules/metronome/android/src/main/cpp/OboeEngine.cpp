@@ -57,11 +57,16 @@ bool OboeEngine::start(const Pattern& pattern, int32_t bars, int64_t sequence) {
   measuring_ = false;
   stats_ = Stats{};
   ++run_;
+  // On failure the stream is closed, so that a retry starts clean instead of
+  // reusing a stream opened but not started, with a start already queued.
   if (!scheduler_->start(pattern, bars, run_, sequence)) {
+    closeStream();
     return false;
   }
-  if (stream_->getState() != oboe::StreamState::Started) {
-    return stream_->requestStart() == oboe::Result::OK;
+  if (stream_->getState() != oboe::StreamState::Started
+      && stream_->requestStart() != oboe::Result::OK) {
+    closeStream();
+    return false;
   }
   return true;
 }
