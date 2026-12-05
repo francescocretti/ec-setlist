@@ -1,0 +1,40 @@
+import type { ClickPattern } from './metronomo.types'
+
+export type BeatEvent = {
+  bar: number
+  pulseInBar: number
+  accent: ClickPattern['accents'][number]
+}
+
+export type MetronomeStats = {
+  beats: number
+  lastDeviationMs: number
+  maxDeviationMs: number
+  elapsedSeconds: number
+  xruns: number
+  outputLatencyMs: number
+  sampleRate: number
+  framesPerBurst: number
+  lowLatency: boolean
+  exclusive: boolean
+  timestamped: boolean
+}
+
+export type MetronomeListener = {
+  onBeat: (event: BeatEvent) => void
+  /** The count-in finished its bars. */
+  onEnded: () => void
+  /** The audio output was lost, for example headphones unplugged (RF-3B). */
+  onInterrupted: () => void
+}
+
+/** STRUCT-PORT-001: the click engine as the features see it. */
+export type MetronomePort = {
+  /** `bars` 0 plays until stopped. Returns false if audio could not start. */
+  start: (pattern: ClickPattern, bars: number) => boolean
+  /** Applies a new pattern from the next bar line, without stopping. */
+  update: (pattern: ClickPattern) => void
+  stop: () => void
+  getStats: () => MetronomeStats
+  subscribe: (listener: MetronomeListener) => () => void
+}

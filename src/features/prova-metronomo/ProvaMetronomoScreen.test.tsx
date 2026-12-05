@@ -1,0 +1,145 @@
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
+
+import type { MetronomeListener, MetronomePort, MetronomeStats } from '../metronomo/metronomePort'
+import { ProvaMetronomoScreen } from './ProvaMetronomoScreen'
+
+jest.mock('expo-keep-awake', () => ({ useKeepAwake: jest.fn() }))
+
+const STATS: MetronomeStats = {
+  beats: 0,
+  lastDeviationMs: 0,
+  maxDeviationMs: 0,
+  elapsedSeconds: 0,
+  xruns: 0,
+  outputLatencyMs: 12,
+  sampleRate: 48000,
+  framesPerBurst: 96,
+  lowLatency: true,
+  exclusive: true,
+  timestamped: true,
+}
+
+type FakeMetronome = MetronomePort & {
+  start: jest.Mock
+  update: jest.Mock
+  stop: jest.Mock
+  emit: () => MetronomeListener
+}
+
+const createFakeMetronome = (startResult = true): FakeMetronome => {
+  let listener: MetronomeListener | null = null
+  return {
+    start: jest.fn(() => startResult),
+    update: jest.fn(),
+    stop: jest.fn(),
+    getStats: () => STATS,
+    subscribe: (next) => {
+      listener = next
+      return () => {
+        listener = null
+      }
+    },
+    emit: () => {
+      if (listener === null) {
+        throw new Error('not subscribed')
+      }
+      return listener
+    },
+  }
+}
+
+const press = async (name: string | RegExp) => {
+  await fireEvent.press(screen.getByRole('button', { name }))
+}
+
+describe('ProvaMetronomoScreen', () => {
+  it('starts a 2-bar count-in of 4/4 at 120 BPM by default', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await press('Avvia il click')
+
+    expect(metronome.start).toHaveBeenCalledWith({ pulsesPerMinute: 120, accents: [2, 0, 0, 0] }, 2)
+    expect(screen.getByRole('button', { name: 'Ferma il click' })).toBeOnTheScreen()
+  })
+
+  it('runs continuously when Continuo is chosen', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Continuo' }))
+    await press('Avvia il click')
+
+    expect(metronome.start).toHaveBeenCalledWith(expect.anything(), 0)
+  })
+
+  it('sends a BPM change while playing as an update, without restarting', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await press('Avvia il click')
+    await press('Aumenta di 5 BPM')
+
+    expect(metronome.update).toHaveBeenCalledWith({ pulsesPerMinute: 125, accents: [2, 0, 0, 0] })
+    expect(metronome.start).toHaveBeenCalledTimes(1)
+  })
+
+  it('offers the 6/8 variants and plays every eighth by default', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await fireEvent.press(screen.getByRole('radio', { name: '6/8' }))
+    expect(screen.getByRole('radio', { name: 'Semiminima puntata ♩.' })).toBeOnTheScreen()
+    await press('Avvia il click')
+
+    expect(metronome.start)
+      .toHaveBeenCalledWith({ pulsesPerMinute: 240, accents: [2, 0, 0, 1, 0, 0] }, 2)
+  })
+
+  it('shows the sounding beat and returns to idle when the count-in ends', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await press('Avvia il click')
+
+    await act(() => {
+      metronome.emit().onBeat({ bar: 0, pulseInBar: 1, accent: 0 })
+    })
+    expect(screen.getByLabelText('Battito 2 di 4')).toBeOnTheScreen()
+
+    await act(() => {
+      metronome.emit().onEnded()
+    })
+    expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
+  })
+
+  it('tells the user when the audio output is lost', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await press('Avvia il click')
+
+    await act(() => {
+      metronome.emit().onInterrupted()
+    })
+
+    expect(screen.getByText(/cuffia scollegata/)).toBeOnTheScreen()
+    expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
+  })
+
+  it('reports an audio start failure', async () => {
+    await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} />)
+
+    await press('Avvia il click')
+
+    expect(screen.getByText(/Non riesco ad avviare/)).toBeOnTheScreen()
+  })
+
+  it('stops the click when the user presses Stop', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+
+    await press('Avvia il click')
+    await press('Ferma il click')
+
+    expect(metronome.stop).toHaveBeenCalled()
+  })
+})
