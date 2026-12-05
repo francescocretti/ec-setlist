@@ -171,6 +171,19 @@ describe('ProvaMetronomoScreen', () => {
     expect(screen.getByLabelText('Battito 1 di 3')).toBeOnTheScreen()
   })
 
+  it('ignores a beat that arrives after Stop', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await press('Avvia il click')
+    await press('Ferma il click')
+
+    await act(() => {
+      metronome.emit().onBeat({ bar: 0, pulseInBar: 1, accent: 0, pattern: FOUR_FOUR })
+    })
+
+    expect(screen.getByLabelText('4 battiti per battuta')).toBeOnTheScreen()
+  })
+
   it('tells the user when the audio output is lost', async () => {
     const metronome = createFakeMetronome()
     await render(<ProvaMetronomoScreen metronome={metronome} />)

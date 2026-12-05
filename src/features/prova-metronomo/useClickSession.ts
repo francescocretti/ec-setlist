@@ -21,18 +21,32 @@ export const useClickSession = (port: MetronomePort, pattern: ClickPattern): Cli
   const [status, setStatus] = useState<ClickSessionStatus>('idle')
   const [beat, setBeat] = useState<BeatEvent | null>(null)
   const sentPattern = useRef<ClickPattern | null>(null)
+  // Beats reach JavaScript asynchronously: one sent just before a stop can
+  // arrive after it. Only a playing session shows beats; the ref changes with
+  // the status, before React re-renders.
+  const playing = useRef(false)
+
+  const settle = useCallback((next: ClickSessionStatus) => {
+    playing.current = next === 'playing'
+    setStatus(next)
+    if (next !== 'playing') {
+      setBeat(null)
+    }
+  }, [])
 
   useEffect(() => port.subscribe({
-    onBeat: setBeat,
+    onBeat: (event) => {
+      if (playing.current) {
+        setBeat(event)
+      }
+    },
     onEnded: () => {
-      setStatus('idle')
-      setBeat(null)
+      settle('idle')
     },
     onInterrupted: () => {
-      setStatus('interrupted')
-      setBeat(null)
+      settle('interrupted')
     },
-  }), [port])
+  }), [port, settle])
 
   useEffect(() => () => {
     port.stop()
@@ -46,22 +60,20 @@ export const useClickSession = (port: MetronomePort, pattern: ClickPattern): Cli
     sentPattern.current = pattern
     if (!port.update(pattern)) {
       port.stop()
-      setStatus('rejected')
-      setBeat(null)
+      settle('rejected')
     }
-  }, [port, pattern, status])
+  }, [port, pattern, status, settle])
 
   const play = useCallback((next: ClickPattern, bars: number) => {
     setBeat(null)
     sentPattern.current = next
-    setStatus(port.start(next, bars) ? 'playing' : 'failed')
-  }, [port])
+    settle(port.start(next, bars) ? 'playing' : 'failed')
+  }, [port, settle])
 
   const stop = useCallback(() => {
     port.stop()
-    setStatus('idle')
-    setBeat(null)
-  }, [port])
+    settle('idle')
+  }, [port, settle])
 
   return { status, beat, play, stop }
 }
