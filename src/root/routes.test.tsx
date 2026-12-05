@@ -10,6 +10,7 @@ import ProvaMetronomoRoute from '../app/prova-metronomo'
 import { createMemorySongRepository } from '../features/brani/test/memorySongRepository'
 import { EMPTY_SONG } from '../features/brani/song'
 import { createFakeMetronome } from '../features/metronomo/test/fakeMetronome'
+import { createMemorySetlistRepository } from '../features/scalette/test/memorySetlistRepository'
 import type { Dependencies } from './dependencies'
 
 let mockDependencies: Dependencies
@@ -33,6 +34,7 @@ const start = async (initialUrl: string) => {
   mockDependencies = {
     metronome: createFakeMetronome().metronome,
     songs: createMemorySongRepository([{ ...EMPTY_SONG, title: 'Lampi', bpm: 140 }]),
+    setlists: createMemorySetlistRepository(),
   }
   return renderRouter(ROUTES, { initialUrl })
 }

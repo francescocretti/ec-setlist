@@ -53,6 +53,8 @@ type Props = {
   metronome: MetronomePort
   /** null: a new song. */
   songId: number | null
+  /** RF-02: how many setlists contain the song. */
+  countSetlists: (songId: number) => Promise<number>
   /** Back to the list, after saving, cancelling or deleting. */
   onDone: () => void
 }
@@ -73,6 +75,20 @@ const patternOf = (song: SongDraft): ClickPattern =>
     ? SILENT_PATTERN
     : buildClickPattern(song.bpm, parseMetre(song.metre), DEFAULT_EIGHTH_OPTIONS)
 
+/** RF-02: the confirmation says how many setlists lose the song. */
+const removalMessage = (title: string, setlists: number | null): string => {
+  const archive = `"${title}" sarà tolto dall'archivio`
+  if (setlists === null) {
+    return `${archive} e dalle scalette che lo contengono.`
+  }
+  if (setlists === 0) {
+    return `${archive}. Non è in nessuna scaletta.`
+  }
+  return setlists === 1
+    ? `${archive}. È in 1 scaletta: sarà tolto anche da lì.`
+    : `${archive}. È in ${String(setlists)} scalette: sarà tolto anche da lì.`
+}
+
 const previewBars = (song: SongDraft): number =>
   barsForMode(song.clickMode === 'continuo' ? 'continuo' : 'attacco')
 
@@ -80,7 +96,9 @@ const previewBars = (song: SongDraft): number =>
 const NEW_SONG: SongDraft = { ...EMPTY_SONG, bpm: DEFAULT_BPM }
 
 /** RF-01, RF-04, RF-05..RF-07: create or edit a song, with the click preview. */
-export const SongFormScreen = ({ repository, metronome, songId, onDone }: Props): ReactElement => {
+export const SongFormScreen = (
+  { repository, metronome, songId, countSetlists, onDone }: Props,
+): ReactElement => {
   const [song, setSong] = useState<SongDraft>(NEW_SONG)
   const [status, setStatus] = useState<FormStatus>(songId === null ? 'ready' : 'loading')
   const [errors, setErrors] = useState<Partial<Record<SongField, string>>>({})
@@ -185,12 +203,13 @@ export const SongFormScreen = ({ repository, metronome, songId, onDone }: Props)
     }
   }
 
-  const confirmRemove = () => {
+  const confirmRemove = async () => {
     if (songId === null) {
       return
     }
     session.stop()
-    Alert.alert('Eliminare il brano?', `"${song.title}" sarà tolto dall'archivio.`, [
+    const count = await countSetlists(songId).catch(() => null)
+    Alert.alert('Eliminare il brano?', removalMessage(song.title, count), [
       { text: 'Annulla', style: 'cancel' },
       {
         text: 'Elimina',
@@ -333,7 +352,13 @@ export const SongFormScreen = ({ repository, metronome, songId, onDone }: Props)
         </Pressable>
       </View>
       {songId !== null && (
-        <Pressable accessibilityRole="button" onPress={confirmRemove} style={styles.danger}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            void confirmRemove()
+          }}
+          style={styles.danger}
+        >
           <Text style={styles.dangerText}>Elimina brano</Text>
         </Pressable>
       )}

@@ -21,11 +21,12 @@ const songIdOf = (param: string | undefined): number | null => {
 /** Route "/brano/[id]": the song form. */
 const BranoRoute = (): ReactElement => {
   const { id } = useLocalSearchParams<{ id: string }>()
-  const { songs, metronome } = useDependencies()
+  const { songs, setlists, metronome } = useDependencies()
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.background }}>
       <SongFormScreen
         key={id}
+        countSetlists={setlists.countContaining}
         metronome={metronome}
         onDone={() => {
           router.back()

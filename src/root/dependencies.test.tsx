@@ -12,6 +12,9 @@ jest.mock('../adapters/metronome/nativeMetronome', () => ({
 jest.mock('../adapters/db/sqliteSongRepository', () => ({
   createSqliteSongRepository: () => ({ name: 'songs' }),
 }))
+jest.mock('../adapters/db/sqliteSetlistRepository', () => ({
+  createSqliteSetlistRepository: () => ({ name: 'setlists' }),
+}))
 
 const open = jest.mocked(openAppDatabase)
 
@@ -27,7 +30,11 @@ describe('DependenciesProvider', () => {
     await render(<DependenciesProvider><Probe /></DependenciesProvider>)
 
     expect(await screen.findByText(
-      JSON.stringify({ metronome: { name: 'metronome' }, songs: { name: 'songs' } }),
+      JSON.stringify({
+        metronome: { name: 'metronome' },
+        songs: { name: 'songs' },
+        setlists: { name: 'setlists' },
+      }),
     )).toBeOnTheScreen()
   })
 
