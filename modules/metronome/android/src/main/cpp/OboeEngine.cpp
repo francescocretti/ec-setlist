@@ -56,7 +56,8 @@ bool OboeEngine::start(const Pattern& pattern, int32_t bars) {
   pulsesPerMinute_ = pattern.pulsesPerMinute;
   measuring_ = false;
   stats_ = Stats{};
-  if (!scheduler_->start(pattern, bars)) {
+  ++run_;
+  if (!scheduler_->start(pattern, bars, run_)) {
     return false;
   }
   if (stream_->getState() != oboe::StreamState::Started) {
@@ -139,6 +140,11 @@ std::vector<DueEvent> OboeEngine::poll(int64_t nowNanos, bool& interrupted) {
   }
   Event event;
   while (scheduler_->popEvent(event)) {
+    // Left in the queue, or rendered before the audio thread took the new
+    // start: a stale Ended would otherwise stop the run that replaced it.
+    if (event.run != run_) {
+      continue;
+    }
     waiting_.emplace_back(event, presentationNanos(event.frame, nowNanos));
   }
   while (!waiting_.empty() && waiting_.front().second <= nowNanos) {

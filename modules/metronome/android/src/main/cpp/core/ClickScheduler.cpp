@@ -67,22 +67,22 @@ ClickScheduler::ClickScheduler(int32_t sampleRate) : sampleRate_(sampleRate) {
       makeClick(sampleRate, kStrongHz, kClickMs, kStrongGain);
 }
 
-bool ClickScheduler::start(const Pattern& pattern, int32_t bars) {
+bool ClickScheduler::start(const Pattern& pattern, int32_t bars, int64_t run) {
   if (!isPlayable(pattern) || bars < 0) {
     return false;
   }
-  return commands_.push(Command{CommandType::Start, pattern, bars});
+  return commands_.push(Command{CommandType::Start, pattern, bars, run});
 }
 
 bool ClickScheduler::update(const Pattern& pattern) {
   if (!isPlayable(pattern)) {
     return false;
   }
-  return commands_.push(Command{CommandType::Update, pattern, 0});
+  return commands_.push(Command{CommandType::Update, pattern, 0, 0});
 }
 
 bool ClickScheduler::stop() {
-  return commands_.push(Command{CommandType::Stop, Pattern{}, 0});
+  return commands_.push(Command{CommandType::Stop, Pattern{}, 0, 0});
 }
 
 double ClickScheduler::framesPerPulse() const {
@@ -101,6 +101,7 @@ void ClickScheduler::applyCommands() {
       case CommandType::Start:
         pattern_ = command.pattern;
         barsLimit_ = command.bars;
+        run_ = command.run;
         hasPending_ = false;
         anchorFrame_ = frame_;
         anchorPulse_ = 0;
@@ -135,7 +136,7 @@ void ClickScheduler::triggerPulse() {
   if (barsLimit_ > 0 && bar_ >= barsLimit_) {
     running_ = false;
     events_.push(Event{EventType::Ended, frame_, pulseIndex_, bar_, 0, Accent::Normal,
-                       pattern_.pulsesPerMinute});
+                       pattern_.pulsesPerMinute, run_});
     return;
   }
 
@@ -143,7 +144,7 @@ void ClickScheduler::triggerPulse() {
   voice_ = &clicks_[static_cast<size_t>(accent)];
   voicePosition_ = 0;
   events_.push(Event{EventType::Beat, frame_, pulseIndex_, bar_, pulseInBar_, accent,
-                     pattern_.pulsesPerMinute});
+                     pattern_.pulsesPerMinute, run_});
 
   ++pulseInBar_;
   if (pulseInBar_ >= pattern_.pulsesPerBar) {

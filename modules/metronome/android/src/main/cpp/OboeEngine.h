@@ -69,6 +69,7 @@ class OboeEngine : public oboe::AudioStreamDataCallback,
 
   // Poll-thread state, guarded by mutex_.
   std::deque<std::pair<Event, int64_t>> waiting_;
+  int64_t run_ = 0;  // the current start; events of earlier runs are dropped
   double pulsesPerMinute_ = 0.0;
   bool measuring_ = false;
   int64_t firstPulse_ = 0;

@@ -44,6 +44,7 @@ struct Event {
   int32_t pulseInBar = 0;
   Accent accent = Accent::Normal;
   double pulsesPerMinute = 0.0;  // tempo the pulse was scheduled with
+  int64_t run = 0;               // the start that produced it
 };
 
 // Single-producer, single-consumer ring buffer, safe for the audio thread.
@@ -83,6 +84,7 @@ struct Command {
   CommandType type = CommandType::Stop;
   Pattern pattern{};
   int32_t bars = 0;  // 0 = continuous
+  int64_t run = 0;   // Start only: stamped on every event of this run
 };
 
 // Synthesised click: a decaying sine with a short attack ramp.
@@ -98,7 +100,9 @@ class ClickScheduler {
 
   // Control thread. Each returns false if the command queue is full or the
   // pattern is not playable.
-  bool start(const Pattern& pattern, int32_t bars);
+  // `run` identifies this start: its events carry it, so that the consumer
+  // can drop events left over from an earlier run.
+  bool start(const Pattern& pattern, int32_t bars, int64_t run);
   bool update(const Pattern& pattern);
   bool stop();
 
@@ -132,6 +136,7 @@ class ClickScheduler {
   Pattern pending_{};
   bool hasPending_ = false;
   int32_t barsLimit_ = 0;
+  int64_t run_ = 0;
   int64_t anchorFrame_ = 0;
   int64_t anchorPulse_ = 0;
   int64_t pulseIndex_ = 0;

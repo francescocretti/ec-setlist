@@ -76,7 +76,7 @@ int64_t expectedFrame(int64_t pulse, double pulsesPerMinute) {
 void testExactIntervalsAt120() {
   std::puts("120 BPM: one click every 24000 frames");
   ClickScheduler scheduler(kSampleRate);
-  scheduler.start(fourFour(120), 0);
+  scheduler.start(fourFour(120), 0, 1);
   const auto events = run(scheduler, kSampleRate * 10, [](int) { return kBurst; });
   check(events.size() == 20, "20 beats in 10 s, got " + std::to_string(events.size()));
   for (size_t i = 0; i < events.size(); ++i) {
@@ -89,7 +89,7 @@ void testNoDriftOverTenMinutes() {
   std::puts("No drift: 10 minutes at 60, 133, 200 BPM with irregular callbacks");
   for (const double bpm : {60.0, 133.0, 200.0}) {
     ClickScheduler scheduler(kSampleRate);
-    scheduler.start(fourFour(bpm), 0);
+    scheduler.start(fourFour(bpm), 0, 1);
     std::mt19937 random(static_cast<uint32_t>(bpm));
     std::uniform_int_distribution<int32_t> sizes(1, 960);
     const auto events = run(scheduler, int64_t{kSampleRate} * 600,
@@ -110,7 +110,7 @@ void testAccentsFollowThePattern() {
   std::puts("Accents: 6/8 strong on 1, secondary on 4");
   ClickScheduler scheduler(kSampleRate);
   scheduler.start(makePattern(240, {Accent::Strong, Accent::Normal, Accent::Normal,
-                                    Accent::Secondary, Accent::Normal, Accent::Normal}), 0);
+                                    Accent::Secondary, Accent::Normal, Accent::Normal}), 0, 1);
   const auto events = run(scheduler, kSampleRate * 3, [](int) { return kBurst; });
   const Accent expected[] = {Accent::Strong, Accent::Normal, Accent::Normal,
                              Accent::Secondary, Accent::Normal, Accent::Normal};
@@ -125,7 +125,7 @@ void testAccentsFollowThePattern() {
 void testCountInPlaysTwoBarsThenEnds() {
   std::puts("Count-in: exactly 2 bars, then Ended at the end of bar 2");
   ClickScheduler scheduler(kSampleRate);
-  scheduler.start(fourFour(120), 2);
+  scheduler.start(fourFour(120), 2, 1);
   const auto events = run(scheduler, kSampleRate * 10, [](int) { return kBurst; });
   int beats = 0;
   int ended = 0;
@@ -146,7 +146,7 @@ void testCountInPlaysTwoBarsThenEnds() {
 void testUpdateAppliesOnTheNextBarLine() {
   std::puts("Tempo change: applied on the next bar line, then drift-free");
   ClickScheduler scheduler(kSampleRate);
-  scheduler.start(fourFour(120), 0);
+  scheduler.start(fourFour(120), 0, 1);
   bool sent = false;
   // Change 120 -> 90 during beat 2 of bar 1 (frame 30000).
   const auto events = run(scheduler, kSampleRate * 20, [](int) { return kBurst; },
@@ -170,7 +170,7 @@ void testUpdateAppliesOnTheNextBarLine() {
 void testStopSilencesNewPulses() {
   std::puts("Stop: no pulse after the stop");
   ClickScheduler scheduler(kSampleRate);
-  scheduler.start(fourFour(120), 0);
+  scheduler.start(fourFour(120), 0, 1);
   bool stopped = false;
   const auto events = run(scheduler, kSampleRate * 5, [](int) { return kBurst; },
                           [&](int64_t done) {
@@ -180,6 +180,37 @@ void testStopSilencesNewPulses() {
                             }
                           });
   check(events.size() == 3, "3 beats before the stop, got " + std::to_string(events.size()));
+}
+
+void testEventsCarryTheirRun() {
+  std::puts("Runs: every event names the start that produced it");
+  ClickScheduler scheduler(kSampleRate);
+  scheduler.start(fourFour(120), 2, 1);
+  // The count-in of run 1 ends inside this render: its Ended stays queued.
+  std::vector<float> buffer(static_cast<size_t>(kSampleRate * 5));
+  scheduler.render(buffer.data(), kSampleRate * 5);
+  scheduler.start(fourFour(120), 0, 2);
+  const auto events = run(scheduler, kSampleRate, [](int) { return kBurst; });
+  bool sawOldEnded = false;
+  bool newRunBeats = false;
+  for (const auto& event : events) {
+    if (event.run == 1 && event.type == EventType::Ended) {
+      sawOldEnded = true;
+    }
+    if (event.run == 2 && event.type == EventType::Beat) {
+      newRunBeats = true;
+    }
+    check(event.run == 1 || event.run == 2, "events carry a known run");
+  }
+  check(sawOldEnded, "the Ended of run 1 is still in the queue, stamped run 1");
+  check(newRunBeats, "the beats after the restart are stamped run 2");
+  bool ordered = true;
+  int64_t lastRun = 0;
+  for (const auto& event : events) {
+    ordered = ordered && event.run >= lastRun;
+    lastRun = event.run;
+  }
+  check(ordered, "no event of run 1 after the first event of run 2");
 }
 
 void testRejectsUnplayablePatterns() {
@@ -195,9 +226,9 @@ void testRejectsUnplayablePatterns() {
   badAccent.accents[1] = static_cast<Accent>(7);
   check(!metronome::isPlayable(badAccent), "an unknown accent is refused");
   ClickScheduler scheduler(kSampleRate);
-  check(!scheduler.start(fourFour(std::nan("")), 0), "start refuses NaN");
-  check(!scheduler.start(fourFour(120.0), -1), "start refuses negative bars");
-  check(scheduler.start(fourFour(120.0), 0), "start accepts a valid pattern");
+  check(!scheduler.start(fourFour(std::nan("")), 0, 1), "start refuses NaN");
+  check(!scheduler.start(fourFour(120.0), -1, 1), "start refuses negative bars");
+  check(scheduler.start(fourFour(120.0), 0, 1), "start accepts a valid pattern");
   check(!scheduler.update(fourFour(1e6)), "update refuses an absurd tempo");
 }
 
@@ -222,6 +253,7 @@ int main() {
   testCountInPlaysTwoBarsThenEnds();
   testUpdateAppliesOnTheNextBarLine();
   testStopSilencesNewPulses();
+  testEventsCarryTheirRun();
   testRejectsUnplayablePatterns();
   testClickIsShortAndBounded();
   if (failures > 0) {
