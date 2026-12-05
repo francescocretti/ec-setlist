@@ -4,6 +4,11 @@ export type BeatEvent = {
   bar: number
   pulseInBar: number
   accent: ClickPattern['accents'][number]
+  /**
+   * The pattern this beat plays. After an update it differs from the one
+   * requested until the next bar line (RF-06): draw the bar from this one.
+   */
+  pattern: ClickPattern
 }
 
 export type MetronomeStats = {

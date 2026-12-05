@@ -45,6 +45,7 @@ struct Event {
   Accent accent = Accent::Normal;
   double pulsesPerMinute = 0.0;  // tempo the pulse was scheduled with
   int64_t run = 0;               // the start that produced it
+  int64_t sequence = 0;          // the start or update whose pattern it plays
 };
 
 // Single-producer, single-consumer ring buffer, safe for the audio thread.
@@ -85,6 +86,7 @@ struct Command {
   Pattern pattern{};
   int32_t bars = 0;  // 0 = continuous
   int64_t run = 0;   // Start only: stamped on every event of this run
+  int64_t sequence = 0;  // Start and Update: identifies the pattern
 };
 
 // Synthesised click: a decaying sine with a short attack ramp.
@@ -101,9 +103,11 @@ class ClickScheduler {
   // Control thread. Each returns false if the command queue is full or the
   // pattern is not playable.
   // `run` identifies this start: its events carry it, so that the consumer
-  // can drop events left over from an earlier run.
-  bool start(const Pattern& pattern, int32_t bars, int64_t run);
-  bool update(const Pattern& pattern);
+  // can drop events left over from an earlier run. `sequence` identifies the
+  // pattern: each beat carries the sequence of the pattern it plays, so the
+  // user interface can draw the bar that is sounding, not the one requested.
+  bool start(const Pattern& pattern, int32_t bars, int64_t run, int64_t sequence);
+  bool update(const Pattern& pattern, int64_t sequence);
   bool stop();
 
   // Audio thread: writes numFrames mono samples to out.
@@ -134,6 +138,8 @@ class ClickScheduler {
   bool running_ = false;
   Pattern pattern_{};
   Pattern pending_{};
+  int64_t sequence_ = 0;
+  int64_t pendingSequence_ = 0;
   bool hasPending_ = false;
   int32_t barsLimit_ = 0;
   int64_t run_ = 0;

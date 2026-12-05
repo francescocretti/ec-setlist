@@ -6,6 +6,8 @@ type MetronomeBeatEvent = {
   pulseInBar: number
   accent: NativeAccent
   pulseIndex: number
+  /** The start or update whose pattern this beat plays. */
+  sequence: number
 }
 
 export type MetronomeStats = {

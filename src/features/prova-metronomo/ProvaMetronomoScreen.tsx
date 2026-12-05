@@ -182,7 +182,8 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
         />
       )}
 
-      <BeatDots accents={pattern.accents} beat={session.beat} />
+      {/* RF-34: the bar that is sounding, which changes on the next bar line. */}
+      <BeatDots accents={session.beat?.pattern.accents ?? pattern.accents} beat={session.beat} />
 
       <Pressable
         accessibilityRole="button"

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 
 import type { MetronomeListener, MetronomePort, MetronomeStats } from '../metronomo/metronomePort'
+import type { ClickPattern } from '../metronomo/metronomo.types'
 import { ProvaMetronomoScreen } from './ProvaMetronomoScreen'
 
 jest.mock('expo-keep-awake', () => ({ useKeepAwake: jest.fn() }))
@@ -47,6 +48,9 @@ const createFakeMetronome = (startResult = true, updateResult = true): FakeMetro
     },
   }
 }
+
+const FOUR_FOUR: ClickPattern = { pulsesPerMinute: 120, accents: [2, 0, 0, 0] }
+const THREE_FOUR: ClickPattern = { pulsesPerMinute: 120, accents: [2, 0, 0] }
 
 const press = async (name: string | RegExp) => {
   await fireEvent.press(screen.getByRole('button', { name }))
@@ -137,7 +141,7 @@ describe('ProvaMetronomoScreen', () => {
     await press('Avvia il click')
 
     await act(() => {
-      metronome.emit().onBeat({ bar: 0, pulseInBar: 1, accent: 0 })
+      metronome.emit().onBeat({ bar: 0, pulseInBar: 1, accent: 0, pattern: FOUR_FOUR })
     })
     expect(screen.getByLabelText('Battito 2 di 4')).toBeOnTheScreen()
 
@@ -145,6 +149,26 @@ describe('ProvaMetronomoScreen', () => {
       metronome.emit().onEnded()
     })
     expect(screen.getByRole('button', { name: 'Avvia il click' })).toBeOnTheScreen()
+  })
+
+  it('draws the bar that is sounding until a metre change reaches the bar line', async () => {
+    const metronome = createFakeMetronome()
+    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await press('Avvia il click')
+    await act(() => {
+      metronome.emit().onBeat({ bar: 0, pulseInBar: 2, accent: 0, pattern: FOUR_FOUR })
+    })
+
+    await fireEvent.press(screen.getByRole('radio', { name: '3/4' }))
+    await act(() => {
+      metronome.emit().onBeat({ bar: 0, pulseInBar: 3, accent: 0, pattern: FOUR_FOUR })
+    })
+    expect(screen.getByLabelText('Battito 4 di 4')).toBeOnTheScreen()
+
+    await act(() => {
+      metronome.emit().onBeat({ bar: 1, pulseInBar: 0, accent: 2, pattern: THREE_FOUR })
+    })
+    expect(screen.getByLabelText('Battito 1 di 3')).toBeOnTheScreen()
   })
 
   it('tells the user when the audio output is lost', async () => {

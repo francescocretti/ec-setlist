@@ -47,7 +47,7 @@ void OboeEngine::closeStream() {
   waiting_.clear();
 }
 
-bool OboeEngine::start(const Pattern& pattern, int32_t bars) {
+bool OboeEngine::start(const Pattern& pattern, int32_t bars, int64_t sequence) {
   std::lock_guard<std::mutex> lock(mutex_);
   if (!stream_ && !openStream()) {
     return false;
@@ -57,7 +57,7 @@ bool OboeEngine::start(const Pattern& pattern, int32_t bars) {
   measuring_ = false;
   stats_ = Stats{};
   ++run_;
-  if (!scheduler_->start(pattern, bars, run_)) {
+  if (!scheduler_->start(pattern, bars, run_, sequence)) {
     return false;
   }
   if (stream_->getState() != oboe::StreamState::Started) {
@@ -66,12 +66,12 @@ bool OboeEngine::start(const Pattern& pattern, int32_t bars) {
   return true;
 }
 
-bool OboeEngine::update(const Pattern& pattern) {
+bool OboeEngine::update(const Pattern& pattern, int64_t sequence) {
   std::lock_guard<std::mutex> lock(mutex_);
   if (!scheduler_) {
     return false;
   }
-  return scheduler_->update(pattern);
+  return scheduler_->update(pattern, sequence);
 }
 
 void OboeEngine::stop() {
@@ -159,7 +159,7 @@ std::vector<DueEvent> OboeEngine::poll(int64_t nowNanos, bool& interrupted) {
       measure(ready, presentedAt);
     }
     due.push_back(DueEvent{ready.type, ready.bar, ready.pulseInBar, ready.accent,
-                           ready.pulseIndex});
+                           ready.pulseIndex, ready.sequence});
     waiting_.pop_front();
   }
   return due;

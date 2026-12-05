@@ -14,7 +14,7 @@ using metronome::Pattern;
 
 namespace {
 
-constexpr int32_t kEventFields = 5;
+constexpr int32_t kEventFields = 6;
 constexpr int32_t kInterruptedType = 2;
 constexpr int32_t kStatsFields = 11;
 
@@ -58,22 +58,23 @@ Java_expo_modules_metronome_NativeEngine_destroy(JNIEnv* /*env*/, jobject /*thiz
 JNIEXPORT jboolean JNICALL
 Java_expo_modules_metronome_NativeEngine_start(JNIEnv* env, jobject /*thiz*/, jlong handle,
                                                jdouble pulsesPerMinute, jintArray accents,
-                                               jint bars) {
+                                               jint bars, jint sequence) {
   Pattern pattern;
   if (bars < 0 || !readPattern(env, pulsesPerMinute, accents, pattern)) {
     return JNI_FALSE;
   }
-  return engineOf(handle)->start(pattern, bars) ? JNI_TRUE : JNI_FALSE;
+  return engineOf(handle)->start(pattern, bars, sequence) ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jboolean JNICALL
 Java_expo_modules_metronome_NativeEngine_update(JNIEnv* env, jobject /*thiz*/, jlong handle,
-                                                jdouble pulsesPerMinute, jintArray accents) {
+                                                jdouble pulsesPerMinute, jintArray accents,
+                                                jint sequence) {
   Pattern pattern;
   if (!readPattern(env, pulsesPerMinute, accents, pattern)) {
     return JNI_FALSE;
   }
-  return engineOf(handle)->update(pattern) ? JNI_TRUE : JNI_FALSE;
+  return engineOf(handle)->update(pattern, sequence) ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT void JNICALL
@@ -81,7 +82,7 @@ Java_expo_modules_metronome_NativeEngine_stop(JNIEnv* /*env*/, jobject /*thiz*/,
   engineOf(handle)->stop();
 }
 
-// Flattened events: [type, bar, pulseInBar, accent, pulseIndex] per event.
+// Flattened events: [type, bar, pulseInBar, accent, pulseIndex, sequence] per event.
 JNIEXPORT jdoubleArray JNICALL
 Java_expo_modules_metronome_NativeEngine_poll(JNIEnv* env, jobject /*thiz*/, jlong handle,
                                               jlong nowNanos) {
@@ -89,7 +90,7 @@ Java_expo_modules_metronome_NativeEngine_poll(JNIEnv* env, jobject /*thiz*/, jlo
   const std::vector<DueEvent> due = engineOf(handle)->poll(nowNanos, interrupted);
   std::vector<jdouble> flat;
   if (interrupted) {
-    flat = {kInterruptedType, 0, 0, 0, 0};
+    flat = {kInterruptedType, 0, 0, 0, 0, 0};
   }
   for (const auto& event : due) {
     flat.push_back(static_cast<jdouble>(event.type));
@@ -97,11 +98,12 @@ Java_expo_modules_metronome_NativeEngine_poll(JNIEnv* env, jobject /*thiz*/, jlo
     flat.push_back(event.pulseInBar);
     flat.push_back(static_cast<jdouble>(event.accent));
     flat.push_back(static_cast<jdouble>(event.pulseIndex));
+    flat.push_back(static_cast<jdouble>(event.sequence));
   }
   const auto size = static_cast<jsize>(flat.size());
   jdoubleArray result = env->NewDoubleArray(size);
   env->SetDoubleArrayRegion(result, 0, size, flat.data());
-  static_assert(kEventFields == 5, "keep NativeEngine.kt in step");
+  static_assert(kEventFields == 6, "keep NativeEngine.kt in step");
   return result;
 }
 

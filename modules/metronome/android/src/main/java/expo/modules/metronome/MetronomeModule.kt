@@ -32,14 +32,14 @@ class MetronomeModule : Module() {
 
     Events(ON_BEAT, ON_ENDED, ON_INTERRUPTED)
 
-    Function("start") { pulsesPerMinute: Double, accents: List<Int>, bars: Int ->
-      val started = NativeEngine.start(handle, pulsesPerMinute, accents.toIntArray(), bars)
+    Function("start") { pulsesPerMinute: Double, accents: List<Int>, bars: Int, sequence: Int ->
+      val started = NativeEngine.start(handle, pulsesPerMinute, accents.toIntArray(), bars, sequence)
       if (started) startPolling()
       started
     }
 
-    Function("update") { pulsesPerMinute: Double, accents: List<Int> ->
-      NativeEngine.update(handle, pulsesPerMinute, accents.toIntArray())
+    Function("update") { pulsesPerMinute: Double, accents: List<Int>, sequence: Int ->
+      NativeEngine.update(handle, pulsesPerMinute, accents.toIntArray(), sequence)
     }
 
     Function("stop") {
@@ -100,6 +100,7 @@ class MetronomeModule : Module() {
             "pulseInBar" to flat[i + 2].toInt(),
             "accent" to flat[i + 3].toInt(),
             "pulseIndex" to flat[i + 4].toInt(),
+            "sequence" to flat[i + 5].toInt(),
           ),
         )
         NativeEngine.TYPE_ENDED -> {

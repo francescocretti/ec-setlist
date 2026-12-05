@@ -21,6 +21,7 @@ struct DueEvent {
   int32_t pulseInBar;
   Accent accent;
   int64_t pulseIndex;
+  int64_t sequence;  // the pattern this beat plays
 };
 
 struct Stats {
@@ -42,8 +43,8 @@ class OboeEngine : public oboe::AudioStreamDataCallback,
  public:
   ~OboeEngine() override;
 
-  bool start(const Pattern& pattern, int32_t bars);
-  bool update(const Pattern& pattern);
+  bool start(const Pattern& pattern, int32_t bars, int64_t sequence);
+  bool update(const Pattern& pattern, int64_t sequence);
   void stop();
 
   // Poll thread: events whose sound reaches the output at or before nowNanos
