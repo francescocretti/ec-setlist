@@ -9,12 +9,17 @@ import { SongFormScreen } from './SongFormScreen'
 
 const LAMPI: SongDraft = { ...EMPTY_SONG, title: 'Lampi', bpm: 140, notes: 'Drop D' }
 
-const renderForm = async (songId: number | null, initial: SongDraft[] = []) => {
+const renderForm = async (
+  songId: number | null,
+  initial: SongDraft[] = [],
+  countSetlists: (id: number) => Promise<number> = () => Promise.resolve(0),
+) => {
   const repository = createMemorySongRepository(initial)
   const { metronome } = createFakeMetronome()
   const onDone = jest.fn()
   await render(
     <SongFormScreen
+      countSetlists={countSetlists}
       metronome={metronome}
       onDone={onDone}
       repository={repository}
@@ -88,11 +93,15 @@ describe('SongFormScreen', () => {
     const { repository, onDone } = await renderForm(1, [LAMPI])
 
     await press('Elimina brano')
-
-    expect(alert).toHaveBeenCalledWith('Eliminare il brano?', expect.stringContaining('Lampi'), expect.anything())
     await act(async () => {
       await Promise.resolve()
     })
+
+    expect(alert).toHaveBeenCalledWith(
+      'Eliminare il brano?',
+      '"Lampi" sarà tolto dall\'archivio. Non è in nessuna scaletta.',
+      expect.anything(),
+    )
     expect(repository.songs()).toEqual([])
     expect(onDone).toHaveBeenCalled()
   })
@@ -102,6 +111,7 @@ describe('SongFormScreen', () => {
     const { metronome } = createFakeMetronome()
     await render(
       <SongFormScreen
+        countSetlists={() => Promise.resolve(0)}
         metronome={metronome}
         onDone={jest.fn()}
         repository={repository}
@@ -123,6 +133,35 @@ describe('SongFormScreen', () => {
     expect(onDone).not.toHaveBeenCalled()
   })
 
+  it.each([
+    [1, 'È in 1 scaletta: sarà tolto anche da lì.'],
+    [3, 'È in 3 scalette: sarà tolto anche da lì.'],
+  ])('says the song is in %p setlists before deleting it', async (count, message) => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined)
+    await renderForm(1, [LAMPI], () => Promise.resolve(count))
+
+    await press('Elimina brano')
+
+    expect(alert).toHaveBeenCalledWith(
+      'Eliminare il brano?',
+      expect.stringContaining(message),
+      expect.anything(),
+    )
+  })
+
+  it('still asks when the setlists cannot be counted', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined)
+    await renderForm(1, [LAMPI], () => Promise.reject(new Error('disk')))
+
+    await press('Elimina brano')
+
+    expect(alert).toHaveBeenCalledWith(
+      'Eliminare il brano?',
+      expect.stringContaining('e dalle scalette che lo contengono'),
+      expect.anything(),
+    )
+  })
+
   it('says so when deleting fails', async () => {
     jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
       buttons?.find((button) => button.style === 'destructive')?.onPress?.()
@@ -142,6 +181,7 @@ describe('SongFormScreen', () => {
     const onDone = jest.fn()
     await render(
       <SongFormScreen
+        countSetlists={() => Promise.resolve(0)}
         metronome={createFakeMetronome().metronome}
         onDone={onDone}
         repository={repository}

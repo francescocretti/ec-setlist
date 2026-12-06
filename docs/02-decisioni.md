@@ -30,6 +30,10 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 
 ## Dati
 
+- **2026-12-06 · Separatori nelle scalette:** elementi con un'etichetta (Pausa, Bis, Set 2 o libera) tra i brani. Nel Live si vedono come un brano, senza click; nella numerazione contano solo i brani.
+- **2026-12-06 · Un brano compare una sola volta per scaletta.** Un brano già presente non si aggiunge di nuovo.
+- **2026-12-06 · Niente note per scaletta, per ora.** Valgono le note del brano.
+- **2026-12-06 · Riordino della scaletta:** trascinando con la maniglia, e con i pulsanti su e giù per chi usa TalkBack.
 - **2026-12-05 · Dati solo nel telefono.** Brani e scalette si creano e si modificano nell'app. Funziona tutto offline, un solo dispositivo, nessun account, nessun backend.
 
 ## Tecnica

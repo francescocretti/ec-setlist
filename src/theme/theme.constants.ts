@@ -32,6 +32,9 @@ export const BORDER_THICK = 2
 /** RNF-05: minimum touch target in dp. */
 export const MIN_TOUCH_TARGET = 48
 
+/** A control that cannot be used right now. */
+export const OPACITY_DISABLED = 0.5
+
 /** Type scale in sp (Open Sans in ec-cash; system font for now). */
 export const FONT_SIZE_LABEL = 13
 export const FONT_SIZE_BODY = 16

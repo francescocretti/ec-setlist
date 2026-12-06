@@ -8,7 +8,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 |---|---|---|
 | Brano | id, titolo, bpm, metro, modalità_click, note, creato_il, modificato_il | Titolo obbligatorio, non vuoto. BPM intero da 30 a 300, facoltativo (senza BPM niente metronomo). Metro come numeratore/denominatore (2/4, 3/4, 4/4, 5/4, 6/8, 7/8, 12/8...), predefinito 4/4. Nel 6/8 il BPM è riferito alla semiminima; di partenza il click suona tutte le crome con accento sulla 1 e accento leggero sulla 4 (da confermare ascoltando). Modalità del click: attacco, continuo o nessuno; predefinita attacco. Accordatura, capotasto, suono o cambio di tempo si scrivono nelle note. Note: testo libero, poche righe. |
 | Scaletta | id, nome, data, luogo, elementi, creata_il, modificata_il | Nome obbligatorio. Data e luogo facoltativi. |
-| Elemento di scaletta | posizione, tipo (brano o separatore), id_brano o etichetta | Lo stesso brano può comparire una sola volta per scaletta (proposta). |
+| Elemento di scaletta | posizione, tipo (brano o separatore), id_brano o etichetta | Lo stesso brano può comparire una sola volta per scaletta. |
 | Stato del live | id_scaletta, posizione_corrente, avviato_il | Salvato a ogni cambio di brano, per riprendere dopo un'interruzione. |
 
 ## Funzionali
@@ -38,7 +38,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-10 | Creare, modificare, duplicare ed eliminare una scaletta. | M | 06, 09, 10 |
 | RF-11 | Aggiungere brani dall'archivio (con ricerca) e crearne uno nuovo senza uscire dalla scaletta. | M | 06 |
 | RF-12 | Riordinare gli elementi trascinandoli; togliere un elemento dalla scaletta. | M | 07 |
-| RF-13 | Separatori con etichetta (Pausa, Bis, Set 2, libera). **(proposta)** | S | 08 |
+| RF-13 | Separatori con etichetta (Pausa, Bis, Set 2, libera). | M | 08 |
 | RF-14 | Elenco delle scalette, più recente in alto, con nome, data e numero di brani. | M | 11 |
 | RF-15 | Durata stimata della scaletta. **(proposta, richiede il campo durata)** | C | — |
 
