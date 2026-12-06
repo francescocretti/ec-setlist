@@ -9,6 +9,8 @@ Scaffold fatto il 2026-12-05 (branch `feat/prova-metronomo`, piano in [features/
 | Piattaforma | Expo SDK 58.1.1, React Native 0.88.1, React 19.3.0, TypeScript 6.0.3 (il massimo accettato da typescript-eslint 8.70), solo Android, minimo API 31 | Decisione del 2026-12-05. Expo gestisce build, permessi e moduli nativi senza toccare Gradle a mano. |
 | Navigazione | Expo Router (rotte in `src/app/`) | Una schermata per file, come gli indirizzi di ec-cash. |
 | Dati | `expo-sqlite` con migrazioni versionate (`PRAGMA user_version`) | Relazioni brano–scaletta, ordinamento, transazioni; nessuna rete. |
+| Elenchi riordinabili | `react-native-reorderable-list` su `react-native-gesture-handler` e `react-native-reanimated` | Trascinamento fluido nella scaletta; in Jest sostituito da un `FlatList`. |
+| Data | `@react-native-community/datetimepicker` (dialogo di Android) | Data della scaletta senza una libreria di calendario. |
 | Audio del metronomo | Modulo Expo nostro, `modules/metronome/`: Kotlin + C++ su Oboe 1.11.2 (AAudio). Il C++ genera i click nel flusso audio contando i campioni; JavaScript manda solo comandi e riceve gli eventi dei battiti al momento in cui escono. `react-native-audio-api` scartato: dipendenza più grande per un solo compito. | RNF-02: niente timer JavaScript, niente deriva. |
 | Schermo acceso | `expo-keep-awake` | RF-21. Già usato nella schermata di prova. |
 | Tutto schermo | `expo-status-bar`; `expo-navigation-bar` (dopo) | RF-21. |
@@ -33,13 +35,13 @@ src/
     brani/              modello, tap tempo, ricerca, porta SongRepository, schermate
     metronomo/          regole dei metri, porta audio, sessione del click, pallini
     prova-metronomo/    schermata delle misure, raggiungibile da Altro
-    scalette/           elenco, editor (da fare)
+    scalette/           modello, porta SetlistRepository, elenco, dati, elementi, scelta dei brani
     live/               scelta, esecuzione, ripresa (da fare)
     backup/             esporta/importa (da fare)
   adapters/
     db/                 migrazioni e adattatore SQLite (expo-sqlite solo qui)
     metronome/          adattatore del modulo nativo
-  ui/                   componenti condivisi (scelte a pulsanti)
+  ui/                   componenti condivisi (scelte a pulsanti, data, caricamento)
   theme/                colori, caratteri, misure (da ec-cash)
 ```
 

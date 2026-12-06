@@ -3,7 +3,7 @@ issue: "nessuno (progetto senza issue tracker): docs/04-requisiti.md, RF-02, RF-
 # draft: under analysis; ready: analysis complete, no blocking question;
 # in-progress: being implemented; done: merged; superseded: overtaken before
 # it was implemented, with superseded-by naming the decision or plan.
-status: ready
+status: in-progress
 risk-reassessment: "no: dati solo nel telefono (SQLite locale), nessuna rete, nessun dato personale, nessun permesso nuovo"
 ---
 
@@ -115,20 +115,21 @@ trascinando, si duplica e si elimina. È quello che il Live leggerà.
    separatori, test.
 6. `feat(brani): conferma con il numero di scalette` — RF-02.
 7. `feat(app): rotte delle scalette` — barra Scalette · Brani · Altro,
-   rotte, dipendenze native, test delle rotte.
+   rotte, `GestureHandlerRootView`, test delle rotte. Le dipendenze native
+   sono entrate con i commit 4 (selettore della data) e 5 (trascinamento).
 8. `docs: modifiche durante il lavoro` — questo piano, `docs/06`.
 
 ## Acceptance
 
-- [ ] Creare, modificare, duplicare ed eliminare una scaletta; tutto resta dopo il riavvio — auto: test del repository e di componente; manual: musicista
-- [ ] Nome vuoto, data non valida, brano doppio, separatore senza etichetta rifiutati — auto: test del modello e dell'adattatore
-- [ ] Elenco con la più recente in alto, nome, data e numero di brani — auto: test del modello e di componente
-- [ ] Aggiungere brani con ricerca, già presenti non selezionabili, nuovo brano senza uscire — auto: test di componente e delle rotte
-- [ ] Riordinare trascinando e con le azioni accessibili; togliere un elemento — auto: test delle operazioni e di componente; manual: trascinamento sull'emulatore e sul telefono
-- [ ] Separatori Pausa, Bis, Set 2 e liberi, esclusi dalla numerazione — auto: test di componente
-- [ ] Eliminare un brano dice in quante scalette è e lo toglie da tutte — auto: test di componente e del repository
-- [ ] Migrazione 2 da un database con brani — auto: test delle migrazioni
-- [ ] Nessun permesso nuovo nell'APK — manual: `aapt2 dump permissions`
+- [x] Creare, modificare, duplicare ed eliminare una scaletta; tutto resta dopo il riavvio — auto: test del repository e di componente; manual: musicista
+- [x] Nome vuoto, data non valida, brano doppio, separatore senza etichetta rifiutati — auto: test del modello e dell'adattatore
+- [x] Elenco con la più recente in alto, nome, data e numero di brani — auto: test del modello e di componente
+- [x] Aggiungere brani con ricerca, già presenti non selezionabili, nuovo brano senza uscire — auto: test di componente e delle rotte
+- [x] Riordinare trascinando e con le azioni accessibili; togliere un elemento — auto: test delle operazioni e di componente; manual: trascinamento sull'emulatore (fatto) e sul telefono
+- [x] Separatori Pausa, Bis, Set 2 e liberi, esclusi dalla numerazione — auto: test di componente
+- [x] Eliminare un brano dice in quante scalette è e lo toglie da tutte — auto: test di componente e del repository
+- [x] Migrazione 2 da un database con brani — auto: test delle migrazioni
+- [x] Nessun permesso nuovo nell'APK — manual: `aapt2 dump permissions`
 
 ## Tests
 
@@ -143,6 +144,28 @@ trascinando, si duplica e si elimina. È quello che il Live leggerà.
 ## Blocking questions
 
 ## Changes during implementation
+
+- Duplica ed elimina stanno nella schermata della scaletta (commit 5), non
+  nell'elenco: l'elenco resta una lista di righe da aprire.
+- Il caricamento di brani e scalette passa da un hook comune, `useLoaded`
+  (`src/ui/`), che sostituisce `useSongs`.
+- In Jest Reanimated 4 non si carica (né il modulo né il suo mock):
+  `jest.setup.js` sostituisce `react-native-reorderable-list` con un
+  `FlatList`. Gli stessi spostamenti si provano con le azioni accessibili;
+  il trascinamento si prova sul dispositivo.
+- Il selettore della data è iniettato nella schermata (`PickDate`): in
+  produzione è il dialogo di Android (`src/ui/pickDate.ts`).
+- La scelta dei brani torna alla scaletta solo dopo il salvataggio; se non
+  riesce resta aperta e lo dice.
+- La conferma di RF-02 chiede comunque se il conteggio delle scalette non
+  riesce.
+- Verificato sull'emulatore (Android 17, APK release) il 2026-12-06:
+  scaletta nuova con data dal dialogo e luogo, tre brani creati al volo
+  dalla scelta e aggiunti, separatore Pausa, trascinamento con la maniglia,
+  ordine conservato dopo il riavvio, duplica senza data, eliminazione di un
+  brano con "È in 2 scalette" e conteggi aggiornati.
+- `idParam` e `useFocusReloadKey` stanno in `src/root/routing.ts`: un file
+  in `src/app/` diventerebbe una rotta.
 
 ## Pull request description
 
