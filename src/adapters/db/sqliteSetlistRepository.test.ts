@@ -31,7 +31,7 @@ describe('migration 2', () => {
 
     await migrate(db)
 
-    expect(await schemaVersion(db)).toBe(2)
+    expect(await schemaVersion(db)).toBe(MIGRATIONS.length)
     expect(await createSqliteSongRepository(db).list()).toEqual([
       expect.objectContaining({ title: 'Lampi' }),
     ])

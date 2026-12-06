@@ -37,6 +37,13 @@ export const MIGRATIONS: readonly string[] = [
       OR (kind = 'separator' AND song_id IS NULL AND length(trim(label)) > 0))
   );
   CREATE INDEX setlist_items_song ON setlist_items (song_id)`,
+  // 3: the Live in progress, one row at most (docs/features/live/plan.md).
+  `CREATE TABLE live_session (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    setlist_id INTEGER NOT NULL REFERENCES setlists (id) ON DELETE CASCADE,
+    position INTEGER NOT NULL CHECK (position >= 0),
+    updated_at INTEGER NOT NULL
+  )`,
 ]
 
 type VersionRow = { user_version: number }
