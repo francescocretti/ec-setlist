@@ -100,6 +100,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING_LG,
     paddingHorizontal: SPACING_MD,
+    paddingVertical: SPACING_SM,
     borderRadius: RADIUS_MD,
     borderWidth: BORDER_THICK,
     borderColor: 'transparent',

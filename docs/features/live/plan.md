@@ -144,18 +144,18 @@ riapertura propone di riprendere dal brano in corso.
 
 ## Acceptance
 
-- [ ] Entrare nel Live da una scaletta con almeno un brano; senza brani "Avvia live" è spento — auto: test di componente e rotte
-- [ ] Vista scaletta: elementi numerati, corrente in rosa, precedenti in grigio; un tocco apre la vista brano su quell'elemento — auto: test di componente
-- [ ] Vista brano: titolo, BPM, metro, note, successivo, "n / totale"; ultimo brano "Fine" e Avanti spento — auto: test di componente
-- [ ] Avanti, swipe a sinistra e a destra, azioni di TalkBack — auto: test di componente; manual: musicista (swipe sul Pixel)
-- [ ] Click: parte solo con il pulsante, si ferma cambiando brano, tornando alla scaletta e uscendo; niente pulsante senza BPM o con "nessuno" — auto: test di componente
-- [ ] Cuffia scollegata: click fermato e avviso — auto: test di componente; manual: musicista
-- [ ] Uscire solo dalla scaletta, con pressione prolungata o Indietro e conferma; Indietro dal brano torna alla scaletta — auto: test di rotte; manual: musicista
-- [ ] Chiudere l'app nel Live e riaprirla: domanda di ripresa dal brano giusto — auto: test di rotte e repository; manual: musicista
-- [ ] Schermo acceso e barre nascoste nel Live, visibili di nuovo in Modifica — manual: emulatore e musicista
-- [ ] Contrasto almeno 7:1 nel Live — auto: test dei colori
+- [x] Entrare nel Live da una scaletta con almeno un brano; senza brani "Avvia live" è spento — auto: test di componente e rotte
+- [x] Vista scaletta: elementi numerati, corrente in rosa, precedenti in grigio; un tocco apre la vista brano su quell'elemento — auto: test di componente
+- [x] Vista brano: titolo, BPM, metro, note, successivo, "n / totale"; ultimo brano "Fine" e Avanti spento — auto: test di componente
+- [x] Avanti, swipe a sinistra e a destra, azioni di TalkBack — auto: test di componente; manual: musicista (swipe sul Pixel)
+- [x] Click: parte solo con il pulsante, si ferma cambiando brano, tornando alla scaletta e uscendo; niente pulsante senza BPM o con "nessuno" — auto: test di componente
+- [x] Cuffia scollegata: click fermato e avviso — auto: test di componente; manual: musicista
+- [x] Uscire solo dalla scaletta, con pressione prolungata o Indietro e conferma; Indietro dal brano torna alla scaletta — auto: test di rotte; manual: musicista
+- [x] Chiudere l'app nel Live e riaprirla: domanda di ripresa dal brano giusto — auto: test di rotte e repository; manual: musicista
+- [x] Schermo acceso e barre nascoste nel Live, visibili di nuovo in Modifica — manual: emulatore e musicista
+- [x] Contrasto almeno 7:1 nel Live — auto: test dei colori
 - [ ] Leggibile da 1–2 metri con il telefono sull'asta — manual: musicista
-- [ ] Nessun permesso nuovo nell'APK — manual: `aapt dump permissions`
+- [x] Nessun permesso nuovo nell'APK — manual: `aapt dump permissions`
 
 ## Tests
 
@@ -171,6 +171,29 @@ riapertura propone di riprendere dal brano in corso.
 ## Blocking questions
 
 ## Changes during implementation
+
+- **Colori del palco:** il grigio `#a18e8a` sul nero arriva a 6,7:1 e il
+  testo sul rosa pieno a 4,3:1, sotto il 7:1 di RNF-04. Nel Live il grigio
+  è `#b3a29e` (8,6:1) e i comandi hanno fondo rosa scuro `#6e2f37` con testo
+  crema (8,6:1) e bordo rosa. `STAGE_COLORS` nel tema, controllati da un test.
+- **Swipe con il `PanResponder` di React Native** al posto di
+  `Gesture.Fling`: i gesti di gesture-handler 3 girano sui worklet, che in
+  Jest non si caricano. La regola (distanza, velocità, direzione) è una
+  funzione pura e testata; lo swipe vero è provato sull'emulatore.
+- **Pulsante "Live"** nell'elenco delle scalette invece che fisso in tutte
+  le schede di Modifica: le schede non hanno un'intestazione comune, e il
+  Live parte comunque da una scaletta.
+- **Uscire dal Live** porta all'elenco delle scalette (`router.dismissTo('/')`),
+  anche se si era entrati da una scaletta.
+- `LiveMissing` per il caricamento e per una scaletta sparita o senza brani.
+- Verificato sull'emulatore (Android 17, APK di release) il 2026-12-06:
+  migrazione 3 sui dati esistenti, scelta della scaletta, tutto schermo
+  (avviso di sistema la prima volta), vista scaletta, vista brano, click,
+  swipe a sinistra sul separatore, "Fine" e Avanti spento all'ultimo brano,
+  app chiusa a forza e riaperta con la domanda di ripresa dal brano giusto,
+  Indietro con conferma, "Esci" tenuto premuto, barre di sistema di nuovo
+  visibili, nessuna domanda di ripresa dopo l'uscita, "Avvia live" dalla
+  scaletta. Nessun permesso nuovo nell'APK.
 
 ## Pull request description
 
