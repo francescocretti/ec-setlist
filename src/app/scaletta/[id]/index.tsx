@@ -17,6 +17,13 @@ const ScalettaRoute = (): ReactElement => {
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.background }}>
       <SetlistScreen
         key={id}
+        onBack={() => {
+          if (router.canGoBack()) {
+            router.back()
+          } else {
+            router.replace('/')
+          }
+        }}
         onAddSongs={() => {
           router.push({ pathname: '/scaletta/[id]/aggiungi', params: { id } })
         }}

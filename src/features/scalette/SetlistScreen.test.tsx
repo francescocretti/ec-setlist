@@ -26,6 +26,7 @@ const renderSetlist = async (items: SetlistItem[] = ITEMS) => {
     onAddSongs: jest.fn(),
     onDuplicated: jest.fn(),
     onDeleted: jest.fn(),
+    onBack: jest.fn(),
   }
   await render(
     <SetlistScreen {...callbacks} reloadKey={0} setlistId={1} setlists={setlists} songs={songs} />,
@@ -121,6 +122,14 @@ describe('SetlistScreen', () => {
     expect(onAddSongs).toHaveBeenCalled()
   })
 
+  it('goes back to the setlists', async () => {
+    const { onBack } = await renderSetlist()
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle scalette' }))
+
+    expect(onBack).toHaveBeenCalled()
+  })
+
   it('duplicates the setlist', async () => {
     const { setlists, onDuplicated } = await renderSetlist()
 
@@ -162,10 +171,12 @@ describe('SetlistScreen', () => {
     expect(await screen.findByText('Non riesco a eliminare la scaletta. Riprova.')).toBeOnTheScreen()
   })
 
-  it('says when the setlist is gone', async () => {
+  it('says when the setlist is gone, and still goes back', async () => {
+    const onBack = jest.fn()
     await render(
       <SetlistScreen
         onAddSongs={jest.fn()}
+        onBack={onBack}
         onDeleted={jest.fn()}
         onDuplicated={jest.fn()}
         onEditDetails={jest.fn()}
@@ -177,5 +188,7 @@ describe('SetlistScreen', () => {
     )
 
     expect(await screen.findByText(/non c'è più/)).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle scalette' }))
+    expect(onBack).toHaveBeenCalled()
   })
 })
