@@ -15,6 +15,9 @@ jest.mock('../adapters/db/sqliteSongRepository', () => ({
 jest.mock('../adapters/db/sqliteSetlistRepository', () => ({
   createSqliteSetlistRepository: () => ({ name: 'setlists' }),
 }))
+jest.mock('../adapters/db/sqliteLiveSessionRepository', () => ({
+  createSqliteLiveSessionRepository: () => ({ name: 'liveSessions' }),
+}))
 
 const open = jest.mocked(openAppDatabase)
 
@@ -34,6 +37,7 @@ describe('DependenciesProvider', () => {
         metronome: { name: 'metronome' },
         songs: { name: 'songs' },
         setlists: { name: 'setlists' },
+        liveSessions: { name: 'liveSessions' },
       }),
     )).toBeOnTheScreen()
   })

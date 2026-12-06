@@ -5,7 +5,7 @@ import { toLiveSetlist } from '../live'
 import type { LiveSetlist } from '../live.types'
 
 /** Tests only: a song of the archive. */
-export const songOf = (id: number, changes: Partial<Song> = {}): Song => ({
+const songOf = (id: number, changes: Partial<Song> = {}): Song => ({
   ...EMPTY_SONG, title: `Brano ${String(id)}`, bpm: 120, id, createdAt: 0, updatedAt: 0, ...changes,
 })
 

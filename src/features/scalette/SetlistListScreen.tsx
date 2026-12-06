@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 
 import {
   BORDER_THIN,
+  BORDER_THICK,
   COLORS,
   FONT_SIZE_BODY,
   FONT_SIZE_LABEL,
@@ -27,11 +28,13 @@ type Props = {
   reloadKey: number
   onOpen: (id: number) => void
   onCreate: () => void
+  /** The pink "Live" button: choose a setlist for the stage (RF-20). */
+  onLive: () => void
 }
 
 /** RF-14: the setlists, latest first, with date, venue and number of songs. */
 export const SetlistListScreen = (
-  { repository, reloadKey, onOpen, onCreate }: Props,
+  { repository, reloadKey, onOpen, onCreate, onLive }: Props,
 ): ReactElement => {
   const state = useLoaded(repository.list, reloadKey)
   const setlists = useMemo(
@@ -76,6 +79,14 @@ export const SetlistListScreen = (
         <Text accessibilityRole="header" style={styles.title}>Scalette</Text>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel="Vai al live"
+          onPress={onLive}
+          style={styles.live}
+        >
+          <Text style={styles.liveText}>Live</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
           accessibilityLabel="Nuova scaletta"
           onPress={onCreate}
           style={styles.add}
@@ -96,8 +107,17 @@ export const SetlistListScreen = (
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background, padding: SPACING_LG, gap: SPACING_MD },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { color: COLORS.text, fontSize: FONT_SIZE_TITLE, fontWeight: '800' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING_SM },
+  title: { flex: 1, color: COLORS.text, fontSize: FONT_SIZE_TITLE, fontWeight: '800' },
+  live: {
+    minHeight: MIN_TOUCH_TARGET,
+    paddingHorizontal: SPACING_LG,
+    justifyContent: 'center',
+    borderRadius: RADIUS_MD,
+    borderWidth: BORDER_THICK,
+    borderColor: COLORS.primary,
+  },
+  liveText: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontWeight: '700' },
   add: {
     minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: SPACING_LG,

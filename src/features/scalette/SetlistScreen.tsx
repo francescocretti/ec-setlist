@@ -11,6 +11,9 @@ import {
   FONT_SIZE_BODY,
   FONT_SIZE_LABEL,
   FONT_SIZE_TITLE,
+  FONT_SIZE_LARGE,
+  OPACITY_DISABLED,
+  STAGE_TOUCH_TARGET,
   MIN_TOUCH_TARGET,
   RADIUS_MD,
   SPACING_LG,
@@ -41,6 +44,8 @@ type Props = {
   onDeleted: () => void
   /** Back to the list of setlists. */
   onBack: () => void
+  /** RF-20: only offered when the setlist has a song. */
+  onStartLive: () => void
 }
 
 type Row = { key: string, item: SetlistItem, index: number, number: number | null }
@@ -67,6 +72,7 @@ export const SetlistScreen = ({
   onDuplicated,
   onDeleted,
   onBack,
+  onStartLive,
 }: Props): ReactElement => {
   const { state, failure, saveItems } = useSetlistEditor(setlists, songs, setlistId, reloadKey)
   const [separatorOpen, setSeparatorOpen] = useState(false)
@@ -99,6 +105,7 @@ export const SetlistScreen = ({
     number: numbers[index] ?? null,
   }))
   const subtitle = whenAndWhere(setlist)
+  const hasSongs = setlist.items.some((item) => item.kind === 'song')
 
   const songOf = (item: SetlistItem): Song | undefined =>
     item.kind === 'song' ? state.songs.get(item.songId) : undefined
@@ -178,6 +185,16 @@ export const SetlistScreen = ({
           <Text style={styles.dangerText}>Elimina scaletta</Text>
         </Pressable>
       </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: !hasSongs }}
+        disabled={!hasSongs}
+        onPress={onStartLive}
+        style={[styles.live, !hasSongs && styles.disabled]}
+      >
+        <Text style={styles.liveText}>Avvia live</Text>
+      </Pressable>
+      {!hasSongs && <Text style={styles.info}>Per il live serve almeno un brano.</Text>}
     </View>
   )
 
@@ -239,4 +256,7 @@ const styles = StyleSheet.create({
   secondaryText: { color: COLORS.text, fontSize: FONT_SIZE_BODY },
   danger: { ...button, borderWidth: BORDER_THIN, borderColor: COLORS.danger },
   dangerText: { color: COLORS.danger, fontSize: FONT_SIZE_LABEL },
+  live: { ...button, flex: 0, minHeight: STAGE_TOUCH_TARGET, backgroundColor: COLORS.primary },
+  liveText: { color: COLORS.onPrimary, fontSize: FONT_SIZE_LARGE, fontWeight: '800' },
+  disabled: { opacity: OPACITY_DISABLED },
 })

@@ -7,13 +7,28 @@ import { createMemorySetlistRepository } from './test/memorySetlistRepository'
 const renderList = async (repository: SetlistRepository) => {
   const onOpen = jest.fn()
   const onCreate = jest.fn()
+  const onLive = jest.fn()
   await render(
-    <SetlistListScreen onCreate={onCreate} onOpen={onOpen} reloadKey={0} repository={repository} />,
+    <SetlistListScreen
+      onCreate={onCreate}
+      onLive={onLive}
+      onOpen={onOpen}
+      reloadKey={0}
+      repository={repository}
+    />,
   )
-  return { onOpen, onCreate }
+  return { onOpen, onCreate, onLive }
 }
 
 describe('SetlistListScreen', () => {
+  it('goes to the Live', async () => {
+    const { onLive } = await renderList(createMemorySetlistRepository())
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Vai al live' }))
+
+    expect(onLive).toHaveBeenCalled()
+  })
+
   it('invites to prepare the first setlist', async () => {
     await renderList(createMemorySetlistRepository())
 

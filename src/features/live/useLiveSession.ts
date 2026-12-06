@@ -6,7 +6,7 @@ import { clampPosition, toLiveSetlist } from './live'
 import type { LiveSetlist } from './live.types'
 import type { LiveSessionRepository } from './liveSessionRepository'
 
-export type LiveState
+type LiveState
   = | { status: 'loading' }
     | { status: 'missing' }
     | { status: 'ready', setlist: LiveSetlist, position: number }

@@ -1,6 +1,7 @@
 import { type ReactElement, useCallback } from 'react'
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 
+import { sortSetlists } from '../scalette/setlist'
 import type { SetlistRepository } from '../scalette/setlistRepository'
 import { songCountLabel, whenAndWhere } from '../scalette/setlistLabels'
 import {
@@ -27,7 +28,7 @@ export const LiveChooseScreen = ({ repository, onChoose, onCancel }: Props): Rea
   const load = useCallback(() => repository.list(), [repository])
   const state = useLoaded(load, 0)
   const playable = state.status === 'ready'
-    ? state.value.filter((setlist) => setlist.songCount > 0)
+    ? sortSetlists(state.value).filter((setlist) => setlist.songCount > 0)
     : []
 
   const empty = (): string => {

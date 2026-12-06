@@ -1,5 +1,6 @@
 // The routes of src/app, tested here: a test file in src/app would be a route.
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library'
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library'
+import { Alert, BackHandler } from 'react-native'
 
 import AltroRoute from '../app/(modifica)/altro'
 import ModificaLayout from '../app/(modifica)/_layout'
@@ -10,10 +11,17 @@ import BranoRoute from '../app/brano/[id]'
 import ProvaMetronomoRoute from '../app/prova-metronomo'
 import AggiungiBraniRoute from '../app/scaletta/[id]/aggiungi'
 import DatiScalettaRoute from '../app/scaletta/[id]/dati'
+import LiveSetlistLayout from '../app/live/[id]/_layout'
+import LiveSongRoute from '../app/live/[id]/brano'
+import LiveSetlistRoute from '../app/live/[id]/index'
+import LiveLayout from '../app/live/_layout'
+import LiveChooseRoute from '../app/live/index'
 import ScalettaRoute from '../app/scaletta/[id]/index'
 import NuovaScalettaRoute from '../app/scaletta/nuova'
 import { createMemorySongRepository } from '../features/brani/test/memorySongRepository'
 import { EMPTY_SONG } from '../features/brani/song'
+import type { LiveSession } from '../features/live/live.types'
+import { createMemoryLiveSessionRepository } from '../features/live/test/memoryLiveSessionRepository'
 import { createFakeMetronome } from '../features/metronomo/test/fakeMetronome'
 import { createMemorySetlistRepository } from '../features/scalette/test/memorySetlistRepository'
 import type { Dependencies } from './dependencies'
@@ -25,6 +33,7 @@ jest.mock('./dependencies', () => ({
   useDependencies: () => mockDependencies,
 }))
 jest.mock('expo-constants', () => ({ expoConfig: { version: '9.9.9' } }))
+jest.mock('expo-keep-awake', () => ({ useKeepAwake: jest.fn() }))
 
 const ROUTES = {
   '_layout': RootLayout,
@@ -38,11 +47,17 @@ const ROUTES = {
   'scaletta/[id]/index': ScalettaRoute,
   'scaletta/[id]/dati': DatiScalettaRoute,
   'scaletta/[id]/aggiungi': AggiungiBraniRoute,
+  'live/_layout': LiveLayout,
+  'live/index': LiveChooseRoute,
+  'live/[id]/_layout': LiveSetlistLayout,
+  'live/[id]/index': LiveSetlistRoute,
+  'live/[id]/brano': LiveSongRoute,
 }
 
-const start = async (initialUrl: string) => {
+const start = async (initialUrl: string, saved: LiveSession | null = null) => {
   mockDependencies = {
     metronome: createFakeMetronome().metronome,
+    liveSessions: createMemoryLiveSessionRepository(saved),
     songs: createMemorySongRepository([{ ...EMPTY_SONG, title: 'Lampi', bpm: 140 }]),
     setlists: createMemorySetlistRepository([
       { name: 'Covo', date: null, venue: 'Bologna', items: [{ kind: 'song', songId: 1 }] },
@@ -183,5 +198,135 @@ describe('routes', () => {
 
     expect(router.getPathname()).toBe('/prova-metronomo')
     expect(await screen.findByText('Prova del metronomo')).toBeOnTheScreen()
+  })
+
+  describe('Live', () => {
+    const sessions = () => mockDependencies.liveSessions as ReturnType<
+      typeof createMemoryLiveSessionRepository
+    >
+
+    let onBack: (() => boolean | null | undefined) | undefined
+
+    const pressBack = async () => {
+      await act(() => {
+        onBack?.()
+      })
+    }
+
+    beforeEach(() => {
+      onBack = undefined
+      jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
+        onBack = () => handler({} as never)
+        return { remove: jest.fn() }
+      })
+    })
+
+    it('starts from a setlist, on the setlist view', async () => {
+      const router = await start('/scaletta/1')
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Avvia live' }))
+
+      expect(router.getPathname()).toBe('/live/1')
+      expect(await screen.findByRole('button', { name: '1. Lampi, 140 BPM · 4/4' })).toBeSelected()
+      expect(sessions().current()).toEqual({ setlistId: 1, position: 0 })
+    })
+
+    it('chooses a setlist from the Live button of Modifica', async () => {
+      const router = await start('/')
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Vai al live' }))
+      expect(router.getPathname()).toBe('/live')
+      await fireEvent.press(await screen.findByRole('button', { name: /^Covo/ }))
+
+      expect(router.getPathname()).toBe('/live/1')
+      expect(await screen.findByRole('header', { name: 'Covo' })).toBeOnTheScreen()
+    })
+
+    it('goes back from the choice to Modifica', async () => {
+      const router = await start('/')
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Vai al live' }))
+      await fireEvent.press(await screen.findByRole('button', { name: 'Torna a Modifica' }))
+
+      expect(router.getPathname()).toBe('/')
+    })
+
+    it('opens a song and comes back to the setlist', async () => {
+      const router = await start('/live/1')
+
+      await fireEvent.press(await screen.findByRole('button', { name: /^1\. Lampi/ }))
+      expect(router.getPathname()).toBe('/live/1/brano')
+      expect(await screen.findByRole('header', { name: 'Lampi' })).toBeOnTheScreen()
+      await fireEvent.press(screen.getByRole('button', { name: 'Torna alla scaletta' }))
+
+      expect(router.getPathname()).toBe('/live/1')
+    })
+
+    it('leaves the Live by holding "Esci", and forgets it', async () => {
+      const router = await start('/live/1')
+
+      await fireEvent(await screen.findByRole('button', { name: 'Esci dal live' }), 'longPress')
+
+      expect(await screen.findByRole('button', { name: 'Vai al live' })).toBeOnTheScreen()
+      expect(router.getPathname()).toBe('/')
+      expect(sessions().current()).toBeNull()
+    })
+
+    it('asks before leaving with Android Back', async () => {
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+        buttons?.find((button) => button.style === 'destructive')?.onPress?.()
+      })
+      const router = await start('/live/1')
+      await screen.findByRole('header', { name: 'Covo' })
+
+      await pressBack()
+
+      expect(alert).toHaveBeenCalledWith('Uscire dal live?', expect.any(String), expect.anything())
+      expect(await screen.findByRole('button', { name: 'Vai al live' })).toBeOnTheScreen()
+      expect(router.getPathname()).toBe('/')
+    })
+
+    it('says when the setlist has nothing to play', async () => {
+      await start('/live/9')
+
+      expect(await screen.findByText(/non c'è più o non ha brani/)).toBeOnTheScreen()
+      await fireEvent.press(screen.getByRole('button', { name: 'Torna a Modifica' }))
+      expect(await screen.findByRole('button', { name: 'Vai al live' })).toBeOnTheScreen()
+    })
+
+    it('offers to resume a Live left open', async () => {
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+        buttons?.find((button) => button.text === 'Riprendi')?.onPress?.()
+      })
+      const router = await start('/', { setlistId: 1, position: 0 })
+
+      expect(await screen.findByRole('header', { name: 'Covo' })).toBeOnTheScreen()
+      expect(alert).toHaveBeenCalledWith(
+        'Riprendere il live di Covo?',
+        'Si riparte dal brano 1, Lampi.',
+        expect.anything(),
+        { cancelable: false },
+      )
+      expect(router.getPathname()).toBe('/live/1')
+    })
+
+    it('forgets the Live when not resumed', async () => {
+      jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+        buttons?.find((button) => button.text === 'No')?.onPress?.()
+      })
+      await start('/', { setlistId: 1, position: 0 })
+
+      await screen.findByText('Covo')
+      expect(sessions().current()).toBeNull()
+    })
+
+    it('forgets a Live whose setlist is gone, without asking', async () => {
+      const alert = jest.spyOn(Alert, 'alert')
+      await start('/', { setlistId: 9, position: 0 })
+
+      await screen.findByText('Covo')
+      expect(alert).not.toHaveBeenCalled()
+      expect(sessions().current()).toBeNull()
+    })
   })
 })

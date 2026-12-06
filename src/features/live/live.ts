@@ -50,7 +50,7 @@ export const progressLabel = (setlist: LiveSetlist, position: number): string =>
 }
 
 /** "Lampi · 140", or the title alone without a BPM. */
-export const shortLine = (song: Song): string =>
+const shortLine = (song: Song): string =>
   song.bpm === null ? song.title : `${song.title} · ${String(song.bpm)}`
 
 /** RF-24, RF-27: what comes after the current item, or "Fine". */

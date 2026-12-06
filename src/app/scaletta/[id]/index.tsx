@@ -36,6 +36,9 @@ const ScalettaRoute = (): ReactElement => {
         onEditDetails={() => {
           router.push({ pathname: '/scaletta/[id]/dati', params: { id } })
         }}
+        onStartLive={() => {
+          router.push({ pathname: '/live/[id]', params: { id } })
+        }}
         reloadKey={reloadKey}
         setlistId={idParam(id)}
         setlists={setlists}

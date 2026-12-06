@@ -17,6 +17,9 @@ const ScaletteRoute = (): ReactElement => {
         onCreate={() => {
           router.push('/scaletta/nuova')
         }}
+        onLive={() => {
+          router.push('/live')
+        }}
         onOpen={(id) => {
           router.push({ pathname: '/scaletta/[id]', params: { id: String(id) } })
         }}
