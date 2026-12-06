@@ -27,12 +27,11 @@ type Props = {
   reloadKey: number
   onOpen: (id: number) => void
   onCreate: () => void
-  onSettings: () => void
 }
 
 /** RF-03: the song archive in alphabetical order, with search. */
 export const SongListScreen = (
-  { repository, reloadKey, onOpen, onCreate, onSettings }: Props,
+  { repository, reloadKey, onOpen, onCreate }: Props,
 ): ReactElement => {
   const state = useLoaded(repository.list, reloadKey)
   const [query, setQuery] = useState('')
@@ -72,7 +71,7 @@ export const SongListScreen = (
 
   return (
     <View style={styles.screen}>
-      <TabHeader onSettings={onSettings} title="Brani">
+      <TabHeader title="Brani">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Nuovo brano"

@@ -30,12 +30,11 @@ type Props = {
   onCreate: () => void
   /** The pink "Live" button: choose a setlist for the stage (RF-20). */
   onLive: () => void
-  onSettings: () => void
 }
 
 /** RF-14: the setlists, latest first, with date, venue and number of songs. */
 export const SetlistListScreen = (
-  { repository, reloadKey, onOpen, onCreate, onLive, onSettings }: Props,
+  { repository, reloadKey, onOpen, onCreate, onLive }: Props,
 ): ReactElement => {
   const state = useLoaded(repository.list, reloadKey)
   const setlists = useMemo(
@@ -76,7 +75,7 @@ export const SetlistListScreen = (
 
   return (
     <View style={styles.screen}>
-      <TabHeader onSettings={onSettings} title="Scalette">
+      <TabHeader title="Scalette">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Vai al live"

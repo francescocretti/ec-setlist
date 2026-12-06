@@ -1,6 +1,6 @@
 import { router } from 'expo-router'
 import type { ReactElement } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { View } from 'react-native'
 
 import { SongListScreen } from '../../features/brani/SongListScreen'
 import { useDependencies } from '../../root/dependencies'
@@ -14,13 +14,10 @@ const BraniRoute = (): ReactElement => {
   const reloadKey = useFocusReloadKey()
 
   return (
-    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: COLORS.background }}>
+    <View style={{ flex: 1, backgroundColor: COLORS.background }}>
       <SongListScreen
         onCreate={() => {
           router.push('/brano/nuovo')
-        }}
-        onSettings={() => {
-          router.push('/impostazioni')
         }}
         onOpen={(id) => {
           router.push({ pathname: '/brano/[id]', params: { id: String(id) } })
@@ -28,7 +25,7 @@ const BraniRoute = (): ReactElement => {
         reloadKey={reloadKey}
         repository={songs}
       />
-    </SafeAreaView>
+    </View>
   )
 }
 

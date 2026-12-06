@@ -201,8 +201,8 @@ riapertura propone di riprendere dal brano in corso.
   anche in "Aggiungi brani"; il modulo del brano aperto dalla scelta dei brani
   torna alla scelta ("‹ Scaletta").
 - Barra in basso con due voci e icone (Ionicons, `@expo/vector-icons`);
-  Altro diventa `/impostazioni`, dall'ingranaggio in alto a destra
-  (`TabHeader`), con la prova del metronomo e la versione.
+  Altro diventa `/impostazioni`, dall'ingranaggio della barra sottile in alto
+  (`AppTopBar`: SETLIST al centro), con la prova del metronomo e la versione.
 - Nel Live "DOPO" in oro e il brano dopo in crema, 34 sp, con una barra oro.
 
 ## Pull request description

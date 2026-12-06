@@ -53,8 +53,12 @@ export const STAGE_ACCENT_BAR = 4
 /** RNF-05: minimum touch target on stage, in dp. */
 export const STAGE_TOUCH_TARGET = 72
 
-/** Icons in the header and the tab bar, in dp. */
+/** Icons in the tab bar and in the slim top bar, in dp. */
 export const ICON_SIZE = 24
+export const ICON_SIZE_SMALL = 20
+
+/** The app name in the top bar, spaced out. */
+export const TITLE_LETTER_SPACING = 3
 
 /** A control that cannot be used right now. */
 export const OPACITY_DISABLED = 0.5

@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
-import { Tabs } from 'expo-router'
+import { router, Tabs } from 'expo-router'
 import type { ComponentProps, ReactElement } from 'react'
 import type { ColorValue } from 'react-native'
 
 import { useResumeLive } from '../../root/useResumeLive'
+import { AppTopBar } from '../../ui/AppTopBar'
 import {
   BORDER_THIN,
   COLORS,
@@ -26,7 +27,14 @@ const ModificaLayout = (): ReactElement => {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
+        // One slim bar for both tabs: the app name and the settings gear.
+        header: () => (
+          <AppTopBar
+            onSettings={() => {
+              router.push('/impostazioni')
+            }}
+          />
+        ),
         tabBarActiveTintColor: COLORS.gold,
         tabBarInactiveTintColor: COLORS.muted,
         tabBarLabelStyle: { fontSize: FONT_SIZE_LABEL, fontWeight: '600' },

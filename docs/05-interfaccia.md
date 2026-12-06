@@ -8,7 +8,7 @@ L'app ha due modalità, nettamente separate anche nell'aspetto.
 
 ```
 Avvio
- ├─ Modifica  (barra in basso con icone: Scalette · Brani; ingranaggio in alto a destra)
+ ├─ Modifica  (barra sottile in alto: SETLIST al centro, ⚙ a destra; barra in basso con icone: Scalette · Brani)
  │   ├─ Scalette → Scaletta (elenco riordinabile) → Aggiungi brani
  │   ├─ Brani    → Brano (modulo)
  │   └─ ⚙ Impostazioni → Prova del metronomo, versione (poi Esporta / Importa)
@@ -27,7 +27,8 @@ Avvio
 
 Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, oro per le selezioni.
 
-- **Le schermate simili si somigliano.** Le due schede hanno in alto il titolo, i loro pulsanti e l'ingranaggio delle impostazioni. Ogni schermata aperta da lì (scaletta, dati, aggiungi brani, brano, impostazioni, prova del metronomo) ha in alto lo stesso link oro "‹ Scalette", "‹ Scaletta", "‹ Brani"… che torna da dove si è venuti.
+- **Barra in alto:** sottile, sopra le due schede: il nome SETLIST al centro, spaziato, e l'ingranaggio delle impostazioni a destra.
+- **Le schermate simili si somigliano.** Le due schede hanno sotto la barra il titolo e i loro pulsanti. Ogni schermata aperta da lì (scaletta, dati, aggiungi brani, brano, impostazioni, prova del metronomo) ha in alto lo stesso link oro "‹ Scalette", "‹ Scaletta", "‹ Brani"… che torna da dove si è venuti.
 
 ### Brani
 - Elenco alfabetico, una riga per brano: titolo, poi "120 · 4/4" in grigio, a destra l'icona della modalità del click.
