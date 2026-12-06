@@ -13,3 +13,9 @@ export const SWIPE_CLAIM_DISTANCE = 12
 
 /** Long text shrinks down to this share of its size, then the notes scroll. */
 export const MIN_FONT_SCALE = 0.6
+
+/** The beat dots on stage, larger than in Modifica (RF-34). */
+export const STAGE_DOT_SCALE = 1.5
+
+/** A long title wraps on two lines before it shrinks. */
+export const TITLE_LINES = 2
