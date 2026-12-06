@@ -7,9 +7,9 @@ Lo stato di ogni domanda viene aggiornato qui. Le risposte chiuse finiscono in [
 Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo con il pulsante, tutto in verticale, salto a un brano dalla vista scaletta.
 
 1. **Protezione dai tocchi involontari**: serve un blocco? (Proposta: no blocco, lo swipe richiede un movimento deciso e lo swipe indietro rimedia a un errore.)
-2. **Segno dei brani già suonati** nella vista scaletta: barrati o in grigio, o basta il segno sul brano in corso?
-3. **Pulsante "Indietro" nella vista brano:** basta lo swipe a destra, o serve anche un pulsante piccolo? (Proposta: pulsante piccolo a sinistra di Avanti, come nel mockup.)
-4. **Cuffia scollegata** (RF-3B): il click si ferma. Va bene, o preferisci che continui dall'altoparlante?
+2. **Segno dei brani già suonati:** Chiusa il 2026-12-06 (vedi decisioni).
+3. **Pulsante "Indietro" nella vista brano:** Chiusa il 2026-12-06 (vedi decisioni).
+4. **Cuffia scollegata:** Chiusa il 2026-12-06 (vedi decisioni).
 
 ## Metronomo
 
@@ -18,7 +18,7 @@ Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo co
 7. **Accento:** solo il primo battito della battuta, o anche accenti personalizzati per i metri dispari (7/8 = 2+2+3)?
 8. **Attacco di 2 battute sempre**, o un numero diverso per brano (RF-3A)?
 9. **Brani con cambio di tempo** Chiusa il 2026-12-06 (vedi decisioni).
-10. **Lampo dello schermo** sul primo battito: utile o fastidioso sul palco?
+10. **Lampo dello schermo:** Chiusa il 2026-12-06 (vedi decisioni).
 
 ## Dati del brano e delle scalette
 

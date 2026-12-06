@@ -70,7 +70,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-36 | Brano senza BPM o con click "nessuno": nessun pulsante del click; se manca il BPM, la dicitura "BPM non impostato". | M | 15 |
 | RF-37 | Il click parte solo con il pulsante, mai da solo quando si avanza o si apre un brano. | M | 17 |
 | RF-39 | Il click esce dall'uscita audio attiva del telefono: cuffia cablata o Bluetooth. Nessuna uscita dedicata. | M | 17 |
-| RF-3B | Se la cuffia si scollega durante il click (evento "audio becoming noisy" di Android), il click si ferma subito. **(proposta)** | M | 24 |
+| RF-3B | Se la cuffia si scollega durante il click (evento "audio becoming noisy" di Android), il click si ferma subito. | M | 24 |
 | RF-3A | Numero di battute dell'attacco configurabile (default 2). **(proposta)** | C | 15 |
 
 ### Dati
