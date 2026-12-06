@@ -7,7 +7,6 @@ import {
   COLORS,
   FONT_SIZE_BODY,
   FONT_SIZE_LABEL,
-  FONT_SIZE_TITLE,
   MIN_TOUCH_TARGET,
   RADIUS_MD,
   SPACING_LG,
@@ -16,6 +15,7 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { TabHeader } from '../../ui/TabHeader'
 import { useLoaded } from '../../ui/useLoaded'
 import type { SetlistSummary } from './scalette.types'
 import { sortSetlists } from './setlist'
@@ -30,11 +30,12 @@ type Props = {
   onCreate: () => void
   /** The pink "Live" button: choose a setlist for the stage (RF-20). */
   onLive: () => void
+  onSettings: () => void
 }
 
 /** RF-14: the setlists, latest first, with date, venue and number of songs. */
 export const SetlistListScreen = (
-  { repository, reloadKey, onOpen, onCreate, onLive }: Props,
+  { repository, reloadKey, onOpen, onCreate, onLive, onSettings }: Props,
 ): ReactElement => {
   const state = useLoaded(repository.list, reloadKey)
   const setlists = useMemo(
@@ -75,8 +76,7 @@ export const SetlistListScreen = (
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <Text accessibilityRole="header" style={styles.title}>Scalette</Text>
+      <TabHeader onSettings={onSettings} title="Scalette">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Vai al live"
@@ -93,7 +93,7 @@ export const SetlistListScreen = (
         >
           <Text style={styles.addText}>+ Scaletta</Text>
         </Pressable>
-      </View>
+      </TabHeader>
       <FlatList
         contentContainerStyle={styles.list}
         data={setlists}
@@ -107,8 +107,6 @@ export const SetlistListScreen = (
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background, padding: SPACING_LG, gap: SPACING_MD },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING_SM },
-  title: { flex: 1, color: COLORS.text, fontSize: FONT_SIZE_TITLE, fontWeight: '800' },
   live: {
     minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: SPACING_LG,

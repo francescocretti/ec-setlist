@@ -19,6 +19,9 @@ const BraniRoute = (): ReactElement => {
         onCreate={() => {
           router.push('/brano/nuovo')
         }}
+        onSettings={() => {
+          router.push('/impostazioni')
+        }}
         onOpen={(id) => {
           router.push({ pathname: '/brano/[id]', params: { id: String(id) } })
         }}

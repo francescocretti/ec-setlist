@@ -22,6 +22,7 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { BackLink } from '../../ui/BackLink'
 import type { Song } from '../brani/brani.types'
 import type { SongRepository } from '../brani/songRepository'
 import type { SetlistItem } from './scalette.types'
@@ -78,11 +79,7 @@ export const SetlistScreen = ({
   const [separatorOpen, setSeparatorOpen] = useState(false)
   const [actionFailure, setActionFailure] = useState<string | null>(null)
 
-  const back = (
-    <Pressable accessibilityRole="button" accessibilityLabel="Torna alle scalette" onPress={onBack} style={styles.link}>
-      <Text style={styles.linkText}>‹ Scalette</Text>
-    </Pressable>
-  )
+  const back = <BackLink onPress={onBack} to="scalette" />
 
   if (state.status !== 'ready') {
     return (

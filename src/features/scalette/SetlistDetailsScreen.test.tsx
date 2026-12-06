@@ -118,8 +118,27 @@ describe('SetlistDetailsScreen', () => {
       />,
     )
 
-    await fireEvent.press(await screen.findByRole('button', { name: 'Torna alle scalette' }))
+    await fireEvent.press(await screen.findByRole('button', { name: 'Torna alla scaletta' }))
 
     expect(onDone).toHaveBeenCalledWith(null)
+  })
+
+  it('goes back to the setlists from a new one, without saving', async () => {
+    const repository = createMemorySetlistRepository()
+    const onDone = jest.fn()
+    await render(
+      <SetlistDetailsScreen
+        onDone={onDone}
+        pickDate={() => Promise.resolve(null)}
+        repository={repository}
+        setlistId={null}
+      />,
+    )
+
+    await fireEvent.changeText(screen.getByLabelText('Nome'), 'Covo')
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle scalette' }))
+
+    expect(onDone).toHaveBeenCalledWith(null)
+    expect(await repository.list()).toEqual([])
   })
 })

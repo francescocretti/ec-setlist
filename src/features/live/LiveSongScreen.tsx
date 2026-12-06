@@ -23,6 +23,7 @@ import {
   STAGE_FONT_SIZE_TEMPO,
   STAGE_FONT_SIZE_TITLE,
   STAGE_TOUCH_TARGET,
+  STAGE_ACCENT_BAR,
 } from '../../theme/theme.constants'
 import { isLast, liveClick, progressLabel, stageTempo, upNext } from './live'
 import { MIN_FONT_SCALE, STAGE_DOT_SCALE, TITLE_LINES } from './live.constants'
@@ -168,8 +169,17 @@ export const LiveSongScreen = (
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.label}>DOPO</Text>
-        <Text numberOfLines={1} style={styles.next}>{upNext(setlist, position)}</Text>
+        <View style={styles.upNext}>
+          <Text style={styles.label}>DOPO</Text>
+          <Text
+            adjustsFontSizeToFit
+            minimumFontScale={MIN_FONT_SCALE}
+            numberOfLines={1}
+            style={styles.next}
+          >
+            {upNext(setlist, position)}
+          </Text>
+        </View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Avanti"
@@ -227,8 +237,21 @@ const styles = StyleSheet.create({
   playing: { borderColor: STAGE_COLORS.accent },
   commandText: { color: STAGE_COLORS.text, fontSize: STAGE_FONT_SIZE_COMMAND, fontWeight: '800' },
   notice: { color: STAGE_COLORS.warning, fontSize: STAGE_FONT_SIZE_LABEL, textAlign: 'center' },
-  footer: { gap: SPACING_XS },
-  label: { color: STAGE_COLORS.muted, fontSize: STAGE_FONT_SIZE_LABEL, fontWeight: '700' },
-  next: { color: STAGE_COLORS.muted, fontSize: STAGE_FONT_SIZE_NEXT, fontWeight: '700' },
+  footer: { gap: SPACING_MD },
+  // RF-24: what comes next stands out from the notes, framed and in cream.
+  upNext: {
+    gap: SPACING_XS,
+    paddingVertical: SPACING_SM,
+    paddingHorizontal: SPACING_MD,
+    borderLeftWidth: STAGE_ACCENT_BAR,
+    borderLeftColor: STAGE_COLORS.accent,
+  },
+  label: {
+    color: STAGE_COLORS.accent,
+    fontSize: STAGE_FONT_SIZE_LABEL,
+    fontWeight: '800',
+    letterSpacing: 1,
+  },
+  next: { color: STAGE_COLORS.text, fontSize: STAGE_FONT_SIZE_NEXT, fontWeight: '800' },
   disabled: { opacity: OPACITY_DISABLED },
 })

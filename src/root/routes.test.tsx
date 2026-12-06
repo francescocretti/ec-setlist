@@ -2,12 +2,12 @@
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library'
 import { Alert, BackHandler } from 'react-native'
 
-import AltroRoute from '../app/(modifica)/altro'
 import ModificaLayout from '../app/(modifica)/_layout'
 import BraniRoute from '../app/(modifica)/brani'
 import ScaletteRoute from '../app/(modifica)/index'
 import RootLayout from '../app/_layout'
 import BranoRoute from '../app/brano/[id]'
+import ImpostazioniRoute from '../app/impostazioni'
 import ProvaMetronomoRoute from '../app/prova-metronomo'
 import AggiungiBraniRoute from '../app/scaletta/[id]/aggiungi'
 import DatiScalettaRoute from '../app/scaletta/[id]/dati'
@@ -40,9 +40,9 @@ const ROUTES = {
   '(modifica)/_layout': ModificaLayout,
   '(modifica)/index': ScaletteRoute,
   '(modifica)/brani': BraniRoute,
-  '(modifica)/altro': AltroRoute,
   'brano/[id]': BranoRoute,
   'prova-metronomo': ProvaMetronomoRoute,
+  'impostazioni': ImpostazioniRoute,
   'scaletta/nuova': NuovaScalettaRoute,
   'scaletta/[id]/index': ScalettaRoute,
   'scaletta/[id]/dati': DatiScalettaRoute,
@@ -190,14 +190,43 @@ describe('routes', () => {
     expect(await screen.findByText(/non c'è più/)).toBeOnTheScreen()
   })
 
-  it('reaches the metronome test from Altro, with the app version', async () => {
-    const router = await start('/altro')
+  it.each(['/', '/brani'])('reaches the settings from the gear of %s and comes back', async (url) => {
+    const router = await start(url)
 
+    await fireEvent.press(await screen.findByRole('button', { name: 'Impostazioni' }))
+    expect(router.getPathname()).toBe('/impostazioni')
     expect(screen.getByText('Setlist 9.9.9')).toBeOnTheScreen()
-    await fireEvent.press(screen.getByRole('button', { name: 'Prova del metronomo' }))
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna indietro' }))
 
+    expect(router.getPathname()).toBe(url)
+  })
+
+  it('reaches the metronome test from the settings, and goes back to them', async () => {
+    const router = await start('/impostazioni')
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Prova del metronomo' }))
     expect(router.getPathname()).toBe('/prova-metronomo')
     expect(await screen.findByText('Prova del metronomo')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle impostazioni' }))
+
+    expect(router.getPathname()).toBe('/impostazioni')
+  })
+
+  it('has two tabs only, Scalette and Brani', async () => {
+    await start('/')
+
+    expect(await screen.findByRole('button', { name: /Brani/ })).toBeOnTheScreen()
+    expect(screen.queryByText('Altro')).toBeNull()
+  })
+
+  it('goes back from a song created in the picker to the picker', async () => {
+    const router = await start('/scaletta/1/aggiungi')
+
+    await fireEvent.press(await screen.findByRole('button', { name: '+ Nuovo brano' }))
+    expect(router.getPathname()).toBe('/brano/nuovo')
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alla scaletta' }))
+
+    expect(router.getPathname()).toBe('/scaletta/1/aggiungi')
   })
 
   describe('Live', () => {

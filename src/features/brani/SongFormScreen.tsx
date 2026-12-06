@@ -15,6 +15,7 @@ import { BeatDots } from '../metronomo/BeatDots'
 import { barsForMode, buildClickPattern, DEFAULT_EIGHTH_OPTIONS } from '../metronomo/clickPattern'
 import { parseMetre } from '../metronomo/metre'
 import { METRE_LABELS } from '../metronomo/metronomo.constants'
+import { BackLink, type BackDestination } from '../../ui/BackLink'
 import type { MetronomePort } from '../metronomo/metronomePort'
 import type { ClickPattern } from '../metronomo/metronomo.types'
 import { useClickSession } from '../metronomo/useClickSession'
@@ -57,6 +58,8 @@ type Props = {
   countSetlists: (songId: number) => Promise<number>
   /** Back to the list, after saving, cancelling or deleting. */
   onDone: () => void
+  /** Where the link at the top goes: the song list, or the song picker. */
+  backTo?: BackDestination
 }
 
 type FormStatus = 'loading' | 'ready' | 'missing' | 'saving'
@@ -97,7 +100,7 @@ const NEW_SONG: SongDraft = { ...EMPTY_SONG, bpm: DEFAULT_BPM }
 
 /** RF-01, RF-04, RF-05..RF-07: create or edit a song, with the click preview. */
 export const SongFormScreen = (
-  { repository, metronome, songId, countSetlists, onDone }: Props,
+  { repository, metronome, songId, countSetlists, onDone, backTo = 'brani' }: Props,
 ): ReactElement => {
   const [song, setSong] = useState<SongDraft>(NEW_SONG)
   const [status, setStatus] = useState<FormStatus>(songId === null ? 'ready' : 'loading')
@@ -232,17 +235,16 @@ export const SongFormScreen = (
     session.play(pattern, bars)
   }
 
+  // The link at the top is the same as Annulla.
+  const back = <BackLink onPress={leave} to={backTo} />
+
   if (status === 'loading' || status === 'missing') {
     return (
-      <View style={styles.screen}>
+      <View style={[styles.screen, styles.content]}>
+        {back}
         <Text style={styles.info}>
           {status === 'loading' ? 'Carico il brano…' : 'Questo brano non c\'è più nell\'archivio.'}
         </Text>
-        {status === 'missing' && (
-          <Pressable accessibilityRole="button" onPress={onDone} style={styles.secondary}>
-            <Text style={styles.secondaryText}>Torna ai brani</Text>
-          </Pressable>
-        )}
       </View>
     )
   }
@@ -253,6 +255,7 @@ export const SongFormScreen = (
       keyboardShouldPersistTaps="handled"
       style={styles.screen}
     >
+      {back}
       <Text accessibilityRole="header" style={styles.title}>
         {songId === null ? 'Nuovo brano' : 'Modifica brano'}
       </Text>

@@ -8,13 +8,28 @@ import { SongListScreen } from './SongListScreen'
 const renderList = async (repository: SongRepository) => {
   const onOpen = jest.fn()
   const onCreate = jest.fn()
+  const onSettings = jest.fn()
   await render(
-    <SongListScreen onCreate={onCreate} onOpen={onOpen} reloadKey={0} repository={repository} />,
+    <SongListScreen
+      onCreate={onCreate}
+      onOpen={onOpen}
+      onSettings={onSettings}
+      reloadKey={0}
+      repository={repository}
+    />,
   )
-  return { onOpen, onCreate }
+  return { onOpen, onCreate, onSettings }
 }
 
 describe('SongListScreen', () => {
+  it('opens the settings from the gear', async () => {
+    const { onSettings } = await renderList(createMemorySongRepository())
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Impostazioni' }))
+
+    expect(onSettings).toHaveBeenCalled()
+  })
+
   it('invites to add the first song when the archive is empty', async () => {
     await renderList(createMemorySongRepository())
 

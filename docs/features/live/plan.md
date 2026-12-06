@@ -195,6 +195,16 @@ riapertura propone di riprendere dal brano in corso.
   visibili, nessuna domanda di ripresa dopo l'uscita, "Avvia live" dalla
   scaletta. Nessun permesso nuovo nell'APK.
 
+### Dopo la prova sul telefono (2026-12-06)
+
+- Link "‹ …" uguale in cima a tutte le schermate di Modifica (`BackLink`),
+  anche in "Aggiungi brani"; il modulo del brano aperto dalla scelta dei brani
+  torna alla scelta ("‹ Scaletta").
+- Barra in basso con due voci e icone (Ionicons, `@expo/vector-icons`);
+  Altro diventa `/impostazioni`, dall'ingranaggio in alto a destra
+  (`TabHeader`), con la prova del metronomo e la versione.
+- Nel Live "DOPO" in oro e il brano dopo in crema, 34 sp, con una barra oro.
+
 ## Pull request description
 
 Modalità Live: scelta della scaletta, vista scaletta e vista brano a tutto

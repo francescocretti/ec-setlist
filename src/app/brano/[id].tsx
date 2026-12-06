@@ -15,12 +15,14 @@ const songIdOf = (param: string | undefined): number | null =>
 
 /** Route "/brano/[id]": the song form. */
 const BranoRoute = (): ReactElement => {
-  const { id } = useLocalSearchParams<{ id: string }>()
+  // "da=scaletta": opened from the song picker, which the link goes back to.
+  const { id, da } = useLocalSearchParams<{ id: string, da?: string }>()
   const { songs, setlists, metronome } = useDependencies()
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.background }}>
       <SongFormScreen
         key={id}
+        backTo={da === 'scaletta' ? 'scaletta' : 'brani'}
         countSetlists={setlists.countContaining}
         metronome={metronome}
         onDone={() => {

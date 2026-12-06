@@ -17,6 +17,7 @@ Scaffold fatto il 2026-12-05 (branch `feat/prova-metronomo`, piano in [features/
 | Orientamento | `orientation: portrait` in `app.json` | Tutta l'app in verticale (decisione del 2026-12-05). |
 | Swipe del Live | `PanResponder` di React Native | RF-25. I gesti di gesture-handler girano sui worklet, che in Jest non si caricano; il PanResponder si prova. |
 | Esportazione (dopo) | `expo-file-system` e `expo-sharing`, `expo-document-picker` per l'import | RF-40, RF-41. |
+| Icone | `@expo/vector-icons` (Ionicons) con `expo-font` | Barra in basso e ingranaggio; già nell'elenco dei moduli di Expo SDK 58. |
 | Font (dopo) | Open Sans con `expo-font` | Identità ec-cash. |
 | Test | Jest 30 con `jest-expo`, React Native Testing Library 14 (API asincrone) con `test-renderer` 1.3; test nativi C++ compilati con clang sul Mac (`yarn test:native`) | Vitest non è supportato bene da React Native; lo scheduler va provato senza telefono. |
 | Tema scuro di sistema | `expo-system-ui` | Serve a `userInterfaceStyle: dark` su Android. |
@@ -41,7 +42,7 @@ src/
   adapters/
     db/                 migrazioni e adattatori SQLite (expo-sqlite solo qui)
     metronome/          adattatore del modulo nativo
-  ui/                   componenti condivisi (scelte a pulsanti, data, caricamento)
+  ui/                   componenti condivisi (link indietro, intestazione delle schede, scelte a pulsanti, data, caricamento)
   theme/                colori, caratteri, misure (da ec-cash), colori e misure del palco, contrasto
 ```
 

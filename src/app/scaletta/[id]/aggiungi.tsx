@@ -20,7 +20,7 @@ const AggiungiBraniRoute = (): ReactElement => {
           router.back()
         }}
         onNewSong={() => {
-          router.push('/brano/nuovo')
+          router.push({ pathname: '/brano/[id]', params: { id: 'nuovo', da: 'scaletta' } })
         }}
         reloadKey={reloadKey}
         setlistId={idParam(id)}

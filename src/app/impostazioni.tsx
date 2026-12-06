@@ -14,13 +14,20 @@ import {
   RADIUS_MD,
   SPACING_LG,
   SPACING_MD,
-} from '../../theme/theme.constants'
+} from '../theme/theme.constants'
+import { BackLink } from '../ui/BackLink'
 
-/** Route "/altro": tools and the app version. */
-const AltroRoute = (): ReactElement => (
-  <SafeAreaView edges={['top']} style={styles.screen}>
+/** Route "/impostazioni": from the gear of Modifica; tools and the app version. */
+const ImpostazioniRoute = (): ReactElement => (
+  <SafeAreaView style={styles.screen}>
     <View style={styles.content}>
-      <Text accessibilityRole="header" style={styles.title}>Altro</Text>
+      <BackLink
+        onPress={() => {
+          router.back()
+        }}
+        to="indietro"
+      />
+      <Text accessibilityRole="header" style={styles.title}>Impostazioni</Text>
       <Pressable
         accessibilityRole="button"
         accessibilityHint="Misure del metronomo per le prove sul telefono"
@@ -55,4 +62,4 @@ const styles = StyleSheet.create({
   version: { color: COLORS.muted, fontSize: FONT_SIZE_LABEL },
 })
 
-export default AltroRoute
+export default ImpostazioniRoute

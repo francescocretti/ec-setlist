@@ -8,19 +8,29 @@ const renderList = async (repository: SetlistRepository) => {
   const onOpen = jest.fn()
   const onCreate = jest.fn()
   const onLive = jest.fn()
+  const onSettings = jest.fn()
   await render(
     <SetlistListScreen
       onCreate={onCreate}
       onLive={onLive}
       onOpen={onOpen}
+      onSettings={onSettings}
       reloadKey={0}
       repository={repository}
     />,
   )
-  return { onOpen, onCreate, onLive }
+  return { onOpen, onCreate, onLive, onSettings }
 }
 
 describe('SetlistListScreen', () => {
+  it('opens the settings from the gear', async () => {
+    const { onSettings } = await renderList(createMemorySetlistRepository())
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Impostazioni' }))
+
+    expect(onSettings).toHaveBeenCalled()
+  })
+
   it('goes to the Live', async () => {
     const { onLive } = await renderList(createMemorySetlistRepository())
 

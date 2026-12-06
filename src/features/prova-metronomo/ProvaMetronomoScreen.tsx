@@ -48,11 +48,12 @@ import {
   SMALL_BPM_STEP,
   STATS_INTERVAL_MS,
 } from './prova-metronomo.constants'
+import { BackLink } from '../../ui/BackLink'
 import { StatsPanel } from './StatsPanel'
 import { BeatDots } from '../metronomo/BeatDots'
 import { useClickSession } from '../metronomo/useClickSession'
 
-type Props = { metronome: MetronomePort }
+type Props = { metronome: MetronomePort, onBack: () => void }
 
 const MODE_CHOICES: readonly Choice<ClickMode>[] = [
   { value: 'attacco', label: `Attacco (${String(COUNT_IN_BARS)} battute)` },
@@ -79,7 +80,7 @@ const STATUS_MESSAGES = {
 } as const
 
 /** Technical test of the native metronome (docs/features/prova-metronomo). */
-export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
+export const ProvaMetronomoScreen = ({ metronome, onBack }: Props): ReactElement => {
   useKeepAwake()
   const [bpm, setBpm] = useState(DEFAULT_BPM)
   const [metreLabel, setMetreLabel] = useState(DEFAULT_METRE_LABEL)
@@ -148,6 +149,7 @@ export const ProvaMetronomoScreen = ({ metronome }: Props): ReactElement => {
 
   return (
     <ScrollView contentContainerStyle={styles.content} style={styles.screen}>
+      <BackLink onPress={onBack} to="impostazioni" />
       <Text accessibilityRole="header" style={styles.title}>Prova del metronomo</Text>
 
       <View style={styles.bpmRow}>

@@ -14,6 +14,7 @@ import {
   SPACING_SM,
   SPACING_XL,
 } from '../../theme/theme.constants'
+import { BackLink } from '../../ui/BackLink'
 import type { PickDate } from '../../ui/pickDate'
 import type { Setlist, SetlistDetails, SetlistField } from './scalette.types'
 import { EMPTY_DETAILS, formatDate, parseIsoDate, toIsoDate, validateDetails } from './setlist'
@@ -101,23 +102,22 @@ export const SetlistDetailsScreen = (
     }
   }
 
+  const back = (
+    <BackLink
+      onPress={() => {
+        onDone(null)
+      }}
+      to={setlistId === null ? 'scalette' : 'scaletta'}
+    />
+  )
+
   if (status === 'loading' || status === 'missing') {
     return (
-      <View style={styles.screen}>
+      <View style={[styles.screen, styles.content]}>
+        {back}
         <Text style={styles.info}>
           {status === 'loading' ? 'Carico la scaletta…' : 'Questa scaletta non c\'è più.'}
         </Text>
-        {status === 'missing' && (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              onDone(null)
-            }}
-            style={styles.secondary}
-          >
-            <Text style={styles.secondaryText}>Torna alle scalette</Text>
-          </Pressable>
-        )}
       </View>
     )
   }
@@ -128,6 +128,7 @@ export const SetlistDetailsScreen = (
       keyboardShouldPersistTaps="handled"
       style={styles.screen}
     >
+      {back}
       <Text accessibilityRole="header" style={styles.title}>
         {setlistId === null ? 'Nuova scaletta' : 'Dati della scaletta'}
       </Text>

@@ -60,7 +60,7 @@ const press = async (name: string | RegExp) => {
 describe('ProvaMetronomoScreen', () => {
   it('starts a 2-bar count-in of 4/4 at 120 BPM by default', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await press('Avvia il click')
 
@@ -70,7 +70,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('runs continuously when Continuo is chosen', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await fireEvent.press(screen.getByRole('radio', { name: 'Continuo' }))
     await press('Avvia il click')
@@ -80,7 +80,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('sends a BPM change while playing as an update, without restarting', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await press('Avvia il click')
     await press('Aumenta di 5 BPM')
@@ -91,7 +91,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('sends a metre change while playing as an update, without restarting', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await press('Avvia il click')
     await fireEvent.press(screen.getByRole('radio', { name: '3/4' }))
@@ -102,7 +102,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('restarts with the new bars when the mode changes while playing', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await press('Avvia il click')
     await fireEvent.press(screen.getByRole('radio', { name: 'Continuo' }))
@@ -114,7 +114,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('stops and says so when the engine refuses a change while playing', async () => {
     const metronome = createFakeMetronome(true, false)
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await press('Avvia il click')
     await press('Aumenta di 5 BPM')
@@ -126,7 +126,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('offers the 6/8 variants and plays every eighth by default', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await fireEvent.press(screen.getByRole('radio', { name: '6/8' }))
     expect(screen.getByRole('radio', { name: 'Semiminima puntata ♩.' })).toBeOnTheScreen()
@@ -138,7 +138,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('shows the sounding beat and returns to idle when the count-in ends', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
     await press('Avvia il click')
 
     await act(() => {
@@ -154,7 +154,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('draws the bar that is sounding until a metre change reaches the bar line', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
     await press('Avvia il click')
     await act(() => {
       metronome.emit().onBeat({ bar: 0, pulseInBar: 2, accent: 0, pattern: FOUR_FOUR })
@@ -174,7 +174,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('ignores a beat that arrives after Stop', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
     await press('Avvia il click')
     await press('Ferma il click')
 
@@ -187,7 +187,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('tells the user when the audio output is lost', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
     await press('Avvia il click')
 
     await act(() => {
@@ -200,7 +200,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('stops and says so when the engine fails while playing', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
     await press('Avvia il click')
 
     await act(() => {
@@ -213,7 +213,7 @@ describe('ProvaMetronomoScreen', () => {
 
   it('announces every failure to TalkBack, also the same one twice in a row', async () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility')
-    await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} />)
+    await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} onBack={jest.fn()} />)
 
     await press('Avvia il click')
     await press('Avvia il click')
@@ -223,7 +223,7 @@ describe('ProvaMetronomoScreen', () => {
   })
 
   it('reports an audio start failure', async () => {
-    await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} />)
+    await render(<ProvaMetronomoScreen metronome={createFakeMetronome(false)} onBack={jest.fn()} />)
 
     await press('Avvia il click')
 
@@ -232,11 +232,20 @@ describe('ProvaMetronomoScreen', () => {
 
   it('stops the click when the user presses Stop', async () => {
     const metronome = createFakeMetronome()
-    await render(<ProvaMetronomoScreen metronome={metronome} />)
+    await render(<ProvaMetronomoScreen metronome={metronome} onBack={jest.fn()} />)
 
     await press('Avvia il click')
     await press('Ferma il click')
 
     expect(metronome.stop).toHaveBeenCalled()
+  })
+
+  it('goes back to the settings', async () => {
+    const onBack = jest.fn()
+    await render(<ProvaMetronomoScreen metronome={createFakeMetronome()} onBack={onBack} />)
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle impostazioni' }))
+
+    expect(onBack).toHaveBeenCalled()
   })
 })

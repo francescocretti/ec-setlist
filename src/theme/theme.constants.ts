@@ -47,8 +47,14 @@ export const BORDER_THICK = 2
 /** RNF-05: minimum touch target in dp. */
 export const MIN_TOUCH_TARGET = 48
 
+/** The gold bar that marks what comes next on stage, in dp. */
+export const STAGE_ACCENT_BAR = 4
+
 /** RNF-05: minimum touch target on stage, in dp. */
 export const STAGE_TOUCH_TARGET = 72
+
+/** Icons in the header and the tab bar, in dp. */
+export const ICON_SIZE = 24
 
 /** A control that cannot be used right now. */
 export const OPACITY_DISABLED = 0.5
@@ -64,7 +70,7 @@ export const FONT_SIZE_DISPLAY = 44
 export const STAGE_FONT_SIZE_LABEL = 20
 export const STAGE_FONT_SIZE_NOTES = 22
 export const STAGE_FONT_SIZE_COMMAND = 26
-export const STAGE_FONT_SIZE_NEXT = 28
+export const STAGE_FONT_SIZE_NEXT = 34
 export const STAGE_FONT_SIZE_LIST = 30
 export const STAGE_FONT_SIZE_TEMPO = 40
 export const STAGE_FONT_SIZE_TITLE = 48
