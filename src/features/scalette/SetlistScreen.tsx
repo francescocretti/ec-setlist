@@ -39,6 +39,8 @@ type Props = {
   onAddSongs: () => void
   onDuplicated: (copyId: number) => void
   onDeleted: () => void
+  /** Back to the list of setlists. */
+  onBack: () => void
 }
 
 type Row = { key: string, item: SetlistItem, index: number, number: number | null }
@@ -64,14 +66,22 @@ export const SetlistScreen = ({
   onAddSongs,
   onDuplicated,
   onDeleted,
+  onBack,
 }: Props): ReactElement => {
   const { state, failure, saveItems } = useSetlistEditor(setlists, songs, setlistId, reloadKey)
   const [separatorOpen, setSeparatorOpen] = useState(false)
   const [actionFailure, setActionFailure] = useState<string | null>(null)
 
+  const back = (
+    <Pressable accessibilityRole="button" accessibilityLabel="Torna alle scalette" onPress={onBack} style={styles.link}>
+      <Text style={styles.linkText}>‹ Scalette</Text>
+    </Pressable>
+  )
+
   if (state.status !== 'ready') {
     return (
-      <View style={styles.screen}>
+      <View style={[styles.screen, styles.content]}>
+        {back}
         <Text style={styles.info}>
           {state.status === 'loading' ? 'Carico la scaletta…' : 'Questa scaletta non c\'è più.'}
         </Text>
@@ -118,6 +128,7 @@ export const SetlistScreen = ({
 
   const header = (
     <View style={styles.header}>
+      {back}
       <Text accessibilityRole="header" style={styles.title}>{setlist.name}</Text>
       {subtitle !== '' && <Text style={styles.subtitle}>{subtitle}</Text>}
       <Pressable accessibilityRole="button" onPress={onEditDetails} style={styles.link}>

@@ -96,6 +96,24 @@ describe('routes', () => {
     expect(router.getPathname()).toBe('/scaletta/1')
   })
 
+  it('goes back from a setlist to the list', async () => {
+    const router = await start('/')
+
+    await fireEvent.press(await screen.findByRole('button', { name: /^Covo/ }))
+    await fireEvent.press(await screen.findByRole('button', { name: 'Torna alle scalette' }))
+
+    expect(router.getPathname()).toBe('/')
+  })
+
+  it('goes to the list from a setlist opened directly', async () => {
+    const router = await start('/scaletta/1')
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Torna alle scalette' }))
+
+    expect(await screen.findByRole('button', { name: 'Nuova scaletta' })).toBeOnTheScreen()
+    expect(router.getPathname()).toBe('/')
+  })
+
   it('edits the details of a setlist', async () => {
     const router = await start('/scaletta/1')
 
