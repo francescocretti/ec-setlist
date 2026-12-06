@@ -38,7 +38,7 @@ type Props = {
 export const SongPickerScreen = (
   { setlists, songs, setlistId, reloadKey, onNewSong, onDone }: Props,
 ): ReactElement => {
-  const { state, saveItems } = useSetlistEditor(setlists, songs, setlistId, reloadKey)
+  const { state, failure, saveItems } = useSetlistEditor(setlists, songs, setlistId, reloadKey)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set())
   const known = useRef<ReadonlySet<number> | null>(null)
@@ -79,11 +79,13 @@ export const SongPickerScreen = (
     })
   }
 
-  const add = () => {
+  const add = async () => {
     // In the order of the archive, as the musician sees it.
     const ids = findSongs(archive, '').map((song) => song.id).filter((id) => selected.has(id))
-    saveItems((items) => addSongs(items, ids))
-    onDone()
+    // Leave only once saved: the setlist reads its items when it shows again.
+    if (await saveItems((items) => addSongs(items, ids))) {
+      onDone()
+    }
   }
 
   const renderSong = ({ item }: { item: Song }): ReactElement => {
@@ -150,12 +152,15 @@ export const SongPickerScreen = (
         )}
         renderItem={renderSong}
       />
+      {failure !== null && <Text style={styles.error}>{failure}</Text>}
       <View style={styles.actions}>
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled: selected.size === 0 }}
           disabled={selected.size === 0}
-          onPress={add}
+          onPress={() => {
+            void add()
+          }}
           style={[styles.primary, selected.size === 0 && styles.disabled]}
         >
           <Text style={styles.primaryText}>{`Aggiungi (${String(selected.size)})`}</Text>
@@ -219,6 +224,7 @@ const styles = StyleSheet.create({
   title: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontWeight: '700' },
   muted: { color: COLORS.muted },
   detail: { color: COLORS.muted, fontSize: FONT_SIZE_LABEL },
+  error: { color: COLORS.danger, fontSize: FONT_SIZE_BODY },
   empty: { color: COLORS.muted, fontSize: FONT_SIZE_BODY, paddingVertical: SPACING_XL },
   primary: { ...button, backgroundColor: COLORS.primary },
   primaryText: { color: COLORS.onPrimary, fontSize: FONT_SIZE_BODY, fontWeight: '700' },

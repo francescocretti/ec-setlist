@@ -152,7 +152,7 @@ export const SetlistScreen = ({
       {separatorOpen && (
         <SeparatorPanel
           onAdd={(label) => {
-            saveItems((items) => addSeparator(items, label))
+            void saveItems((items) => addSeparator(items, label))
           }}
           onClose={() => {
             setSeparatorOpen(false)
@@ -180,7 +180,7 @@ export const SetlistScreen = ({
         ListFooterComponent={footer}
         ListHeaderComponent={header}
         onReorder={({ from, to }: ReorderableListReorderEvent) => {
-          saveItems((items) => moveItem(items, from, to))
+          void saveItems((items) => moveItem(items, from, to))
         }}
         renderItem={({ item: row }) => (
           <DraggableRow
@@ -189,10 +189,10 @@ export const SetlistScreen = ({
             item={row.item}
             number={row.number}
             onMove={(offset) => {
-              saveItems((items) => moveItem(items, row.index, row.index + offset))
+              void saveItems((items) => moveItem(items, row.index, row.index + offset))
             }}
             onRemove={() => {
-              saveItems((items) => removeAt(items, row.index))
+              void saveItems((items) => removeAt(items, row.index))
             }}
             song={songOf(row.item)}
           />

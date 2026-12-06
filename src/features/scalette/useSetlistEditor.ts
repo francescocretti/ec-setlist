@@ -13,7 +13,8 @@ type EditorState
 type SetlistEditor = {
   state: EditorState
   failure: string | null
-  saveItems: (change: (items: readonly SetlistItem[]) => SetlistItem[]) => void
+  /** Resolves true once saved, false when the old items came back. */
+  saveItems: (change: (items: readonly SetlistItem[]) => SetlistItem[]) => Promise<boolean>
 }
 
 /**
@@ -52,15 +53,16 @@ export const useSetlistEditor = (
 
   const saveItems = useCallback((change: (items: readonly SetlistItem[]) => SetlistItem[]) => {
     if (state.status !== 'ready') {
-      return
+      return Promise.resolve(false)
     }
     const before = state
     const items = change(before.setlist.items)
     setFailure(null)
     setState({ ...before, setlist: { ...before.setlist, items } })
-    setlists.setItems(setlistId, items).catch(() => {
+    return setlists.setItems(setlistId, items).then(() => true, () => {
       setState(before)
       setFailure('Non riesco a salvare la scaletta. Riprova.')
+      return false
     })
   }, [setlists, setlistId, state])
 

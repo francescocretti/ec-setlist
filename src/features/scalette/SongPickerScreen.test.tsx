@@ -40,6 +40,7 @@ describe('SongPickerScreen', () => {
     await fireEvent.press(screen.getByRole('checkbox', { name: /^Zorro/ }))
     await fireEvent.press(screen.getByRole('checkbox', { name: /^Zorro/ }))
     await fireEvent.press(screen.getByRole('button', { name: 'Aggiungi (2)' }))
+    await screen.findByRole('button', { name: 'Aggiungi (2)' })
 
     expect(setlists.setlists()[0]?.items).toEqual([
       { kind: 'separator', label: 'Pausa' },
@@ -71,6 +72,17 @@ describe('SongPickerScreen', () => {
 
     expect(await screen.findByRole('checkbox', { name: /^Nuova/ })).toBeChecked()
     expect(screen.getByRole('button', { name: 'Aggiungi (1)' })).toBeOnTheScreen()
+  })
+
+  it('stays and says so when adding fails', async () => {
+    const { setlists, onDone } = await setUp()
+    setlists.setItems = () => Promise.reject(new Error('disk'))
+
+    await fireEvent.press(screen.getByRole('checkbox', { name: /^Zorro/ }))
+    await fireEvent.press(screen.getByRole('button', { name: 'Aggiungi (1)' }))
+
+    expect(await screen.findByText('Non riesco a salvare la scaletta. Riprova.')).toBeOnTheScreen()
+    expect(onDone).not.toHaveBeenCalled()
   })
 
   it('cancels without adding', async () => {
