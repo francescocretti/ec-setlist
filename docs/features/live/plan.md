@@ -3,7 +3,7 @@ issue: "nessuno (progetto senza issue tracker): docs/04-requisiti.md, RF-20..RF-
 # draft: under analysis; ready: analysis complete, no blocking question;
 # in-progress: being implemented; done: merged; superseded: overtaken before
 # it was implemented, with superseded-by naming the decision or plan.
-status: ready
+status: in-progress
 risk-reassessment: "no: dati solo nel telefono (SQLite locale), nessuna rete, nessun dato personale, nessun permesso nuovo"
 ---
 
