@@ -10,7 +10,6 @@ import {
   COLORS,
   FONT_SIZE_LABEL,
   ICON_SIZE,
-  SPACING_SM,
 } from '../../theme/theme.constants'
 
 type IconName = ComponentProps<typeof Ionicons>['name']
@@ -42,7 +41,6 @@ const ModificaLayout = (): ReactElement => {
           backgroundColor: COLORS.surface,
           borderTopColor: COLORS.border,
           borderTopWidth: BORDER_THIN,
-          paddingTop: SPACING_SM,
         },
         sceneStyle: { backgroundColor: COLORS.background },
       }}
