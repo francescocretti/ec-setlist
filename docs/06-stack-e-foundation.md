@@ -56,7 +56,11 @@ Installato il 2026-12-05 sul Mac di sviluppo:
 - Android Studio: `brew install --cask android-studio`.
 - SDK in `~/Library/Android/sdk`: platform-tools, platform 36, build-tools 36, cmdline-tools (con `sdkmanager`). NDK e altre parti le scarica Gradle alla prima build.
 - In `~/.zshrc`: `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`, `ANDROID_HOME=$HOME/Library/Android/sdk`, e `platform-tools` e `cmdline-tools/latest/bin` nel `PATH`.
-- APK: `corepack yarn android:apk` rigenera `android/` da `app.json` (non versionata) e compila la release. La release è firmata con la chiave di debug del template: va bene per installarla a mano, non per uno store.
+- APK: `corepack yarn android:apk` rigenera `android/` da `app.json` (non versionata) e compila la release firmata.
+- Firma: keystore `~/.android-keys/setlist.jks` (alias `setlist`, RSA 4096, 30 anni), password nel Portachiavi alla voce `setlist-upload-key`. Su un'altra macchina si possono usare `SETLIST_KEYSTORE` e `SETLIST_KEYSTORE_PASSWORD`. Lo script passa la firma a Gradle con le proprietà `android.injected.signing.*` attraverso l'ambiente: in `android/` e sulla riga di comando non resta niente.
+  - **Il keystore non si perde:** senza, chi ha l'app non può aggiornarla e deve disinstallarla, perdendo i dati. La copia di riserva sta in 1Password, con la password.
+  - Impronta SHA-256 del certificato: `FE:01:59:E3:CB:D2:32:91:D4:EB:53:7B:F6:85:14:97:B2:D1:F3:D1:09:08:66:86:91:36:D6:B8:16:01:76:AE`. Si controlla con `apksigner verify --print-certs`.
+  - Un APK firmato con una chiave diversa non si installa sopra quello già presente: la prima volta va disinstallata l'app firmata con la chiave di debug.
 
 ## Modulo nativo del metronomo
 

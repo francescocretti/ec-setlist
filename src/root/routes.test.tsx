@@ -195,7 +195,7 @@ describe('routes', () => {
 
     await fireEvent.press(await screen.findByRole('button', { name: 'Impostazioni' }))
     expect(router.getPathname()).toBe('/impostazioni')
-    expect(screen.getByText('Setlist 9.9.9')).toBeOnTheScreen()
+    expect(screen.getByText('EC Setlist 9.9.9')).toBeOnTheScreen()
     await fireEvent.press(screen.getByRole('button', { name: 'Torna indietro' }))
 
     expect(router.getPathname()).toBe(url)
