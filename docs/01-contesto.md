@@ -8,7 +8,7 @@ Tra un brano e l'altro serve anche ricordarsi il tempo del pezzo successivo: due
 
 ## Chi la usa
 
-Un musicista della band (per ora una persona, su un telefono). L'app non è condivisa tra più dispositivi.
+I musicisti della band, ognuno sul proprio telefono. Ognuno ha il suo archivio; brani e scalette passano da un telefono all'altro con un file `.ecset` (esporta e importa).
 
 ## Dove e quando
 

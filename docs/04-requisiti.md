@@ -77,8 +77,8 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 
 | ID | Requisito | Pr. | CU |
 |---|---|---|---|
-| RF-40 | Esportare tutti i dati in un file JSON con versione dello schema e condividerlo con il menu di Android. **(proposta)** | S | 21 |
-| RF-41 | Importare il file, con anteprima e conferma, sostituendo o unendo i dati. **(proposta)** | S | 21 |
+| RF-40 | Esportare tutti i dati, o una scaletta con i suoi brani, in un file JSON con versione del formato e condividerlo con il menu di Android. | S | 25 |
+| RF-41 | Importare il file, con anteprima e conferma, unendo ai dati del telefono o sostituendoli tutti. Unendo, un brano già presente (stesso titolo) prende BPM, metro e click dal file e tiene le sue note; una scaletta con lo stesso nome e la stessa data viene sostituita. | S | 25 |
 
 ## Non funzionali
 

@@ -13,7 +13,7 @@ risk-reassessment: "sì, limitato: l'app legge per la prima volta un file che ar
 
 I soci hanno l'app sul proprio telefono e ognuno dovrebbe reinserire a mano
 brani e scalette. Con questa funzione chi prepara una scaletta la manda agli
-altri: un file `.json` condiviso con il menu di Android (WhatsApp, Drive,
+altri: un file `.ecset` condiviso con il menu di Android (WhatsApp, Drive,
 mail). Chi lo riceve lo apre dall'app, vede cosa cambia e conferma. Lo
 stesso file serve da copia di sicurezza per un telefono nuovo (CU-25).
 
@@ -51,7 +51,8 @@ Confermate dal musicista il 2026-12-08:
   data di esportazione e la versione dell'app; poi `songs` (ognuno con un
   `ref` valido solo dentro il file) e `setlists` con le voci che puntano ai
   `ref`. Nessun id del database. Nome del file:
-  `ec-setlist-<scaletta o "archivio">-<AAAA-MM-GG>.json`.
+  `<scaletta o "archivio">-<AAAA-MM-GG>.ecset` (vedi Changes during
+  implementation).
 - **Cosa si esporta:** "Esporta tutto" in Impostazioni (archivio completo)
   e "Condividi" in una scaletta (la scaletta e i suoi brani). Il formato è
   lo stesso.
@@ -84,9 +85,10 @@ Confermate dal musicista il 2026-12-08:
 
 ## Out of scope
 
-- Aprire il file direttamente da WhatsApp o dal file manager con "Apri con"
-  (intent filter sul tipo JSON). Si valuta dopo, se l'import da
-  Impostazioni risulta scomodo.
+- Aprire il file toccandolo in WhatsApp o nel file manager ("Apri con"):
+  le chat passano il file come generico, senza estensione, e per riceverlo
+  EC Setlist dovrebbe proporsi per ogni file. C'è "Condividi con EC Setlist"
+  (vedi Changes during implementation).
 - Sincronizzazione automatica o via rete: l'app resta offline (RNF-01).
 - Scegliere brano per brano cosa importare.
 - Esportare la posizione del Live in corso.
@@ -122,14 +124,15 @@ Confermate dal musicista il 2026-12-08:
 
 ## Acceptance
 
-- [ ] "Esporta tutto" apre il menu di condivisione di Android con un file `.json` — auto: test della rotta con adapter finto; manual: emulatore
-- [ ] "Condividi" in una scaletta esporta la scaletta e solo i suoi brani — auto: test di `exportFile`
-- [ ] Un file non valido o di una versione più nuova non cambia niente e dice perché — auto: test di `importFile`
-- [ ] L'anteprima elenca brani nuovi, brani che cambiano (con cosa cambia), scalette nuove e sostituite prima della conferma — auto: test di `importPlan` e della schermata
-- [ ] Unire aggiunge i brani nuovi, aggiorna BPM, metro e click di quelli già presenti tenendo le loro note, sostituisce le scalette con stesso nome e data — auto: test dell'adapter SQLite
-- [ ] Sostituire tutto chiede una seconda conferma e ridà esattamente i dati esportati — auto: test di andata e ritorno
-- [ ] Un errore durante l'importazione lascia i dati come prima — auto: test dell'adapter SQLite
+- [x] "Esporta tutto" apre il menu di condivisione di Android con un file `.ecset` — auto: routes "exports everything from the settings"; manual: Pixel 7a
+- [x] "Condividi" in una scaletta esporta la scaletta e solo i suoi brani — auto: transferFile "setlistTransfer", exportData, routes "shares a setlist from its screen"
+- [x] Un file non valido o di una versione più nuova non cambia niente e dice perché — auto: readTransfer.test.ts, ImportScreen "says what is wrong with a bad file"
+- [x] L'anteprima elenca brani nuovi, brani che cambiano (con cosa cambia), scalette nuove e sostituite prima della conferma — auto: importPlan.test.ts, ImportScreen "shows what a merge changes before doing it"
+- [x] Unire aggiunge i brani nuovi, aggiorna BPM, metro e click di quelli già presenti tenendo le loro note, sostituisce le scalette con stesso nome e data — auto: sqliteDataTransfer "merges: …"
+- [x] Sostituire tutto chiede una seconda conferma e ridà esattamente i dati esportati — auto: ImportScreen "replaces everything only after the second confirmation", sqliteDataTransfer "gives back the same data after export and replace"
+- [x] Un errore durante l'importazione lascia i dati come prima — auto: sqliteDataTransfer "changes nothing when a step fails"
 - [ ] Nessun permesso nuovo nell'APK — manual: `aapt dump permissions`
+- [ ] "Condividi con EC Setlist" da un'altra app apre l'anteprima del file — auto: routes "imports a file shared from another app…"; manual: Pixel 7a
 - [ ] Da un telefono all'altro via WhatsApp la scaletta arriva intera — manual: musicista con un socio
 
 ## Tests
@@ -155,5 +158,22 @@ Confermate dal musicista il 2026-12-08:
 ## Blocking questions
 
 ## Changes during implementation
+
+- **Estensione `.ecset`** (richiesta del musicista, 2026-12-08): il file si
+  chiama `<scaletta o "archivio">-<AAAA-MM-GG>.ecset`, senza il prefisso
+  `ec-setlist-`: l'estensione dice già che è di EC Setlist. Dentro resta
+  JSON, condiviso come `application/json`.
+- **"Condividi con EC Setlist"** (richiesta del musicista, prima fuori
+  ambito): `expo-sharing` con `android.enabled` e i tipi
+  `application/json` e `application/octet-stream` (come le chat passano un
+  file sconosciuto). Android apre `setlist://expo-sharing`, cioè la rotta
+  `src/app/expo-sharing.tsx`, che mostra Importa partendo dal file ricevuto
+  e lo dimentica uscendo. Niente "Apri con": vedi Out of scope.
+- I nomi dei moduli sono `transferFile.ts` e `readTransfer.ts` al posto di
+  `exportFile.ts` e `importFile.ts`; la porta dei file è `FilePort`
+  (`src/features/dati/filePort.ts`) con l'adapter `src/adapters/files/expoFiles.ts`.
+- Le righe di Impostazioni stanno in `DataRows`; la lettura del file scelto
+  o ricevuto è una funzione pura (`readPicked`), così la schermata non
+  cambia stato dentro un effetto.
 
 ## Pull request description

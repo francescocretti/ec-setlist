@@ -61,6 +61,7 @@ Installato il 2026-12-05 sul Mac di sviluppo:
   - **Il keystore non si perde:** senza, chi ha l'app non può aggiornarla e deve disinstallarla, perdendo i dati. La copia di riserva sta in 1Password, con la password.
   - Impronta SHA-256 del certificato: `FE:01:59:E3:CB:D2:32:91:D4:EB:53:7B:F6:85:14:97:B2:D1:F3:D1:09:08:66:86:91:36:D6:B8:16:01:76:AE`. Si controlla con `apksigner verify --print-certs`.
   - Un APK firmato con una chiave diversa non si installa sopra quello già presente: la prima volta va disinstallata l'app firmata con la chiave di debug.
+- Release: dopo il merge su `main`, si compila l'APK da `main`, si crea il tag `vX.Y.Z` e la release "EC Setlist X.Y.Z" con `gh release create`, allegando l'APK come `ec-setlist.apk` (il nome a cui punta il README).
 
 ## Modulo nativo del metronomo
 
