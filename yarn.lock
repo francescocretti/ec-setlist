@@ -1491,7 +1491,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@expo/config-plugins@npm:~58.0.14":
+"@expo/config-plugins@npm:^58.0.14, @expo/config-plugins@npm:~58.0.14":
   version: 58.0.14
   resolution: "@expo/config-plugins@npm:58.0.14"
   dependencies:
@@ -6507,6 +6507,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-document-picker@npm:~58.0.5":
+  version: 58.0.5
+  resolution: "expo-document-picker@npm:58.0.5"
+  peerDependencies:
+    expo: "*"
+  checksum: 10c0/d95a6966b2213e6dcdeedfe09d21e8e8e934d503e6bc96081a04c7d6a9cf6a233ed5cee0638e4e64eb12e3533252feaef10ebf0f90f7dd195c5c710ed6d67d21
+  languageName: node
+  linkType: hard
+
 "expo-file-system@npm:~58.0.16":
   version: 58.0.16
   resolution: "expo-file-system@npm:58.0.16"
@@ -6722,6 +6731,21 @@ __metadata:
   version: 58.1.1
   resolution: "expo-server@npm:58.1.1"
   checksum: 10c0/83a9780f09c0b6f28937ec8c1aee7e67a0c46eef8b6f1b9bb90a6a80c347d184ce3c9fca8bb01d9d0802aba7cd781ba9a698002a2113ac314ae60c4696d32e6c
+  languageName: node
+  linkType: hard
+
+"expo-sharing@npm:~58.0.24":
+  version: 58.0.24
+  resolution: "expo-sharing@npm:58.0.24"
+  dependencies:
+    "@expo/config-plugins": "npm:^58.0.14"
+    "@expo/config-types": "npm:^58.0.3"
+    "@expo/plist": "npm:^0.10.2"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/560ad2432d759ffd0d6f928add5f92e7e574ce6f342dbd507bee72be2cac02b8746fc08cab6d52137ec286d4229145e93800249b6452e7a74cf90b1dfcb946f4
   languageName: node
   linkType: hard
 
@@ -11547,11 +11571,14 @@ __metadata:
     expo: "npm:58.1.1"
     expo-build-properties: "npm:58.0.12"
     expo-constants: "npm:58.0.16"
+    expo-document-picker: "npm:~58.0.5"
+    expo-file-system: "npm:~58.0.16"
     expo-font: "npm:~58.0.12"
     expo-keep-awake: "npm:58.0.4"
     expo-linking: "npm:58.0.17"
     expo-navigation-bar: "npm:~58.0.4"
     expo-router: "npm:58.0.34"
+    expo-sharing: "npm:~58.0.24"
     expo-sqlite: "npm:58.0.18"
     expo-status-bar: "npm:58.0.5"
     expo-system-ui: "npm:58.0.7"

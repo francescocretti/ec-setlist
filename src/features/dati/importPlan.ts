@@ -10,7 +10,7 @@ export type SongTarget
     | { kind: 'new', index: number }
 
 /** A song on the phone that takes tempo, metre and click from the file. */
-export type SongUpdate = { id: number, song: SongDraft, changes: string[] }
+type SongUpdate = { id: number, song: SongDraft, changes: string[] }
 
 /** What the import will do, shown before it is confirmed (RF-41). */
 export type ImportPlan = {

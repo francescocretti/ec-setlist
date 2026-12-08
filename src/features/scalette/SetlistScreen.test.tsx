@@ -28,6 +28,7 @@ const renderSetlist = async (items: SetlistItem[] = ITEMS) => {
     onDeleted: jest.fn(),
     onBack: jest.fn(),
     onStartLive: jest.fn(),
+    onShare: jest.fn(() => Promise.resolve()),
   }
   await render(
     <SetlistScreen {...callbacks} reloadKey={0} setlistId={1} setlists={setlists} songs={songs} />,
@@ -148,6 +149,18 @@ describe('SetlistScreen', () => {
     expect(onStartLive).not.toHaveBeenCalled()
   })
 
+  it('shares the setlist, and says so when it fails', async () => {
+    const { onShare } = await renderSetlist()
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }))
+    expect(onShare).toHaveBeenCalled()
+    expect(screen.queryByText(/condividere/)).toBeNull()
+
+    onShare.mockReturnValueOnce(Promise.reject(new Error('no app')))
+    await fireEvent.press(screen.getByRole('button', { name: 'Condividi' }))
+    expect(await screen.findByText('Non riesco a condividere la scaletta. Riprova.')).toBeOnTheScreen()
+  })
+
   it('duplicates the setlist', async () => {
     const { setlists, onDuplicated } = await renderSetlist()
 
@@ -197,6 +210,7 @@ describe('SetlistScreen', () => {
         onBack={onBack}
         onDeleted={jest.fn()}
         onStartLive={jest.fn()}
+        onShare={jest.fn()}
         onDuplicated={jest.fn()}
         onEditDetails={jest.fn()}
         reloadKey={0}
