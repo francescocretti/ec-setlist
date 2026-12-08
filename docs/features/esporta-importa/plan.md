@@ -3,7 +3,7 @@ issue: "nessuno (progetto senza issue tracker): docs/04-requisiti.md, RF-40, RF-
 # draft: under analysis; ready: analysis complete, no blocking question;
 # in-progress: being implemented; done: merged; superseded: overtaken before
 # it was implemented, with superseded-by naming the decision or plan.
-status: ready
+status: in-progress
 risk-reassessment: "sì, limitato: l'app legge per la prima volta un file che arriva da fuori (input non fidato), da validare per intero; nessuna rete, nessun permesso nuovo, nessun dato personale oltre a titoli e note dei brani"
 ---
 
