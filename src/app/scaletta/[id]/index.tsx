@@ -1,7 +1,9 @@
+import Constants from 'expo-constants'
 import { router, useLocalSearchParams } from 'expo-router'
 import type { ReactElement } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
+import { exportSetlist } from '../../../features/dati/exportData'
 import { SetlistScreen } from '../../../features/scalette/SetlistScreen'
 import { useDependencies } from '../../../root/dependencies'
 import { idParam, useFocusReloadKey } from '../../../root/routing'
@@ -10,7 +12,7 @@ import { COLORS } from '../../../theme/theme.constants'
 /** Route "/scaletta/[id]": the songs and separators of a setlist. */
 const ScalettaRoute = (): ReactElement => {
   const { id } = useLocalSearchParams<{ id: string }>()
-  const { setlists, songs } = useDependencies()
+  const { setlists, songs, data, files } = useDependencies()
   // Back from the details or the song picker: read the setlist again.
   const reloadKey = useFocusReloadKey()
   return (
@@ -36,6 +38,11 @@ const ScalettaRoute = (): ReactElement => {
         onEditDetails={() => {
           router.push({ pathname: '/scaletta/[id]/dati', params: { id } })
         }}
+        onShare={() => exportSetlist(idParam(id), {
+          data,
+          files,
+          appVersion: Constants.expoConfig?.version ?? '',
+        })}
         onStartLive={() => {
           router.push({ pathname: '/live/[id]', params: { id } })
         }}

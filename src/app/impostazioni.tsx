@@ -15,35 +15,48 @@ import {
   SPACING_LG,
   SPACING_MD,
 } from '../theme/theme.constants'
+import { DataRows } from '../features/dati/DataRows'
+import { exportArchive } from '../features/dati/exportData'
+import { useDependencies } from '../root/dependencies'
 import { BackLink } from '../ui/BackLink'
 
-/** Route "/impostazioni": from the gear of Modifica; tools and the app version. */
-const ImpostazioniRoute = (): ReactElement => (
-  <SafeAreaView style={styles.screen}>
-    <View style={styles.content}>
-      <BackLink
-        onPress={() => {
-          router.back()
-        }}
-        to="indietro"
-      />
-      <Text accessibilityRole="header" style={styles.title}>Impostazioni</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityHint="Misure del metronomo per le prove sul telefono"
-        onPress={() => {
-          router.push('/prova-metronomo')
-        }}
-        style={styles.row}
-      >
-        <Text style={styles.rowText}>Prova del metronomo</Text>
-      </Pressable>
-      <Text style={styles.version}>
-        {`EC Setlist ${Constants.expoConfig?.version ?? ''}`}
-      </Text>
-    </View>
-  </SafeAreaView>
-)
+/** Route "/impostazioni": from the gear of Modifica; data, tools and the app version. */
+const ImpostazioniRoute = (): ReactElement => {
+  const { data, files } = useDependencies()
+  const appVersion = Constants.expoConfig?.version ?? ''
+  return (
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.content}>
+        <BackLink
+          onPress={() => {
+            router.back()
+          }}
+          to="indietro"
+        />
+        <Text accessibilityRole="header" style={styles.title}>Impostazioni</Text>
+        <DataRows
+          onExport={() => exportArchive({ data, files, appVersion })}
+          onImport={() => {
+            router.push('/importa')
+          }}
+        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint="Misure del metronomo per le prove sul telefono"
+          onPress={() => {
+            router.push('/prova-metronomo')
+          }}
+          style={styles.row}
+        >
+          <Text style={styles.rowText}>Prova del metronomo</Text>
+        </Pressable>
+        <Text style={styles.version}>
+          {`EC Setlist ${appVersion}`}
+        </Text>
+      </View>
+    </SafeAreaView>
+  )
+}
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background },

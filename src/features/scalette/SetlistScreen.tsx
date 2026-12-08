@@ -47,6 +47,8 @@ type Props = {
   onBack: () => void
   /** RF-20: only offered when the setlist has a song. */
   onStartLive: () => void
+  /** RF-40: sends the setlist and its songs as a file. */
+  onShare: () => Promise<void>
 }
 
 type Row = { key: string, item: SetlistItem, index: number, number: number | null }
@@ -74,6 +76,7 @@ export const SetlistScreen = ({
   onDeleted,
   onBack,
   onStartLive,
+  onShare,
 }: Props): ReactElement => {
   const { state, failure, saveItems } = useSetlistEditor(setlists, songs, setlistId, reloadKey)
   const [separatorOpen, setSeparatorOpen] = useState(false)
@@ -112,6 +115,13 @@ export const SetlistScreen = ({
       onDuplicated(copy.id)
     }, () => {
       setActionFailure('Non riesco a duplicare la scaletta. Riprova.')
+    })
+  }
+
+  const share = () => {
+    setActionFailure(null)
+    onShare().catch(() => {
+      setActionFailure('Non riesco a condividere la scaletta. Riprova.')
     })
   }
 
@@ -175,9 +185,19 @@ export const SetlistScreen = ({
         />
       )}
       <View style={styles.row}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint="Manda la scaletta e i suoi brani come file"
+          onPress={share}
+          style={styles.secondary}
+        >
+          <Text style={styles.secondaryText}>Condividi</Text>
+        </Pressable>
         <Pressable accessibilityRole="button" onPress={duplicate} style={styles.secondary}>
           <Text style={styles.secondaryText}>Duplica</Text>
         </Pressable>
+      </View>
+      <View style={styles.row}>
         <Pressable accessibilityRole="button" onPress={confirmDelete} style={styles.danger}>
           <Text style={styles.dangerText}>Elimina scaletta</Text>
         </Pressable>

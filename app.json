@@ -12,6 +12,7 @@
     ],
     "android": {
       "package": "com.electriccircus.setlist",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#0d0a0b",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -34,6 +35,21 @@
         {
           "android": {
             "minSdkVersion": 31
+          }
+        }
+      ],
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "application/json",
+              "application/octet-stream"
+            ]
+          },
+          "ios": {
+            "enabled": false
           }
         }
       ]

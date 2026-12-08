@@ -8,17 +8,17 @@ L'app ha due modalità, nettamente separate anche nell'aspetto.
 
 ```
 Avvio
- ├─ Modifica  (barra sottile in alto: EC EC SETLIST al centro, ⚙ a destra; barra in basso con icone: Scalette · Brani)
+ ├─ Modifica  (barra sottile in alto: EC SETLIST al centro, ⚙ a destra; barra in basso con icone: Scalette · Brani)
  │   ├─ Scalette → Scaletta (elenco riordinabile) → Aggiungi brani
  │   ├─ Brani    → Brano (modulo)
- │   └─ ⚙ Impostazioni → Prova del metronomo, versione (poi Esporta / Importa)
+ │   └─ ⚙ Impostazioni → Esporta tutto, Importa da file (→ anteprima), Prova del metronomo, versione
  └─ Live       (tutto schermo, niente barra)
      ├─ Scegli la scaletta
      ├─ Vista scaletta   (la scaletta completa; tocco su un brano → vista brano)
      └─ Vista brano      (dettaglio, Avanti, Click; "Scaletta" per tornare)
 ```
 
-- **All'avvio** si apre l'ultima modalità usata. Se c'è un live interrotto, prima di tutto compare "Riprendi il live di *Bologna – Covo* dal brano 5?".
+- **All'avvio** si apre l'ultima modalità usata. Se c'è un live interrotto, prima di tutto compare "Riprendi il live di *Torino – Magazzino sul Po* dal brano 5?".
 - **Passare a Live:** pulsante "Live" in alto nell'elenco delle scalette, e "Avvia live" dentro ogni scaletta.
 - **Tutta l'app è in verticale.**
 - **Uscire da Live:** solo dalla vista scaletta, con "Esci" e pressione prolungata (1 secondo, un anello che si riempie) o conferma. Il tasto Indietro di Android: dalla vista brano torna alla scaletta, dalla scaletta chiede conferma.
@@ -27,7 +27,7 @@ Avvio
 
 Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, oro per le selezioni.
 
-- **Barra in alto:** sottile, sopra le due schede: il nome EC EC SETLIST al centro, spaziato, e l'ingranaggio delle impostazioni a destra.
+- **Barra in alto:** sottile, sopra le due schede: il nome EC SETLIST al centro, spaziato, e l'ingranaggio delle impostazioni a destra.
 - **Le schermate simili si somigliano.** Le due schede hanno sotto la barra il titolo e i loro pulsanti. Ogni schermata aperta da lì (scaletta, dati, aggiungi brani, brano, impostazioni, prova del metronomo) ha in alto lo stesso link oro "‹ Scalette", "‹ Scaletta", "‹ Brani"… che torna da dove si è venuti.
 
 ### Brani
@@ -44,7 +44,11 @@ Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, o
 
 ### Scalette
 - Elenco: nome, data e luogo, numero di brani. La più recente in alto.
-- Scaletta: nome, data, luogo; elenco numerato dei brani con maniglia per trascinarli; "+ Aggiungi brani" (selezione multipla dall'archivio, con ricerca e "+ Nuovo brano"); "+ Separatore" (proposta); in fondo il pulsante rosa grande "Avvia live".
+- Scaletta: nome, data, luogo; elenco numerato dei brani con maniglia per trascinarli; "+ Aggiungi brani" (selezione multipla dall'archivio, con ricerca e "+ Nuovo brano"); "+ Separatore" (proposta); Condividi (manda la scaletta e i suoi brani come file), Duplica, Elimina; in fondo il pulsante rosa grande "Avvia live".
+
+### Impostazioni e Importa
+- Impostazioni: "Esporta tutto" apre il menu di condivisione di Android con il file di tutti i dati; "Importa da file" apre Importa.
+- Importa: "Scegli il file" apre il selettore di sistema. Da WhatsApp, Telegram o il file manager si arriva qui anche con Condividi → EC Setlist, e l'anteprima del file ricevuto si apre subito. Un file non valido dice cosa non va e non cambia niente. Poi l'anteprima: scelta tra "Unisci ai miei" e "Sostituisci tutto"; per unire, riquadri con brani nuovi, brani che cambiano (e cosa cambia), scalette nuove e scalette sostituite; per sostituire, quanti brani e scalette si cancellano e quanti arrivano. "Importa" (con seconda conferma per sostituire) e "Annulla". Alla fine il riepilogo e "Fine", che torna alle scalette.
 
 ## Live
 
@@ -67,7 +71,7 @@ La scaletta di carta, in grande: numero, titolo, BPM e metro per ogni brano; il 
 
 ```
 ┌───────────────────────────────┐
-│ ‹ Scaletta  Bologna    5 / 14 │  barra sottile
+│ ‹ Scaletta  Torino     5 / 14 │  barra sottile
 │                               │
 │ NERO SU NERO                  │  titolo, ≥ 48 sp
 │ 120 BPM · 4/4                 │  ≥ 40 sp

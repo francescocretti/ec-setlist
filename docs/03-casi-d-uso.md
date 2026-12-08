@@ -20,7 +20,7 @@ L'app è sempre in verticale. Ha due modalità: **Modifica** (archivio dei brani
 
 ## Scalette (Modifica)
 
-**CU-06 · Creare una scaletta.** Nome (es. "Bologna – Covo"), data e luogo facoltativi. Si aggiungono brani dall'archivio, anche nuovi al volo.
+**CU-06 · Creare una scaletta.** Nome (es. "Torino – Magazzino sul Po"), data e luogo facoltativi. Si aggiungono brani dall'archivio, anche nuovi al volo.
 
 **CU-07 · Riordinare una scaletta.** Trascinando i brani. Si può anche togliere un brano dalla scaletta senza toglierlo dall'archivio.
 
@@ -66,4 +66,4 @@ Il click parte solo con il pulsante, mai da solo quando si avanza. Nel live non 
 
 ## Dati
 
-**CU-25 · Fare una copia dei dati (proposta).** Esporta brani e scalette in un file (es. su Drive o via messaggio) e li reimporta, per un telefono nuovo o per non perderli.
+**CU-25 · Condividere e copiare i dati.** Manda una scaletta con i suoi brani ai soci, o tutti i dati come copia (via messaggio, Drive, mail). Chi riceve il file lo importa da Impostazioni, vede cosa cambia e conferma; serve anche per un telefono nuovo.

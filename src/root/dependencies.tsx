@@ -10,11 +10,15 @@ import {
 import { StyleSheet, Text, View } from 'react-native'
 
 import { openAppDatabase } from '../adapters/db/openDatabase'
+import { createSqliteDataTransfer } from '../adapters/db/sqliteDataTransfer'
 import { createSqliteLiveSessionRepository } from '../adapters/db/sqliteLiveSessionRepository'
 import { createSqliteSetlistRepository } from '../adapters/db/sqliteSetlistRepository'
 import { createSqliteSongRepository } from '../adapters/db/sqliteSongRepository'
+import { createExpoFiles } from '../adapters/files/expoFiles'
 import { createNativeMetronome } from '../adapters/metronome/nativeMetronome'
 import type { SongRepository } from '../features/brani/songRepository'
+import type { DataTransferRepository } from '../features/dati/dataTransferRepository'
+import type { FilePort } from '../features/dati/filePort'
 import type { LiveSessionRepository } from '../features/live/liveSessionRepository'
 import type { MetronomePort } from '../features/metronomo/metronomePort'
 import type { SetlistRepository } from '../features/scalette/setlistRepository'
@@ -26,18 +30,21 @@ export type Dependencies = {
   songs: SongRepository
   setlists: SetlistRepository
   liveSessions: LiveSessionRepository
+  data: DataTransferRepository
+  files: FilePort
 }
 
 const DependenciesContext = createContext<Dependencies | null>(null)
 
 type DatabaseState
   = | { status: 'opening' }
-    | ({ status: 'ready' } & Omit<Dependencies, 'metronome'>)
+    | ({ status: 'ready' } & Omit<Dependencies, 'metronome' | 'files'>)
     | { status: 'failed' }
 
 /** Opens the database once, then renders the app with its dependencies. */
 export const DependenciesProvider = ({ children }: { children: ReactNode }): ReactElement => {
   const metronome = useMemo(() => createNativeMetronome(), [])
+  const files = useMemo(() => createExpoFiles(), [])
   const [database, setDatabase] = useState<DatabaseState>({ status: 'opening' })
 
   useEffect(() => {
@@ -48,6 +55,7 @@ export const DependenciesProvider = ({ children }: { children: ReactNode }): Rea
           songs: createSqliteSongRepository(db),
           setlists: createSqliteSetlistRepository(db),
           liveSessions: createSqliteLiveSessionRepository(db),
+          data: createSqliteDataTransfer(db),
         })
       },
       () => {
@@ -63,9 +71,11 @@ export const DependenciesProvider = ({ children }: { children: ReactNode }): Rea
           songs: database.songs,
           setlists: database.setlists,
           liveSessions: database.liveSessions,
+          data: database.data,
+          files,
         }
       : null),
-    [database, metronome],
+    [database, metronome, files],
   )
 
   if (dependencies === null) {

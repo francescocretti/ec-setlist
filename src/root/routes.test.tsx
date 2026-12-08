@@ -7,6 +7,8 @@ import BraniRoute from '../app/(modifica)/brani'
 import ScaletteRoute from '../app/(modifica)/index'
 import RootLayout from '../app/_layout'
 import BranoRoute from '../app/brano/[id]'
+import RicevutoRoute from '../app/expo-sharing'
+import ImportaRoute from '../app/importa'
 import ImpostazioniRoute from '../app/impostazioni'
 import ProvaMetronomoRoute from '../app/prova-metronomo'
 import AggiungiBraniRoute from '../app/scaletta/[id]/aggiungi'
@@ -20,6 +22,9 @@ import ScalettaRoute from '../app/scaletta/[id]/index'
 import NuovaScalettaRoute from '../app/scaletta/nuova'
 import { createMemorySongRepository } from '../features/brani/test/memorySongRepository'
 import { EMPTY_SONG } from '../features/brani/song'
+import { createFakeFiles } from '../features/dati/test/fakeFiles'
+import { createMemoryDataTransfer } from '../features/dati/test/memoryDataTransfer'
+import { writeTransfer } from '../features/dati/transferFile'
 import type { LiveSession } from '../features/live/live.types'
 import { createMemoryLiveSessionRepository } from '../features/live/test/memoryLiveSessionRepository'
 import { createFakeMetronome } from '../features/metronomo/test/fakeMetronome'
@@ -27,6 +32,7 @@ import { createMemorySetlistRepository } from '../features/scalette/test/memoryS
 import type { Dependencies } from './dependencies'
 
 let mockDependencies: Dependencies
+let fakeFiles: ReturnType<typeof createFakeFiles>
 
 jest.mock('./dependencies', () => ({
   DependenciesProvider: ({ children }: { children: unknown }) => children,
@@ -43,6 +49,8 @@ const ROUTES = {
   'brano/[id]': BranoRoute,
   'prova-metronomo': ProvaMetronomoRoute,
   'impostazioni': ImpostazioniRoute,
+  'importa': ImportaRoute,
+  'expo-sharing': RicevutoRoute,
   'scaletta/nuova': NuovaScalettaRoute,
   'scaletta/[id]/index': ScalettaRoute,
   'scaletta/[id]/dati': DatiScalettaRoute,
@@ -55,18 +63,27 @@ const ROUTES = {
 }
 
 const start = async (initialUrl: string, saved: LiveSession | null = null) => {
+  const liveSessions = createMemoryLiveSessionRepository(saved)
+  const songs = createMemorySongRepository([{ ...EMPTY_SONG, title: 'Lampi', bpm: 140 }])
+  const setlists = createMemorySetlistRepository([
+    { name: 'Covo', date: null, venue: 'Bologna', items: [{ kind: 'song', songId: 1 }] },
+  ])
   mockDependencies = {
     metronome: createFakeMetronome().metronome,
-    liveSessions: createMemoryLiveSessionRepository(saved),
-    songs: createMemorySongRepository([{ ...EMPTY_SONG, title: 'Lampi', bpm: 140 }]),
-    setlists: createMemorySetlistRepository([
-      { name: 'Covo', date: null, venue: 'Bologna', items: [{ kind: 'song', songId: 1 }] },
-    ]),
+    liveSessions,
+    songs,
+    setlists,
+    data: createMemoryDataTransfer(songs, setlists, liveSessions),
+    files: fakeFiles.files,
   }
   return renderRouter(ROUTES, { initialUrl })
 }
 
 describe('routes', () => {
+  beforeEach(() => {
+    fakeFiles = createFakeFiles()
+  })
+
   it('opens on the setlists', async () => {
     const router = await start('/')
 
@@ -207,6 +224,75 @@ describe('routes', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Prova del metronomo' }))
     expect(router.getPathname()).toBe('/prova-metronomo')
     expect(await screen.findByText('Prova del metronomo')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle impostazioni' }))
+
+    expect(router.getPathname()).toBe('/impostazioni')
+  })
+
+  it('exports everything from the settings', async () => {
+    await start('/impostazioni')
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Esporta tutto' }))
+
+    expect(fakeFiles.shared[0]?.fileName).toMatch(/^archivio-.+\.ecset$/)
+    expect(fakeFiles.shared[0]?.text).toContain('"appVersion": "9.9.9"')
+  })
+
+  it('shares a setlist from its screen', async () => {
+    await start('/scaletta/1')
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Condividi' }))
+
+    expect(fakeFiles.shared[0]?.fileName).toMatch(/^covo-.+\.ecset$/)
+  })
+
+  it('imports a file from the settings and lands on the setlists', async () => {
+    const router = await start('/impostazioni')
+    fakeFiles.willPick(writeTransfer({
+      songs: [{ ...EMPTY_SONG, title: 'Nuova' }],
+      setlists: [{ name: 'Torino', date: null, venue: '', items: [{ kind: 'song', song: 0 }] }],
+    }, { exportedAt: new Date(0), appVersion: '9.9.9' }))
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Importa da file' }))
+    expect(router.getPathname()).toBe('/importa')
+    await fireEvent.press(screen.getByRole('button', { name: 'Scegli il file' }))
+    await fireEvent.press(await screen.findByRole('button', { name: 'Importa' }))
+    await fireEvent.press(await screen.findByRole('button', { name: 'Fine' }))
+
+    expect(router.getPathname()).toBe('/')
+    expect(await screen.findByText('Torino')).toBeOnTheScreen()
+  })
+
+  it('imports a file shared from another app, then opens the setlists', async () => {
+    fakeFiles.willReceive(writeTransfer({
+      songs: [],
+      setlists: [{ name: 'Torino', date: null, venue: '', items: [] }],
+    }, { exportedAt: new Date(0), appVersion: '9.9.9' }))
+    const router = await start('/expo-sharing')
+
+    expect(await screen.findByText('Scalette nuove (1)')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Importa' }))
+    await fireEvent.press(await screen.findByRole('button', { name: 'Fine' }))
+
+    expect(router.getPathname()).toBe('/')
+    expect(await screen.findByText('Torino')).toBeOnTheScreen()
+    expect(fakeFiles.cleared()).toBe(1)
+  })
+
+  it('leaves a shared file without importing it', async () => {
+    fakeFiles.willReceive('{"format":"altro"}')
+    const router = await start('/expo-sharing')
+
+    expect(await screen.findByText('Non è un file di EC Setlist.')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle scalette' }))
+
+    expect(router.getPathname()).toBe('/')
+  })
+
+  it('goes back from the import to the settings', async () => {
+    const router = await start('/impostazioni')
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Importa da file' }))
     await fireEvent.press(screen.getByRole('button', { name: 'Torna alle impostazioni' }))
 
     expect(router.getPathname()).toBe('/impostazioni')

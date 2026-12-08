@@ -15,6 +15,12 @@ jest.mock('../adapters/db/sqliteSongRepository', () => ({
 jest.mock('../adapters/db/sqliteSetlistRepository', () => ({
   createSqliteSetlistRepository: () => ({ name: 'setlists' }),
 }))
+jest.mock('../adapters/db/sqliteDataTransfer', () => ({
+  createSqliteDataTransfer: () => ({ name: 'data' }),
+}))
+jest.mock('../adapters/files/expoFiles', () => ({
+  createExpoFiles: () => ({ name: 'files' }),
+}))
 jest.mock('../adapters/db/sqliteLiveSessionRepository', () => ({
   createSqliteLiveSessionRepository: () => ({ name: 'liveSessions' }),
 }))
@@ -38,6 +44,8 @@ describe('DependenciesProvider', () => {
         songs: { name: 'songs' },
         setlists: { name: 'setlists' },
         liveSessions: { name: 'liveSessions' },
+        data: { name: 'data' },
+        files: { name: 'files' },
       }),
     )).toBeOnTheScreen()
   })

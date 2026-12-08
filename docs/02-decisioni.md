@@ -41,6 +41,7 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-06 · Un brano compare una sola volta per scaletta.** Un brano già presente non si aggiunge di nuovo.
 - **2026-12-06 · Niente note per scaletta, per ora.** Valgono le note del brano.
 - **2026-12-06 · Riordino della scaletta:** trascinando con la maniglia, e con i pulsanti su e giù per chi usa TalkBack.
+- **2026-12-08 · Esporta e importa per condividere con i soci.** Un file `.ecset` (JSON, formato `ec-setlist` versione 1) con tutti i dati o una scaletta con i suoi brani, mandato con il menu di Android e importato da Impostazioni dopo un'anteprima. Unendo, un brano si riconosce dal titolo (senza maiuscole e accenti), prende BPM, metro e click dal file e tiene le note del telefono; una scaletta con lo stesso nome e la stessa data viene sostituita. "Sostituisci tutto" chiede una seconda conferma. Il file si importa da Impostazioni o con "Condividi con EC Setlist" da WhatsApp, Telegram e simili; niente "Apri con". Niente rete, niente permessi nuovi.
 - **2026-12-05 · Dati solo nel telefono.** Brani e scalette si creano e si modificano nell'app. Funziona tutto offline, un solo dispositivo, nessun account, nessun backend.
 
 ## Tecnica
@@ -56,6 +57,8 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Pacchetto Android `com.electriccircus.setlist`,** confermato il 2026-12-08 prima della distribuzione: da qui in poi non cambia, perché cambiarlo obbliga a reinstallare l'app e a perdere i dati.
 - **2026-12-08 · Nome dell'app: EC Setlist,** sul telefono e nella barra in alto. Icona nostra: una scaletta con il triangolo oro accanto al brano in corso, generata da `scripts/make-icons.py`.
 - **2026-12-08 · Nome dell'app: EC Setlist,** sul telefono e nella barra in alto. Icona nostra: una scaletta con il triangolo oro accanto al brano in corso, generata da `scripts/make-icons.py`.
+- **2026-12-08 · Distribuzione con le release di GitHub.** Il repo è pubblico (licenza MIT): ogni versione ha una release con tag `vX.Y.Z`, titolo "EC Setlist X.Y.Z", note in italiano e l'APK allegato come `ec-setlist.apk`. Il README punta a `releases/latest/download/ec-setlist.apk`, come per Circus Launchpad.
+- **2026-12-08 · Versioni:** `version` in `package.json` e in `app.json` sempre uguali, con numerazione semantica (funzione nuova → minore, correzione → patch). `android.versionCode` in `app.json` sale di 1 a ogni APK distribuito ai soci, così Android lo installa come aggiornamento. Ogni APK distribuito ha un tag Git `vX.Y.Z` sul suo commit. Il primo APK per i soci è 0.1.0 (codice 1), con esporta e importa.
 - **2026-12-08 · APK firmato con una chiave solo di Setlist,** non quella di debug né quella di altre app. Il keystore sta fuori dal repo (`~/.android-keys/setlist.jks`, copia in 1Password), la password nel Portachiavi di macOS. Senza la chiave la build si ferma invece di firmare con quella di debug. L'APK si manda a mano ai soci; il Play Store resta da decidere.
 - **2026-12-06 · Navigazione con Expo Router.** Le rotte stanno in `src/app/`; la radice di composizione resta in `src/root/`.
 - **2026-12-06 · Database locale SQLite (`expo-sqlite`)** con migrazioni versionate nel codice (RNF-07).
