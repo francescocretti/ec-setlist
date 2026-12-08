@@ -27,6 +27,13 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Uso sul palco: telefono su asta o leggio, a 1–2 metri.** L'interfaccia del live è pensata per la lettura da lontano e per pochi tocchi.
 
 - **2026-12-05 · In Live non si regola il metronomo.** BPM, metro e modalità del click sono fissati sul brano in Modifica. In Live si avvia e si ferma soltanto: l'attacco fa sentire solo le battute previste, il continuo suona sempre al BPM impostato.
+- **2026-12-06 · Nel Live si torna al brano precedente solo con lo swipe a destra.** Niente pulsante ‹: tutto lo spazio va ad Avanti.
+- **2026-12-06 · Nella vista scaletta del Live i brani già suonati sono in grigio;** il brano in corso è segnato in rosa.
+- **2026-12-06 · Se la cuffia si scollega il click si ferma,** così non esce dall'altoparlante davanti al pubblico (RF-3B).
+- **2026-12-06 · Niente lampo dello schermo sul primo battito:** basta il pallino oro più grande.
+- **2026-12-06 · Barra in basso con due voci, Scalette e Brani, con le icone.** Altro diventa Impostazioni, aperte da un ingranaggio in alto a destra; lì resta la prova del metronomo per le prove rimandate.
+- **2026-12-06 · Stesso aspetto per le cose simili:** link "‹ …" in alto in tutte le schermate di Modifica aperte da un'altra.
+- **2026-12-06 · Nel Live il brano dopo si vede di più:** crema, più grande, con la barra oro e "DOPO" in oro.
 
 ## Dati
 

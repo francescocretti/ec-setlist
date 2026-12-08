@@ -3,10 +3,10 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 
 import {
   BORDER_THIN,
+  BORDER_THICK,
   COLORS,
   FONT_SIZE_BODY,
   FONT_SIZE_LABEL,
-  FONT_SIZE_TITLE,
   MIN_TOUCH_TARGET,
   RADIUS_MD,
   SPACING_LG,
@@ -15,6 +15,7 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { TabHeader } from '../../ui/TabHeader'
 import { useLoaded } from '../../ui/useLoaded'
 import type { SetlistSummary } from './scalette.types'
 import { sortSetlists } from './setlist'
@@ -27,11 +28,13 @@ type Props = {
   reloadKey: number
   onOpen: (id: number) => void
   onCreate: () => void
+  /** The pink "Live" button: choose a setlist for the stage (RF-20). */
+  onLive: () => void
 }
 
 /** RF-14: the setlists, latest first, with date, venue and number of songs. */
 export const SetlistListScreen = (
-  { repository, reloadKey, onOpen, onCreate }: Props,
+  { repository, reloadKey, onOpen, onCreate, onLive }: Props,
 ): ReactElement => {
   const state = useLoaded(repository.list, reloadKey)
   const setlists = useMemo(
@@ -72,8 +75,15 @@ export const SetlistListScreen = (
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <Text accessibilityRole="header" style={styles.title}>Scalette</Text>
+      <TabHeader title="Scalette">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Vai al live"
+          onPress={onLive}
+          style={styles.live}
+        >
+          <Text style={styles.liveText}>Live</Text>
+        </Pressable>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Nuova scaletta"
@@ -82,7 +92,7 @@ export const SetlistListScreen = (
         >
           <Text style={styles.addText}>+ Scaletta</Text>
         </Pressable>
-      </View>
+      </TabHeader>
       <FlatList
         contentContainerStyle={styles.list}
         data={setlists}
@@ -96,8 +106,15 @@ export const SetlistListScreen = (
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background, padding: SPACING_LG, gap: SPACING_MD },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { color: COLORS.text, fontSize: FONT_SIZE_TITLE, fontWeight: '800' },
+  live: {
+    minHeight: MIN_TOUCH_TARGET,
+    paddingHorizontal: SPACING_LG,
+    justifyContent: 'center',
+    borderRadius: RADIUS_MD,
+    borderWidth: BORDER_THICK,
+    borderColor: COLORS.primary,
+  },
+  liveText: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontWeight: '700' },
   add: {
     minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: SPACING_LG,

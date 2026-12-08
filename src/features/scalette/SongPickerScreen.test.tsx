@@ -85,11 +85,11 @@ describe('SongPickerScreen', () => {
     expect(onDone).not.toHaveBeenCalled()
   })
 
-  it('cancels without adding', async () => {
+  it.each(['Annulla', 'Torna alla scaletta'])('leaves with %s without adding', async (name) => {
     const { setlists, onDone } = await setUp()
 
     await fireEvent.press(screen.getByRole('checkbox', { name: /^Zorro/ }))
-    await fireEvent.press(screen.getByRole('button', { name: 'Annulla' }))
+    await fireEvent.press(screen.getByRole('button', { name }))
 
     expect(setlists.setlists()[0]?.items).toHaveLength(2)
     expect(onDone).toHaveBeenCalled()

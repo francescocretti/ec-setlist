@@ -14,6 +14,8 @@ import { DOT_SIZE, DOT_SIZE_SECONDARY, DOT_SIZE_STRONG } from './metronomo.const
 type Props = {
   accents: readonly AccentLevel[]
   beat: BeatEvent | null
+  /** Size of the dots: 1 in Modifica, larger on stage. */
+  scale?: number
 }
 
 const STRONG: AccentLevel = 2
@@ -61,7 +63,7 @@ export const describeBar = (accents: readonly AccentLevel[]): string => {
  * RF-34: one dot per pulse of the bar; the sounding one lights up.
  * A11Y-VISUAL-001: accents differ in size as well as colour.
  */
-export const BeatDots = ({ accents, beat }: Props): ReactElement => {
+export const BeatDots = ({ accents, beat, scale = 1 }: Props): ReactElement => {
   const sounding = beat === null ? undefined : accents[beat.pulseInBar]
   return (
     <View
@@ -76,7 +78,7 @@ export const BeatDots = ({ accents, beat }: Props): ReactElement => {
     >
       {accents.map((accent, index) => {
         const active = beat?.pulseInBar === index
-        const size = SIZES[accent]
+        const size = SIZES[accent] * scale
         return (
           <View
             // The dots are positional: the index is their identity.

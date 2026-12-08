@@ -27,6 +27,7 @@ const renderSetlist = async (items: SetlistItem[] = ITEMS) => {
     onDuplicated: jest.fn(),
     onDeleted: jest.fn(),
     onBack: jest.fn(),
+    onStartLive: jest.fn(),
   }
   await render(
     <SetlistScreen {...callbacks} reloadKey={0} setlistId={1} setlists={setlists} songs={songs} />,
@@ -130,6 +131,23 @@ describe('SetlistScreen', () => {
     expect(onBack).toHaveBeenCalled()
   })
 
+  it('starts the Live', async () => {
+    const { onStartLive } = await renderSetlist()
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Avvia live' }))
+
+    expect(onStartLive).toHaveBeenCalled()
+  })
+
+  it('offers no Live without songs', async () => {
+    const { onStartLive } = await renderSetlist([{ kind: 'separator', label: 'Pausa' }])
+
+    expect(screen.getByRole('button', { name: 'Avvia live' })).toBeDisabled()
+    expect(screen.getByText('Per il live serve almeno un brano.')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Avvia live' }))
+    expect(onStartLive).not.toHaveBeenCalled()
+  })
+
   it('duplicates the setlist', async () => {
     const { setlists, onDuplicated } = await renderSetlist()
 
@@ -178,6 +196,7 @@ describe('SetlistScreen', () => {
         onAddSongs={jest.fn()}
         onBack={onBack}
         onDeleted={jest.fn()}
+        onStartLive={jest.fn()}
         onDuplicated={jest.fn()}
         onEditDetails={jest.fn()}
         reloadKey={0}

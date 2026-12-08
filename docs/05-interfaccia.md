@@ -8,10 +8,10 @@ L'app ha due modalità, nettamente separate anche nell'aspetto.
 
 ```
 Avvio
- ├─ Modifica  (barra in basso: Scalette · Brani · Altro)
+ ├─ Modifica  (barra sottile in alto: SETLIST al centro, ⚙ a destra; barra in basso con icone: Scalette · Brani)
  │   ├─ Scalette → Scaletta (elenco riordinabile) → Aggiungi brani
  │   ├─ Brani    → Brano (modulo)
- │   └─ Altro    → Esporta / Importa, versione
+ │   └─ ⚙ Impostazioni → Prova del metronomo, versione (poi Esporta / Importa)
  └─ Live       (tutto schermo, niente barra)
      ├─ Scegli la scaletta
      ├─ Vista scaletta   (la scaletta completa; tocco su un brano → vista brano)
@@ -19,13 +19,16 @@ Avvio
 ```
 
 - **All'avvio** si apre l'ultima modalità usata. Se c'è un live interrotto, prima di tutto compare "Riprendi il live di *Bologna – Covo* dal brano 5?".
-- **Passare a Live:** pulsante rosa "Live" fisso in alto in Modifica, e "Avvia live" dentro ogni scaletta.
+- **Passare a Live:** pulsante "Live" in alto nell'elenco delle scalette, e "Avvia live" dentro ogni scaletta.
 - **Tutta l'app è in verticale.**
 - **Uscire da Live:** solo dalla vista scaletta, con "Esci" e pressione prolungata (1 secondo, un anello che si riempie) o conferma. Il tasto Indietro di Android: dalla vista brano torna alla scaletta, dalla scaletta chiede conferma.
 
 ## Modifica
 
 Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, oro per le selezioni.
+
+- **Barra in alto:** sottile, sopra le due schede: il nome SETLIST al centro, spaziato, e l'ingranaggio delle impostazioni a destra.
+- **Le schermate simili si somigliano.** Le due schede hanno sotto la barra il titolo e i loro pulsanti. Ogni schermata aperta da lì (scaletta, dati, aggiungi brani, brano, impostazioni, prova del metronomo) ha in alto lo stesso link oro "‹ Scalette", "‹ Scaletta", "‹ Brani"… che torna da dove si è venuti.
 
 ### Brani
 - Elenco alfabetico, una riga per brano: titolo, poi "120 · 4/4" in grigio, a destra l'icona della modalità del click.
@@ -50,9 +53,9 @@ Pensato per un telefono su asta o leggio, letto da 1–2 metri. Fondo nero puro 
 | Colore | Significato |
 |---|---|
 | Crema `#f6eee9` | Brano in corso. |
-| Grigio `#a18e8a` | Brano successivo, etichette. |
+| Grigio `#b3a29e` | Brano successivo, etichette, brani già suonati. Più chiaro del grigio di Modifica (`#a18e8a`, 6,7:1) per arrivare a 7:1 sul nero. |
 | Oro `#f2c14e` | Battito accentato, selezioni. |
-| Rosa `#b85b65` | Comandi: Avanti, Click. |
+| Rosa `#b85b65` | Comandi: Avanti, Click, brano in corso. I pulsanti hanno il bordo rosa e il fondo rosa scuro `#6e2f37` con testo crema (8,6:1): sul rosa pieno il testo arriva solo a 4,3:1. |
 
 ### Scegli la scaletta
 Elenco delle scalette con caratteri grandi; un tocco apre la vista scaletta.
@@ -78,16 +81,16 @@ La scaletta di carta, in grande: numero, titolo, BPM e metro per ogni brano; il 
 │ └───────────────────────────┘ │
 │ DOPO                          │
 │ Lampi · 140                   │  ≥ 28 sp
-│ ┌──────┐ ┌──────────────────┐ │
-│ │  ‹   │ │   AVANTI  ›      │ │  ≥ 72 dp
-│ └──────┘ └──────────────────┘ │
+│ ┌───────────────────────────┐ │
+│ │        AVANTI  ›          │ │  ≥ 72 dp
+│ └───────────────────────────┘ │
 └───────────────────────────────┘
 ```
 
 - **‹ Scaletta** in alto torna alla vista scaletta (e ferma il click).
-- **Swipe** a sinistra = Avanti, a destra = precedente, su tutta l'area del brano.
+- **Swipe** a sinistra = Avanti, a destra = precedente, su tutta l'area del brano. Niente pulsante ‹ (decisione del 2026-12-06).
 - **Battiti:** un pallino per tempo della battuta; il primo è oro e lampeggia più forte. Con l'attacco, sotto i pallini il conto "1 · 2" delle battute.
 - **Pulsante Click:** parte solo quando lo si tocca, mai da solo all'apertura del brano. Dice la modalità del brano. Toccato durante il click, lo ferma. Nel live non ci sono controlli del metronomo: BPM, metro e modalità si cambiano solo in Modifica.
 - **Note lunghe:** il testo si riduce fino a un minimo, poi scorre; l'interfaccia non deve mai spingere fuori Avanti.
-- **Separatore** (proposta): schermata con l'etichetta grande ("PAUSA") e il brano dopo.
+- **Separatore:** schermata con l'etichetta grande ("PAUSA") e il brano dopo; niente click.
 - **Fine:** dopo l'ultimo brano "DOPO" dice "Fine"; Avanti è spento.

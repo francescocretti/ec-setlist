@@ -9,7 +9,12 @@ const renderList = async (repository: SongRepository) => {
   const onOpen = jest.fn()
   const onCreate = jest.fn()
   await render(
-    <SongListScreen onCreate={onCreate} onOpen={onOpen} reloadKey={0} repository={repository} />,
+    <SongListScreen
+      onCreate={onCreate}
+      onOpen={onOpen}
+      reloadKey={0}
+      repository={repository}
+    />,
   )
   return { onOpen, onCreate }
 }

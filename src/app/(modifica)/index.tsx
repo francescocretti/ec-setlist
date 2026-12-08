@@ -1,6 +1,6 @@
 import { router } from 'expo-router'
 import type { ReactElement } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { View } from 'react-native'
 
 import { SetlistListScreen } from '../../features/scalette/SetlistListScreen'
 import { useDependencies } from '../../root/dependencies'
@@ -12,10 +12,13 @@ const ScaletteRoute = (): ReactElement => {
   const { setlists } = useDependencies()
   const reloadKey = useFocusReloadKey()
   return (
-    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: COLORS.background }}>
+    <View style={{ flex: 1, backgroundColor: COLORS.background }}>
       <SetlistListScreen
         onCreate={() => {
           router.push('/scaletta/nuova')
+        }}
+        onLive={() => {
+          router.push('/live')
         }}
         onOpen={(id) => {
           router.push({ pathname: '/scaletta/[id]', params: { id: String(id) } })
@@ -23,7 +26,7 @@ const ScaletteRoute = (): ReactElement => {
         reloadKey={reloadKey}
         repository={setlists}
       />
-    </SafeAreaView>
+    </View>
   )
 }
 

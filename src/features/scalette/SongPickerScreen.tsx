@@ -16,6 +16,7 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { BackLink } from '../../ui/BackLink'
 import type { Song } from '../brani/brani.types'
 import { findSongs } from '../brani/search'
 import { tempoLine } from '../brani/songLabels'
@@ -116,6 +117,7 @@ export const SongPickerScreen = (
   if (state.status !== 'ready') {
     return (
       <View style={styles.screen}>
+        <BackLink onPress={onDone} to="scaletta" />
         <Text style={styles.detail}>
           {state.status === 'loading' ? 'Carico l\'archivio…' : 'Questa scaletta non c\'è più.'}
         </Text>
@@ -125,6 +127,7 @@ export const SongPickerScreen = (
 
   return (
     <View style={styles.screen}>
+      <BackLink onPress={onDone} to="scaletta" />
       <Text accessibilityRole="header" style={styles.heading}>Aggiungi brani</Text>
       <View style={styles.actions}>
         <TextInput

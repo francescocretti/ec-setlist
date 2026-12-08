@@ -6,7 +6,6 @@ import {
   COLORS,
   FONT_SIZE_BODY,
   FONT_SIZE_LABEL,
-  FONT_SIZE_TITLE,
   MIN_TOUCH_TARGET,
   RADIUS_MD,
   SPACING_LG,
@@ -15,6 +14,7 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { TabHeader } from '../../ui/TabHeader'
 import { useLoaded } from '../../ui/useLoaded'
 import type { Song } from './brani.types'
 import { findSongs } from './search'
@@ -71,8 +71,7 @@ export const SongListScreen = (
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <Text accessibilityRole="header" style={styles.title}>Brani</Text>
+      <TabHeader title="Brani">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Nuovo brano"
@@ -81,7 +80,7 @@ export const SongListScreen = (
         >
           <Text style={styles.addText}>+ Brano</Text>
         </Pressable>
-      </View>
+      </TabHeader>
       <TextInput
         accessibilityLabel="Cerca brano"
         autoCorrect={false}
@@ -105,8 +104,6 @@ export const SongListScreen = (
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.background, padding: SPACING_LG, gap: SPACING_MD },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { color: COLORS.text, fontSize: FONT_SIZE_TITLE, fontWeight: '800' },
   add: {
     minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: SPACING_LG,

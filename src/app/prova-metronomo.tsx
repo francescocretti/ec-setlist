@@ -1,3 +1,4 @@
+import { router } from 'expo-router'
 import type { ReactElement } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -10,7 +11,12 @@ const ProvaMetronomoRoute = (): ReactElement => {
   const { metronome } = useDependencies()
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.background }}>
-      <ProvaMetronomoScreen metronome={metronome} />
+      <ProvaMetronomoScreen
+        metronome={metronome}
+        onBack={() => {
+          router.back()
+        }}
+      />
     </SafeAreaView>
   )
 }

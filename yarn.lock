@@ -1931,6 +1931,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo/vector-icons@npm:^15.0.2":
+  version: 15.1.1
+  resolution: "@expo/vector-icons@npm:15.1.1"
+  peerDependencies:
+    expo-font: ">=14.0.4"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/fdd50c90484934204b90d345904fa69ca788a5de704d62b3cb580c52aa4cf4bffe1c05c509d043cf2b6842f1bdad6b78585524f3c6ae5f77e36385d83c0aa577
+  languageName: node
+  linkType: hard
+
 "@expo/ws-tunnel@npm:^2.0.1":
   version: 2.1.1
   resolution: "@expo/ws-tunnel@npm:2.1.1"
@@ -6624,6 +6635,19 @@ __metadata:
     "@expo/modules-macros-win32-x64":
       optional: true
   checksum: 10c0/ce2e262be3769cf8b7a1b80b1e6c955ee6a5c8115f7a8ea69608c8a59f626abd9ec81617437b7ce73c39802bb3c3d8f2a3297db0c2362a1bdcc1b8a79387062e
+  languageName: node
+  linkType: hard
+
+"expo-navigation-bar@npm:~58.0.4":
+  version: 58.0.4
+  resolution: "expo-navigation-bar@npm:58.0.4"
+  dependencies:
+    debug: "npm:^4.3.2"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/943a984044777473da97c37f88a880f98c941bb17c5ca12ac73dd5153899ca7e1ccccba5caa7a427b9c4d9fdbcb9d4a7c60885a7be3045aadcfc3ce3af3b6432
   languageName: node
   linkType: hard
 
@@ -11502,6 +11526,7 @@ __metadata:
     "@commitlint/config-conventional": "npm:21.2.2"
     "@eslint-community/eslint-plugin-eslint-comments": "npm:4.8.1"
     "@eslint/js": "npm:9.39.5"
+    "@expo/vector-icons": "npm:^15.0.2"
     "@react-native-community/datetimepicker": "npm:9.2.1"
     "@react-native/jest-preset": "npm:0.88.1"
     "@secretlint/secretlint-rule-preset-recommend": "npm:13.0.7"
@@ -11522,8 +11547,10 @@ __metadata:
     expo: "npm:58.1.1"
     expo-build-properties: "npm:58.0.12"
     expo-constants: "npm:58.0.16"
+    expo-font: "npm:~58.0.12"
     expo-keep-awake: "npm:58.0.4"
     expo-linking: "npm:58.0.17"
+    expo-navigation-bar: "npm:~58.0.4"
     expo-router: "npm:58.0.34"
     expo-sqlite: "npm:58.0.18"
     expo-status-bar: "npm:58.0.5"
