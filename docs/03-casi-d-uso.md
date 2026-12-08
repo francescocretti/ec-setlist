@@ -20,7 +20,7 @@ L'app è sempre in verticale. Ha due modalità: **Modifica** (archivio dei brani
 
 ## Scalette (Modifica)
 
-**CU-06 · Creare una scaletta.** Nome (es. "Bologna – Covo"), data e luogo facoltativi. Si aggiungono brani dall'archivio, anche nuovi al volo.
+**CU-06 · Creare una scaletta.** Nome (es. "Torino – Magazzino sul Po"), data e luogo facoltativi. Si aggiungono brani dall'archivio, anche nuovi al volo.
 
 **CU-07 · Riordinare una scaletta.** Trascinando i brani. Si può anche togliere un brano dalla scaletta senza toglierlo dall'archivio.
 

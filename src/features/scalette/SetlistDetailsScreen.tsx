@@ -140,7 +140,7 @@ export const SetlistDetailsScreen = (
           onChangeText={(name) => {
             change({ name })
           }}
-          placeholder="Es. Bologna – Covo"
+          placeholder="Es. Torino – Magazzino sul Po"
           placeholderTextColor={COLORS.muted}
           style={[styles.input, errors.name !== undefined && styles.inputError]}
           value={details.name}

@@ -18,7 +18,7 @@ Avvio
      └─ Vista brano      (dettaglio, Avanti, Click; "Scaletta" per tornare)
 ```
 
-- **All'avvio** si apre l'ultima modalità usata. Se c'è un live interrotto, prima di tutto compare "Riprendi il live di *Bologna – Covo* dal brano 5?".
+- **All'avvio** si apre l'ultima modalità usata. Se c'è un live interrotto, prima di tutto compare "Riprendi il live di *Torino – Magazzino sul Po* dal brano 5?".
 - **Passare a Live:** pulsante "Live" in alto nell'elenco delle scalette, e "Avvia live" dentro ogni scaletta.
 - **Tutta l'app è in verticale.**
 - **Uscire da Live:** solo dalla vista scaletta, con "Esci" e pressione prolungata (1 secondo, un anello che si riempie) o conferma. Il tasto Indietro di Android: dalla vista brano torna alla scaletta, dalla scaletta chiede conferma.
@@ -67,7 +67,7 @@ La scaletta di carta, in grande: numero, titolo, BPM e metro per ogni brano; il 
 
 ```
 ┌───────────────────────────────┐
-│ ‹ Scaletta  Bologna    5 / 14 │  barra sottile
+│ ‹ Scaletta  Torino     5 / 14 │  barra sottile
 │                               │
 │ NERO SU NERO                  │  titolo, ≥ 48 sp
 │ 120 BPM · 4/4                 │  ≥ 40 sp
