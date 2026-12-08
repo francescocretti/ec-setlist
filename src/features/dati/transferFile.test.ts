@@ -94,12 +94,12 @@ describe('transferFileName', () => {
 
   it('names the file after the setlist, without accents or symbols', () => {
     expect(transferFileName('Torino – Magazzino sul Po', day))
-      .toBe('ec-setlist-torino-magazzino-sul-po-2026-12-08.json')
-    expect(transferFileName('Perché? Sì!', day)).toBe('ec-setlist-perche-si-2026-12-08.json')
+      .toBe('torino-magazzino-sul-po-2026-12-08.ecset')
+    expect(transferFileName('Perché? Sì!', day)).toBe('perche-si-2026-12-08.ecset')
   })
 
   it('names the whole archive, or a name with nothing usable, "archivio"', () => {
-    expect(transferFileName(null, day)).toBe('ec-setlist-archivio-2026-12-08.json')
-    expect(transferFileName('🎸🎸', day)).toBe('ec-setlist-archivio-2026-12-08.json')
+    expect(transferFileName(null, day)).toBe('archivio-2026-12-08.ecset')
+    expect(transferFileName('🎸🎸', day)).toBe('archivio-2026-12-08.ecset')
   })
 })

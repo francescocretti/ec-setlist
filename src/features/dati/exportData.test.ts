@@ -32,7 +32,7 @@ describe('exportData', () => {
 
     await exportArchive(deps)
 
-    expect(fake.shared[0]?.fileName).toBe('ec-setlist-archivio-2026-12-08.json')
+    expect(fake.shared[0]?.fileName).toBe('archivio-2026-12-08.ecset')
     expect(titlesIn(fake.shared[0]?.text)).toEqual(['Lampi', 'Zorro'])
   })
 
@@ -41,7 +41,7 @@ describe('exportData', () => {
 
     await exportSetlist(1, deps)
 
-    expect(fake.shared[0]?.fileName).toBe('ec-setlist-torino-magazzino-sul-po-2026-12-08.json')
+    expect(fake.shared[0]?.fileName).toBe('torino-magazzino-sul-po-2026-12-08.ecset')
     expect(titlesIn(fake.shared[0]?.text)).toEqual(['Zorro'])
   })
 

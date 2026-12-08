@@ -1,4 +1,4 @@
-import { type ReactElement, useState } from 'react'
+import { type ReactElement, useEffect, useState } from 'react'
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 import {
@@ -20,7 +20,7 @@ import { ChoiceGroup } from '../../ui/ChoiceGroup'
 import { MAX_FILE_BYTES } from './dati.constants'
 import type { DataTransferRepository } from './dataTransferRepository'
 import type { DataSnapshot, ImportMode, Transfer } from './dati.types'
-import type { FilePort } from './filePort'
+import type { FilePort, PickedFile } from './filePort'
 import { type ImportPlan, isEmptyTransfer, planImport } from './importPlan'
 import { readTransfer, TOO_LARGE } from './readTransfer'
 
@@ -31,6 +31,8 @@ type Props = {
   onDone: () => void
   /** Back without importing. */
   onCancel: () => void
+  /** Opened by "Condividi con EC Setlist": starts from the shared file. */
+  received?: boolean
 }
 
 type State
@@ -119,33 +121,56 @@ const ReplacePreview = ({ plan }: { plan: ImportPlan }): ReactElement => {
   )
 }
 
-/** RF-41: picks a file, shows what it changes, imports it after confirmation. */
-export const ImportScreen = ({ data, files, onDone, onCancel }: Props): ReactElement => {
-  const [state, setState] = useState<State>({ step: 'choose', problem: null })
-
-  const choose = async () => {
-    setState({ step: 'reading' })
-    try {
-      const picked = await files.pick()
-      if (picked === null) {
-        setState({ step: 'choose', problem: null })
-        return
-      }
-      if (picked.size !== null && picked.size > MAX_FILE_BYTES) {
-        setState({ step: 'choose', problem: TOO_LARGE })
-        return
-      }
-      const result = readTransfer(await picked.read())
-      if (!result.ok) {
-        setState({ step: 'choose', problem: result.message })
-        return
-      }
-      const snapshot = await data.snapshot()
-      setState({ step: 'preview', transfer: result.transfer, snapshot, mode: 'unisci', problem: null })
-    } catch {
-      setState({ step: 'choose', problem: 'Non riesco a leggere il file. Riprova.' })
+/** Reads a file: its preview, or the choice again with what is wrong with it. */
+const readPicked = async (
+  source: () => Promise<PickedFile | null>,
+  data: DataTransferRepository,
+): Promise<State> => {
+  try {
+    const picked = await source()
+    if (picked === null) {
+      return { step: 'choose', problem: null }
     }
+    if (picked.size !== null && picked.size > MAX_FILE_BYTES) {
+      return { step: 'choose', problem: TOO_LARGE }
+    }
+    const result = readTransfer(await picked.read())
+    if (!result.ok) {
+      return { step: 'choose', problem: result.message }
+    }
+    const snapshot = await data.snapshot()
+    return { step: 'preview', transfer: result.transfer, snapshot, mode: 'unisci', problem: null }
+  } catch {
+    return { step: 'choose', problem: 'Non riesco a leggere il file. Riprova.' }
   }
+}
+
+/** RF-41: picks a file, shows what it changes, imports it after confirmation. */
+export const ImportScreen = ({
+  data,
+  files,
+  onDone,
+  onCancel,
+  received = false,
+}: Props): ReactElement => {
+  const [state, setState] = useState<State>(
+    received ? { step: 'reading' } : { step: 'choose', problem: null },
+  )
+
+  useEffect(() => {
+    if (!received) {
+      return undefined
+    }
+    let mounted = true
+    void readPicked(files.received, data).then((next) => {
+      if (mounted) {
+        setState(next)
+      }
+    })
+    return () => {
+      mounted = false
+    }
+  }, [received, files, data])
 
   const apply = async (plan: ImportPlan, preview: State & { step: 'preview' }) => {
     setState({ step: 'importing' })
@@ -200,7 +225,8 @@ export const ImportScreen = ({ data, files, onDone, onCancel }: Props): ReactEle
               accessibilityState={{ disabled: reading }}
               disabled={reading}
               onPress={() => {
-                void choose()
+                setState({ step: 'reading' })
+                void readPicked(files.pick, data).then(setState)
               }}
               style={[styles.primary, reading && styles.disabled]}
             >

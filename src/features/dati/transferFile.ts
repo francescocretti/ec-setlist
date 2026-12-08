@@ -4,8 +4,8 @@ import type { Setlist } from '../scalette/scalette.types'
 import { toIsoDate } from '../scalette/setlist'
 import {
   ARCHIVE_FILE_LABEL,
+  FILE_EXTENSION,
   FILE_FORMAT,
-  FILE_NAME_PREFIX,
   FILE_VERSION,
   JSON_INDENT,
   MAX_FILE_LABEL_LENGTH,
@@ -64,7 +64,7 @@ export const writeTransfer = (
   })),
 }, null, JSON_INDENT)
 
-/** "ec-setlist-torino-magazzino-sul-po-2026-12-08.json", or "-archivio-" for everything. */
+/** "torino-magazzino-sul-po-2026-12-08.ecset", or "archivio-…" for everything. */
 export const transferFileName = (label: string | null, day: Date): string => {
   const slug = normalizeForSearch(label ?? '')
     .split(/[^a-z0-9]+/)
@@ -72,5 +72,5 @@ export const transferFileName = (label: string | null, day: Date): string => {
     .join('-')
     .slice(0, MAX_FILE_LABEL_LENGTH)
     .replace(/-$/, '')
-  return `${FILE_NAME_PREFIX}-${slug === '' ? ARCHIVE_FILE_LABEL : slug}-${toIsoDate(day)}.json`
+  return `${slug === '' ? ARCHIVE_FILE_LABEL : slug}-${toIsoDate(day)}.${FILE_EXTENSION}`
 }

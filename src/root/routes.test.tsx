@@ -7,6 +7,7 @@ import BraniRoute from '../app/(modifica)/brani'
 import ScaletteRoute from '../app/(modifica)/index'
 import RootLayout from '../app/_layout'
 import BranoRoute from '../app/brano/[id]'
+import RicevutoRoute from '../app/expo-sharing'
 import ImportaRoute from '../app/importa'
 import ImpostazioniRoute from '../app/impostazioni'
 import ProvaMetronomoRoute from '../app/prova-metronomo'
@@ -49,6 +50,7 @@ const ROUTES = {
   'prova-metronomo': ProvaMetronomoRoute,
   'impostazioni': ImpostazioniRoute,
   'importa': ImportaRoute,
+  'expo-sharing': RicevutoRoute,
   'scaletta/nuova': NuovaScalettaRoute,
   'scaletta/[id]/index': ScalettaRoute,
   'scaletta/[id]/dati': DatiScalettaRoute,
@@ -66,7 +68,6 @@ const start = async (initialUrl: string, saved: LiveSession | null = null) => {
   const setlists = createMemorySetlistRepository([
     { name: 'Covo', date: null, venue: 'Bologna', items: [{ kind: 'song', songId: 1 }] },
   ])
-  fakeFiles = createFakeFiles()
   mockDependencies = {
     metronome: createFakeMetronome().metronome,
     liveSessions,
@@ -79,6 +80,10 @@ const start = async (initialUrl: string, saved: LiveSession | null = null) => {
 }
 
 describe('routes', () => {
+  beforeEach(() => {
+    fakeFiles = createFakeFiles()
+  })
+
   it('opens on the setlists', async () => {
     const router = await start('/')
 
@@ -229,7 +234,7 @@ describe('routes', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Esporta tutto' }))
 
-    expect(fakeFiles.shared[0]?.fileName).toMatch(/^ec-setlist-archivio-.+\.json$/)
+    expect(fakeFiles.shared[0]?.fileName).toMatch(/^archivio-.+\.ecset$/)
     expect(fakeFiles.shared[0]?.text).toContain('"appVersion": "9.9.9"')
   })
 
@@ -238,7 +243,7 @@ describe('routes', () => {
 
     await fireEvent.press(await screen.findByRole('button', { name: 'Condividi' }))
 
-    expect(fakeFiles.shared[0]?.fileName).toMatch(/^ec-setlist-covo-.+\.json$/)
+    expect(fakeFiles.shared[0]?.fileName).toMatch(/^covo-.+\.ecset$/)
   })
 
   it('imports a file from the settings and lands on the setlists', async () => {
@@ -256,6 +261,32 @@ describe('routes', () => {
 
     expect(router.getPathname()).toBe('/')
     expect(await screen.findByText('Torino')).toBeOnTheScreen()
+  })
+
+  it('imports a file shared from another app, then opens the setlists', async () => {
+    fakeFiles.willReceive(writeTransfer({
+      songs: [],
+      setlists: [{ name: 'Torino', date: null, venue: '', items: [] }],
+    }, { exportedAt: new Date(0), appVersion: '9.9.9' }))
+    const router = await start('/expo-sharing')
+
+    expect(await screen.findByText('Scalette nuove (1)')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Importa' }))
+    await fireEvent.press(await screen.findByRole('button', { name: 'Fine' }))
+
+    expect(router.getPathname()).toBe('/')
+    expect(await screen.findByText('Torino')).toBeOnTheScreen()
+    expect(fakeFiles.cleared()).toBe(1)
+  })
+
+  it('leaves a shared file without importing it', async () => {
+    fakeFiles.willReceive('{"format":"altro"}')
+    const router = await start('/expo-sharing')
+
+    expect(await screen.findByText('Non è un file di EC Setlist.')).toBeOnTheScreen()
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle impostazioni' }))
+
+    expect(router.getPathname()).toBe('/')
   })
 
   it('goes back from the import to the settings', async () => {

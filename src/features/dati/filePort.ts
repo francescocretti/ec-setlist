@@ -7,4 +7,8 @@ export type FilePort = {
   share: (fileName: string, text: string) => Promise<void>
   /** Android's file picker; null when the musician cancels. */
   pick: () => Promise<PickedFile | null>
+  /** The file another app shared with EC Setlist ("Condividi con"), or null. */
+  received: () => Promise<PickedFile | null>
+  /** Forgets the shared file, once imported or refused. */
+  clearReceived: () => void
 }

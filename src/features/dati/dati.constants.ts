@@ -10,8 +10,8 @@ export const MAX_FILE_SONGS = 5000
 export const MAX_FILE_SETLISTS = 1000
 export const MAX_FILE_ITEMS = 500
 
-/** File name: ec-setlist-<what>-<YYYY-MM-DD>.json. */
-export const FILE_NAME_PREFIX = 'ec-setlist'
+/** File name: <what>-<YYYY-MM-DD>.ecset; the extension says it is ours, the content is JSON. */
+export const FILE_EXTENSION = 'ecset'
 export const ARCHIVE_FILE_LABEL = 'archivio'
 export const MAX_FILE_LABEL_LENGTH = 40
 export const JSON_INDENT = 2

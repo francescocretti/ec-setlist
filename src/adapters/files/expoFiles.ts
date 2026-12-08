@@ -1,6 +1,6 @@
 import { getDocumentAsync } from 'expo-document-picker'
 import { File, Paths } from 'expo-file-system'
-import { shareAsync } from 'expo-sharing'
+import { clearSharedPayloads, getResolvedSharedPayloadsAsync, shareAsync } from 'expo-sharing'
 
 import { FILE_MIME } from '../../features/dati/dati.constants'
 import type { FilePort } from '../../features/dati/filePort'
@@ -28,5 +28,18 @@ export const createExpoFiles = (): FilePort => ({
       return null
     }
     return { size: asset.size ?? null, read: () => new File(asset.uri).text() }
+  },
+  received: async () => {
+    // "Condividi con EC Setlist" from a chat: the file waits in the app's cache.
+    const payloads = await getResolvedSharedPayloadsAsync()
+    const shared = payloads.find((payload) => payload.contentType === 'file')
+    if (shared?.contentUri == null) {
+      return null
+    }
+    const uri = shared.contentUri
+    return { size: shared.contentSize, read: () => new File(uri).text() }
+  },
+  clearReceived: () => {
+    clearSharedPayloads()
   },
 })

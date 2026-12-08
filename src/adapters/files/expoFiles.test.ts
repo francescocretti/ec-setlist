@@ -1,5 +1,5 @@
 import { getDocumentAsync } from 'expo-document-picker'
-import { shareAsync } from 'expo-sharing'
+import { clearSharedPayloads, getResolvedSharedPayloadsAsync, shareAsync } from 'expo-sharing'
 
 import { createExpoFiles } from './expoFiles'
 
@@ -35,10 +35,15 @@ jest.mock('expo-file-system', () => ({
     }
   },
 }))
-jest.mock('expo-sharing', () => ({ shareAsync: jest.fn(() => Promise.resolve()) }))
+jest.mock('expo-sharing', () => ({
+  shareAsync: jest.fn(() => Promise.resolve()),
+  getResolvedSharedPayloadsAsync: jest.fn(),
+  clearSharedPayloads: jest.fn(),
+}))
 jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn() }))
 
 const pickResult = jest.mocked(getDocumentAsync)
+const sharedPayloads = jest.mocked(getResolvedSharedPayloadsAsync)
 
 describe('expoFiles', () => {
   it('writes the file in the cache and opens the share menu', async () => {
@@ -74,5 +79,25 @@ describe('expoFiles', () => {
       assets: [{ uri: 'file:///x', name: 'x' }],
     } as Awaited<ReturnType<typeof getDocumentAsync>>)
     expect((await createExpoFiles().pick())?.size).toBeNull()
+  })
+
+  it('hands over a file shared from another app, and forgets it', async () => {
+    sharedPayloads.mockResolvedValueOnce([
+      { value: 'ciao', shareType: 'text', contentUri: null, contentType: 'text', contentMimeType: null, originalName: null, contentSize: null },
+      { value: 'content://x', shareType: 'file', contentUri: 'file:///cache/expo-sharing/a.ecset', contentType: 'file', contentMimeType: 'application/json', originalName: 'a.ecset', contentSize: 40 },
+    ] as Awaited<ReturnType<typeof getResolvedSharedPayloadsAsync>>)
+
+    const received = await createExpoFiles().received()
+    createExpoFiles().clearReceived()
+
+    expect(received?.size).toBe(40)
+    expect(await received?.read()).toBe('text of file:///cache/expo-sharing/a.ecset')
+    expect(clearSharedPayloads).toHaveBeenCalled()
+  })
+
+  it('gives null when nothing or only text was shared', async () => {
+    sharedPayloads.mockResolvedValueOnce([])
+
+    expect(await createExpoFiles().received()).toBeNull()
   })
 })
