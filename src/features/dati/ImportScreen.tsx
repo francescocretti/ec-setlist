@@ -15,7 +15,7 @@ import {
   SPACING_SM,
   SPACING_XS,
 } from '../../theme/theme.constants'
-import { BackLink } from '../../ui/BackLink'
+import { type BackDestination, BackLink } from '../../ui/BackLink'
 import { ChoiceGroup } from '../../ui/ChoiceGroup'
 import { MAX_FILE_BYTES } from './dati.constants'
 import type { DataTransferRepository } from './dataTransferRepository'
@@ -33,6 +33,8 @@ type Props = {
   onCancel: () => void
   /** Opened by "Condividi con EC Setlist": starts from the shared file. */
   received?: boolean
+  /** Where the back link goes: settings, or the setlists after a shared file. */
+  backTo?: BackDestination
 }
 
 type State
@@ -107,7 +109,9 @@ const MergePreview = ({ plan }: { plan: ImportPlan }): ReactElement => (
       lines={plan.setlists.filter(({ replaces }) => replaces).map(({ name }) => name)}
       title="Scalette sostituite"
     />
-    <Text style={styles.info}>Le note dei brani che hai già restano le tue.</Text>
+    {plan.updates.length + plan.unchanged > 0 && (
+      <Text style={styles.info}>Le note dei brani che hai già restano le tue.</Text>
+    )}
   </>
 )
 
@@ -152,6 +156,7 @@ export const ImportScreen = ({
   onDone,
   onCancel,
   received = false,
+  backTo = 'impostazioni',
 }: Props): ReactElement => {
   const [state, setState] = useState<State>(
     received ? { step: 'reading' } : { step: 'choose', problem: null },
@@ -293,7 +298,7 @@ export const ImportScreen = ({
 
   return (
     <ScrollView contentContainerStyle={styles.content} style={styles.screen}>
-      <BackLink onPress={state.step === 'done' ? onDone : onCancel} to="impostazioni" />
+      <BackLink onPress={state.step === 'done' ? onDone : onCancel} to={backTo} />
       <Text accessibilityRole="header" style={styles.title}>Importa</Text>
       {body()}
     </ScrollView>

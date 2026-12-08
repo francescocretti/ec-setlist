@@ -22,6 +22,7 @@ const RicevutoRoute = (): ReactElement => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.background }}>
       <ImportScreen
+        backTo="scalette"
         data={data}
         files={files}
         onCancel={() => {

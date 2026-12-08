@@ -284,7 +284,7 @@ describe('routes', () => {
     const router = await start('/expo-sharing')
 
     expect(await screen.findByText('Non è un file di EC Setlist.')).toBeOnTheScreen()
-    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle impostazioni' }))
+    await fireEvent.press(screen.getByRole('button', { name: 'Torna alle scalette' }))
 
     expect(router.getPathname()).toBe('/')
   })

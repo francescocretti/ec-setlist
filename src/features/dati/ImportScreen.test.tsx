@@ -59,7 +59,17 @@ describe('ImportScreen', () => {
     expect(screen.getByText('Milano')).toBeOnTheScreen()
     expect(screen.getByText('Scalette sostituite (1)')).toBeOnTheScreen()
     expect(screen.getByRole('radio', { name: 'Unisci ai miei' })).toBeChecked()
+    expect(screen.getByText('Le note dei brani che hai già restano le tue.')).toBeOnTheScreen()
     expect(songs.songs()).toHaveLength(2)
+  })
+
+  it('says nothing about my notes when no song of the file is mine', async () => {
+    await setUp(writeTransfer({ songs: [{ ...EMPTY_SONG, title: 'Nuova' }], setlists: [] }, META))
+
+    await pick()
+
+    expect(await screen.findByText('Brani nuovi (1)')).toBeOnTheScreen()
+    expect(screen.queryByText('Le note dei brani che hai già restano le tue.')).toBeNull()
   })
 
   it('merges after Importa, keeping my notes', async () => {
