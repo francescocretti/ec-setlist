@@ -39,7 +39,7 @@ const ImpostazioniRoute = (): ReactElement => (
         <Text style={styles.rowText}>Prova del metronomo</Text>
       </Pressable>
       <Text style={styles.version}>
-        {`Setlist ${Constants.expoConfig?.version ?? ''}`}
+        {`EC Setlist ${Constants.expoConfig?.version ?? ''}`}
       </Text>
     </View>
   </SafeAreaView>

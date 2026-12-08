@@ -53,7 +53,10 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-05 · Telefono di riferimento: Pixel 7a con Android 17.** Prova tecnica e collaudo si fanno su questo telefono.
 - **2026-12-05 · Versione minima: Android 12 (API 31),** il telefono più vecchio disponibile, usato come riserva e per il collaudo.
 - **2026-12-05 · Modulo nativo del metronomo nostro,** Kotlin + C++ su Oboe, non `react-native-audio-api`. Lo scheduler C++ è testato sul Mac.
-- **2026-12-05 · Pacchetto Android provvisorio `com.electriccircus.setlist`,** da confermare prima di distribuire l'app.
+- **2026-12-05 · Pacchetto Android `com.electriccircus.setlist`,** confermato il 2026-12-08 prima della distribuzione: da qui in poi non cambia, perché cambiarlo obbliga a reinstallare l'app e a perdere i dati.
+- **2026-12-08 · Nome dell'app: EC Setlist,** sul telefono e nella barra in alto. Icona nostra: una scaletta con il triangolo oro accanto al brano in corso, generata da `scripts/make-icons.py`.
+- **2026-12-08 · Nome dell'app: EC Setlist,** sul telefono e nella barra in alto. Icona nostra: una scaletta con il triangolo oro accanto al brano in corso, generata da `scripts/make-icons.py`.
+- **2026-12-08 · APK firmato con una chiave solo di Setlist,** non quella di debug né quella di altre app. Il keystore sta fuori dal repo (`~/.android-keys/setlist.jks`, copia in 1Password), la password nel Portachiavi di macOS. Senza la chiave la build si ferma invece di firmare con quella di debug. L'APK si manda a mano ai soci; il Play Store resta da decidere.
 - **2026-12-06 · Navigazione con Expo Router.** Le rotte stanno in `src/app/`; la radice di composizione resta in `src/root/`.
 - **2026-12-06 · Database locale SQLite (`expo-sqlite`)** con migrazioni versionate nel codice (RNF-07).
 - **2026-12-05 · Identità grafica di ec-cash:** solo tema scuro, primario rosa `#b85b65`, oro `#f2c14e` per le selezioni, Open Sans, logo Electric Circus.

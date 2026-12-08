@@ -31,7 +31,7 @@ Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo co
 ## Dati e dispositivo
 
 16. **Copia dei dati** (RF-40, RF-41): serve esporta/importa? Altri membri della band useranno mai l'app con le stesse scalette?
-17. **Distribuzione:** APK installato a mano, oppure Play Store (anche in test interno)?
+17. **Distribuzione:** per ora APK firmato e installato a mano dai soci (2026-12-08). Resta da decidere se passare al Play Store, anche solo in test interno.
 
 ## Tecnico
 

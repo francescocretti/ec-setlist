@@ -23,7 +23,7 @@ export const AppTopBar = ({ onSettings }: Props): ReactElement => {
       <View style={styles.row}>
         {/* Same width as the gear, so the name stays centred. */}
         <View style={styles.side} />
-        <Text accessibilityRole="header" style={styles.name}>SETLIST</Text>
+        <Text accessibilityRole="header" style={styles.name}>EC SETLIST</Text>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Impostazioni"
