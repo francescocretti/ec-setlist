@@ -131,8 +131,8 @@ Confermate dal musicista il 2026-12-08:
 - [x] Unire aggiunge i brani nuovi, aggiorna BPM, metro e click di quelli già presenti tenendo le loro note, sostituisce le scalette con stesso nome e data — auto: sqliteDataTransfer "merges: …"
 - [x] Sostituire tutto chiede una seconda conferma e ridà esattamente i dati esportati — auto: ImportScreen "replaces everything only after the second confirmation", sqliteDataTransfer "gives back the same data after export and replace"
 - [x] Un errore durante l'importazione lascia i dati come prima — auto: sqliteDataTransfer "changes nothing when a step fails"
-- [ ] Nessun permesso nuovo nell'APK — manual: `aapt dump permissions`
-- [ ] "Condividi con EC Setlist" da un'altra app apre l'anteprima del file — auto: routes "imports a file shared from another app…"; manual: Pixel 7a
+- [x] Nessun permesso nuovo nell'APK — manual: `aapt dump permissions` (solo DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION, come prima)
+- [x] "Condividi con EC Setlist" da un'altra app apre l'anteprima del file — auto: routes "imports a file shared from another app…"; manual: Pixel 7a (anche con l'app già aperta)
 - [ ] Da un telefono all'altro via WhatsApp la scaletta arriva intera — manual: musicista con un socio
 
 ## Tests
@@ -177,3 +177,26 @@ Confermate dal musicista il 2026-12-08:
   cambia stato dentro un effetto.
 
 ## Pull request description
+
+Brani e scalette passano da un telefono all'altro con un file `.ecset`
+(RF-40, RF-41, CU-25).
+
+- **Esporta:** "Esporta tutto" in Impostazioni e "Condividi" in una
+  scaletta aprono il menu di condivisione di Android (WhatsApp, Telegram,
+  Drive, mail) con il file.
+- **Importa:** da Impostazioni → "Importa da file", oppure da un'altra app
+  con Condividi → EC Setlist. Prima di cambiare qualcosa l'app mostra
+  un'anteprima: brani nuovi, brani che cambiano, scalette nuove e sostituite.
+- **Unisci ai miei** (normale): un brano con lo stesso titolo prende BPM,
+  metro e click dal file e tiene le note; una scaletta con stesso nome e data
+  viene sostituita. **Sostituisci tutto** chiede una seconda conferma.
+- Il file viene validato per intero: un file non valido o di una versione più
+  nuova non cambia niente e dice perché. L'importazione è una sola
+  transazione SQLite.
+- Versione 0.1.0 (versionCode 1), la prima distribuita.
+- README riscritto per il repo pubblico, con l'installazione dalle release
+  di GitHub; licenza MIT.
+
+Verifica: `corepack yarn premerge` passato. Prova manuale sul Pixel 7a:
+importazione da file, Condividi, ricezione da "Condividi con EC Setlist".
+Resta da provare tra due telefoni via WhatsApp.
