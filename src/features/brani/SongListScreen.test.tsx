@@ -1,15 +1,20 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import { Alert, type AlertButton } from 'react-native'
 
 import { EMPTY_SONG } from './song'
 import { createMemorySongRepository } from './test/memorySongRepository'
 import type { SongRepository } from './songRepository'
 import { SongListScreen } from './SongListScreen'
 
-const renderList = async (repository: SongRepository) => {
+const renderList = async (
+  repository: SongRepository,
+  countSetlists: (songId: number) => Promise<number> = () => Promise.resolve(0),
+) => {
   const onOpen = jest.fn()
   const onCreate = jest.fn()
   await render(
     <SongListScreen
+      countSetlists={countSetlists}
       onCreate={onCreate}
       onOpen={onOpen}
       reloadKey={0}
@@ -80,5 +85,66 @@ describe('SongListScreen', () => {
     await renderList(repository)
 
     expect(await screen.findByText(/Non riesco a leggere/)).toBeOnTheScreen()
+  })
+
+  describe('deleting with a swipe (RF-08)', () => {
+    const answer = (choice: AlertButton['style']) =>
+      jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+        buttons?.find((button) => button.style === choice)?.onPress?.()
+      })
+
+    afterEach(() => {
+      jest.restoreAllMocks()
+    })
+
+    it('asks first, saying how many setlists lose the song, then deletes it', async () => {
+      const alert = answer('destructive')
+      const repository = createMemorySongRepository([
+        { ...EMPTY_SONG, title: 'Lampi' },
+        { ...EMPTY_SONG, title: 'Zorro' },
+      ])
+      await renderList(repository, () => Promise.resolve(2))
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Elimina Lampi' }))
+      await act(async () => {
+        await Promise.resolve()
+      })
+
+      expect(alert).toHaveBeenCalledWith(
+        'Eliminare il brano?',
+        '"Lampi" sarà tolto dall\'archivio. È in 2 scalette: sarà tolto anche da lì.',
+        expect.anything(),
+      )
+      expect(repository.songs().map((song) => song.title)).toEqual(['Zorro'])
+      expect(await screen.findByText('Zorro')).toBeOnTheScreen()
+      expect(screen.queryByText('Lampi')).toBeNull()
+    })
+
+    it('keeps the song when the deletion is cancelled', async () => {
+      answer('cancel')
+      const repository = createMemorySongRepository([{ ...EMPTY_SONG, title: 'Lampi' }])
+      await renderList(repository)
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Elimina Lampi' }))
+      await act(async () => {
+        await Promise.resolve()
+      })
+
+      expect(repository.songs()).toHaveLength(1)
+    })
+
+    it('offers the same to TalkBack as an action of the row', async () => {
+      const alert = answer('cancel')
+      await renderList(createMemorySongRepository([{ ...EMPTY_SONG, title: 'Lampi' }]))
+      const row = await screen.findByRole('button', { name: /^Lampi,/ })
+
+      expect(row.props.accessibilityActions).toEqual([{ name: 'delete', label: 'Elimina' }])
+      await fireEvent(row, 'accessibilityAction', { nativeEvent: { actionName: 'delete' } })
+      await act(async () => {
+        await Promise.resolve()
+      })
+
+      expect(alert).toHaveBeenCalledWith('Eliminare il brano?', expect.any(String), expect.anything())
+    })
   })
 })

@@ -29,7 +29,7 @@ import type { SetlistItem } from './scalette.types'
 import { SeparatorPanel } from './SeparatorPanel'
 import { addSeparator, moveItem, removeAt, songNumbers } from './setlist'
 import { SetlistItemRow } from './SetlistItemRow'
-import { whenAndWhere } from './setlistLabels'
+import { setlistRemovalMessage, whenAndWhere } from './setlistLabels'
 import type { SetlistRepository } from './setlistRepository'
 import { useSetlistEditor } from './useSetlistEditor'
 
@@ -126,7 +126,7 @@ export const SetlistScreen = ({
   }
 
   const confirmDelete = () => {
-    Alert.alert('Eliminare la scaletta?', `"${setlist.name}" sarà eliminata. I brani restano nell'archivio.`, [
+    Alert.alert('Eliminare la scaletta?', setlistRemovalMessage(setlist.name), [
       { text: 'Annulla', style: 'cancel' },
       {
         text: 'Elimina',

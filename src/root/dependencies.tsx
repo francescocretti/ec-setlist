@@ -13,12 +13,14 @@ import { openAppDatabase } from '../adapters/db/openDatabase'
 import { createSqliteDataTransfer } from '../adapters/db/sqliteDataTransfer'
 import { createSqliteLiveSessionRepository } from '../adapters/db/sqliteLiveSessionRepository'
 import { createSqliteSetlistRepository } from '../adapters/db/sqliteSetlistRepository'
+import { createSqliteSettingsRepository } from '../adapters/db/sqliteSettingsRepository'
 import { createSqliteSongRepository } from '../adapters/db/sqliteSongRepository'
 import { createExpoFiles } from '../adapters/files/expoFiles'
 import { createNativeMetronome } from '../adapters/metronome/nativeMetronome'
 import type { SongRepository } from '../features/brani/songRepository'
 import type { DataTransferRepository } from '../features/dati/dataTransferRepository'
 import type { FilePort } from '../features/dati/filePort'
+import type { SettingsRepository } from '../features/impostazioni/settingsRepository'
 import type { LiveSessionRepository } from '../features/live/liveSessionRepository'
 import type { MetronomePort } from '../features/metronomo/metronomePort'
 import type { SetlistRepository } from '../features/scalette/setlistRepository'
@@ -30,6 +32,7 @@ export type Dependencies = {
   songs: SongRepository
   setlists: SetlistRepository
   liveSessions: LiveSessionRepository
+  settings: SettingsRepository
   data: DataTransferRepository
   files: FilePort
 }
@@ -55,6 +58,7 @@ export const DependenciesProvider = ({ children }: { children: ReactNode }): Rea
           songs: createSqliteSongRepository(db),
           setlists: createSqliteSetlistRepository(db),
           liveSessions: createSqliteLiveSessionRepository(db),
+          settings: createSqliteSettingsRepository(db),
           data: createSqliteDataTransfer(db),
         })
       },
@@ -71,6 +75,7 @@ export const DependenciesProvider = ({ children }: { children: ReactNode }): Rea
           songs: database.songs,
           setlists: database.setlists,
           liveSessions: database.liveSessions,
+          settings: database.settings,
           data: database.data,
           files,
         }

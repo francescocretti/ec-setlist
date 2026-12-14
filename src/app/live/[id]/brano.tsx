@@ -18,6 +18,7 @@ const LiveSongRoute = (): ReactElement => {
       {state.status === 'ready'
         ? (
             <LiveSongScreen
+              autoStartClick={state.clickStart === 'subito'}
               metronome={metronome}
               onMove={goTo}
               onShowSetlist={() => {

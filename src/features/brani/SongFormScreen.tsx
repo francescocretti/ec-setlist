@@ -46,7 +46,7 @@ import {
 import type { MetreLabel, SongClickMode, SongDraft, SongField } from './brani.types'
 import { BpmField } from './BpmField'
 import { EMPTY_SONG, hasClick, validateSong } from './song'
-import { CLICK_MODE_LABELS } from './songLabels'
+import { CLICK_MODE_LABELS, songRemovalMessage } from './songLabels'
 import type { SongRepository } from './songRepository'
 
 type Props = {
@@ -77,20 +77,6 @@ const patternOf = (song: SongDraft): ClickPattern =>
   song.bpm === null
     ? SILENT_PATTERN
     : buildClickPattern(song.bpm, parseMetre(song.metre), DEFAULT_EIGHTH_OPTIONS)
-
-/** RF-02: the confirmation says how many setlists lose the song. */
-const removalMessage = (title: string, setlists: number | null): string => {
-  const archive = `"${title}" sarà tolto dall'archivio`
-  if (setlists === null) {
-    return `${archive} e dalle scalette che lo contengono.`
-  }
-  if (setlists === 0) {
-    return `${archive}. Non è in nessuna scaletta.`
-  }
-  return setlists === 1
-    ? `${archive}. È in 1 scaletta: sarà tolto anche da lì.`
-    : `${archive}. È in ${String(setlists)} scalette: sarà tolto anche da lì.`
-}
 
 const previewBars = (song: SongDraft): number =>
   barsForMode(song.clickMode === 'continuo' ? 'continuo' : 'attacco')
@@ -212,7 +198,7 @@ export const SongFormScreen = (
     }
     session.stop()
     const count = await countSetlists(songId).catch(() => null)
-    Alert.alert('Eliminare il brano?', removalMessage(song.title, count), [
+    Alert.alert('Eliminare il brano?', songRemovalMessage(song.title, count), [
       { text: 'Annulla', style: 'cancel' },
       {
         text: 'Elimina',

@@ -30,6 +30,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-05 | Anteprima del click nel modulo del brano: ▶/■ suona con BPM, metro e modalità correnti, anche non salvati, con lo stesso motore e gli stessi suoni del Live e l'indicatore dei battiti. | M | 02b |
 | RF-06 | Durante l'anteprima, un cambio di BPM o metro si applica dall'inizio della battuta successiva, senza fermare il click e senza scatti. | M | 02b |
 | RF-07 | L'anteprima si ferma salvando, annullando, uscendo dal modulo o mandando l'app in secondo piano. | M | 02b |
+| RF-08 | Nell'archivio, uno swipe a sinistra su un brano mostra "Elimina", che porta alla conferma di RF-02. Con TalkBack la riga ha l'azione "Elimina". | S | 04 |
 
 ### Scalette
 
@@ -41,6 +42,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-13 | Separatori con etichetta (Pausa, Bis, Set 2, libera). | M | 08 |
 | RF-14 | Elenco delle scalette, più recente in alto, con nome, data e numero di brani. | M | 11 |
 | RF-15 | Durata stimata della scaletta. **(proposta, richiede il campo durata)** | C | — |
+| RF-16 | Nell'elenco delle scalette, uno swipe a sinistra su una scaletta mostra "Elimina", che porta alla conferma. Con TalkBack la riga ha l'azione "Elimina". | S | 10 |
 
 ### Live
 
@@ -68,7 +70,8 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-34 | Indicatore visivo dei battiti (battito corrente evidenziato, lampo sul primo). | M | 15 |
 | RF-35 | Un solo metronomo alla volta. Cambiare brano o tornare alla scaletta ferma il click. **(proposta)** | M | 18 |
 | RF-36 | Brano senza BPM o con click "nessuno": nessun pulsante del click; se manca il BPM, la dicitura "BPM non impostato". | M | 15 |
-| RF-37 | Il click parte solo con il pulsante, mai da solo quando si avanza o si apre un brano. | M | 17 |
+| RF-37 | Il click parte da solo quando si apre la vista di un brano (dalla scaletta, con Avanti, con gli swipe o alla ripresa), in ogni modalità, se in Impostazioni il click nel Live è "Subito". Con "Col pulsante" parte solo toccando il pulsante. Il pulsante lo ferma e lo fa ripartire. | M | 17 |
+| RF-38 | In Impostazioni la scelta "Il click nel Live": Subito (predefinita) o Col pulsante. Resta sul telefono e non viaggia con i file esportati. | M | 17 |
 | RF-39 | Il click esce dall'uscita audio attiva del telefono: cuffia cablata o Bluetooth. Nessuna uscita dedicata. | M | 17 |
 | RF-3B | Se la cuffia si scollega durante il click (evento "audio becoming noisy" di Android), il click si ferma subito. | M | 24 |
 | RF-3A | Numero di battute dell'attacco configurabile (default 2). **(proposta)** | C | 15 |

@@ -1,5 +1,5 @@
 import { type ReactElement, useMemo, useState } from 'react'
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
+import { Alert, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 
 import {
   BORDER_THIN,
@@ -14,36 +14,67 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { SwipeToDelete } from '../../ui/SwipeToDelete'
 import { TabHeader } from '../../ui/TabHeader'
 import { useLoaded } from '../../ui/useLoaded'
 import type { Song } from './brani.types'
 import { findSongs } from './search'
-import { CLICK_MODE_LABELS, tempoLine } from './songLabels'
+import { CLICK_MODE_LABELS, songRemovalMessage, tempoLine } from './songLabels'
 import type { SongRepository } from './songRepository'
 
 type Props = {
   repository: SongRepository
   /** Changes when the list comes back into view, to reload the archive. */
   reloadKey: number
+  /** RF-02: how many setlists contain the song. */
+  countSetlists: (songId: number) => Promise<number>
   onOpen: (id: number) => void
   onCreate: () => void
 }
 
-/** RF-03: the song archive in alphabetical order, with search. */
+/** RF-03, RF-08: the song archive in alphabetical order, with search; swipe to delete. */
 export const SongListScreen = (
-  { repository, reloadKey, onOpen, onCreate }: Props,
+  { repository, reloadKey, countSetlists, onOpen, onCreate }: Props,
 ): ReactElement => {
-  const state = useLoaded(repository.list, reloadKey)
+  // Each deletion reads the archive again, as coming back to the list does.
+  const [removals, setRemovals] = useState(0)
+  const [failure, setFailure] = useState<string | null>(null)
+  const state = useLoaded(repository.list, reloadKey + removals)
   const [query, setQuery] = useState('')
   const songs = useMemo(
     () => (state.status === 'ready' ? findSongs(state.value, query) : []),
     [state, query],
   )
 
+  const confirmRemove = async (song: Song) => {
+    setFailure(null)
+    const count = await countSetlists(song.id).catch(() => null)
+    Alert.alert('Eliminare il brano?', songRemovalMessage(song.title, count), [
+      { text: 'Annulla', style: 'cancel' },
+      {
+        text: 'Elimina',
+        style: 'destructive',
+        onPress: () => {
+          repository.remove(song.id).then(
+            () => {
+              setRemovals((done) => done + 1)
+            },
+            () => {
+              setFailure('Non riesco a eliminare il brano. Riprova.')
+            },
+          )
+        },
+      },
+    ])
+  }
+
   const renderSong = ({ item }: { item: Song }): ReactElement => (
-    <Pressable
-      accessibilityRole="button"
+    <SwipeToDelete
       accessibilityLabel={`${item.title}, ${tempoLine(item)}, click ${CLICK_MODE_LABELS[item.clickMode]}`}
+      name={item.title}
+      onDelete={() => {
+        void confirmRemove(item)
+      }}
       onPress={() => {
         onOpen(item.id)
       }}
@@ -54,7 +85,7 @@ export const SongListScreen = (
         <Text style={styles.songTempo}>{tempoLine(item)}</Text>
       </View>
       <Text style={styles.songMode}>{CLICK_MODE_LABELS[item.clickMode]}</Text>
-    </Pressable>
+    </SwipeToDelete>
   )
 
   const emptyMessage = (): string => {
@@ -90,6 +121,9 @@ export const SongListScreen = (
         style={styles.search}
         value={query}
       />
+      {failure !== null && (
+        <Text accessibilityLiveRegion="polite" style={styles.error}>{failure}</Text>
+      )}
       <FlatList
         contentContainerStyle={styles.list}
         data={songs}
@@ -139,4 +173,5 @@ const styles = StyleSheet.create({
   songTempo: { color: COLORS.muted, fontSize: FONT_SIZE_LABEL },
   songMode: { color: COLORS.muted, fontSize: FONT_SIZE_LABEL },
   empty: { color: COLORS.muted, fontSize: FONT_SIZE_BODY, paddingVertical: SPACING_XL },
+  error: { color: COLORS.danger, fontSize: FONT_SIZE_BODY },
 })

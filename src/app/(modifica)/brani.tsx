@@ -9,13 +9,14 @@ import { COLORS } from '../../theme/theme.constants'
 
 /** Route "/brani": the song archive. */
 const BraniRoute = (): ReactElement => {
-  const { songs } = useDependencies()
+  const { songs, setlists } = useDependencies()
   // Back from the song form: read the archive again.
   const reloadKey = useFocusReloadKey()
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.background }}>
       <SongListScreen
+        countSetlists={setlists.countContaining}
         onCreate={() => {
           router.push('/brano/nuovo')
         }}

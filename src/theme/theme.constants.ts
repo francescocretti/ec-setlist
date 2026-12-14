@@ -47,6 +47,9 @@ export const BORDER_THICK = 2
 /** RNF-05: minimum touch target in dp. */
 export const MIN_TOUCH_TARGET = 48
 
+/** The "Elimina" button a swipe uncovers in a list row, in dp. */
+export const SWIPE_ACTION_WIDTH = 96
+
 /** The gold bar that marks what comes next on stage, in dp. */
 export const STAGE_ACCENT_BAR = 4
 

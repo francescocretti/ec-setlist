@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
 import type { SongRepository } from '../brani/songRepository'
+import type { ClickStart } from '../impostazioni/impostazioni.types'
+import { DEFAULT_SETTINGS } from '../impostazioni/settings'
+import type { SettingsRepository } from '../impostazioni/settingsRepository'
 import type { SetlistRepository } from '../scalette/setlistRepository'
 import { clampPosition, toLiveSetlist } from './live'
 import type { LiveSetlist } from './live.types'
@@ -9,7 +12,7 @@ import type { LiveSessionRepository } from './liveSessionRepository'
 type LiveState
   = | { status: 'loading' }
     | { status: 'missing' }
-    | { status: 'ready', setlist: LiveSetlist, position: number }
+    | { status: 'ready', setlist: LiveSetlist, position: number, clickStart: ClickStart }
 
 export type LiveControls = {
   state: LiveState
@@ -23,6 +26,7 @@ type Sources = {
   setlists: SetlistRepository
   songs: SongRepository
   sessions: LiveSessionRepository
+  settings: SettingsRepository
 }
 
 // On stage, a resume point that failed to save must not stop the show: the
@@ -32,9 +36,10 @@ const ignore = (): void => undefined
 /**
  * The Live of one setlist, read once on the way in (RF-00). It resumes from
  * the saved item when the saved Live is this one, otherwise from the first.
+ * The preferences cannot change during the Live, so they are read here too.
  */
 export const useLiveSession = (
-  { setlists, songs, sessions }: Sources,
+  { setlists, songs, sessions, settings }: Sources,
   setlistId: number,
 ): LiveControls => {
   const [state, setState] = useState<LiveState>({ status: 'loading' })
@@ -42,10 +47,12 @@ export const useLiveSession = (
   useEffect(() => {
     let current = true
     const load = async (): Promise<LiveState> => {
-      const [setlist, archive, saved] = await Promise.all([
+      const [setlist, archive, saved, preferences] = await Promise.all([
         setlists.get(setlistId),
         songs.list(),
         sessions.get().catch(() => null),
+        // Unreadable preferences must not stop the show: the defaults apply.
+        settings.get().catch(() => DEFAULT_SETTINGS),
       ])
       if (setlist === null) {
         return { status: 'missing' }
@@ -55,7 +62,7 @@ export const useLiveSession = (
         return { status: 'missing' }
       }
       const position = saved?.setlistId === setlistId ? clampPosition(saved.position, live) : 0
-      return { status: 'ready', setlist: live, position }
+      return { status: 'ready', setlist: live, position, clickStart: preferences.clickStart }
     }
     load().then(
       (loaded) => {
@@ -72,7 +79,7 @@ export const useLiveSession = (
     return () => {
       current = false
     }
-  }, [setlists, songs, sessions, setlistId])
+  }, [setlists, songs, sessions, settings, setlistId])
 
   // Every current item is saved, the first one included (RF-2A).
   const position = state.status === 'ready' ? state.position : null
