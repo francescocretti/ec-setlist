@@ -34,6 +34,7 @@ Ogni decisione ha una data (AAAA-MM-GG) e una descrizione. Le decisioni non si c
 - **2026-12-06 · Barra in basso con due voci, Scalette e Brani, con le icone.** Altro diventa Impostazioni, aperte da un ingranaggio in alto a destra; lì resta la prova del metronomo per le prove rimandate.
 - **2026-12-06 · Stesso aspetto per le cose simili:** link "‹ …" in alto in tutte le schermate di Modifica aperte da un'altra.
 - **2026-12-06 · Nel Live il brano dopo si vede di più:** crema, più grande, con la barra oro e "DOPO" in oro.
+- **2026-12-14 · Il click del Live parte subito, se non si sceglie altrimenti.** Sostituisce la decisione del 2026-12-05 "Il click parte solo con il pulsante", dopo il feedback dei soci. In Impostazioni "Il click nel Live" è Subito (predefinito) o Col pulsante. Con Subito il click parte in ogni modalità, Attacco e Continuo, appena si apre la vista di un brano, anche senza cuffia; se la cuffia si scollega durante il click resta lo stop di RF-3B. Il pulsante ferma e fa ripartire il click.
 
 ## Dati
 

@@ -1,13 +1,19 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native'
 
 import { createMemorySongRepository } from '../brani/test/memorySongRepository'
+import type { SettingsRepository } from '../impostazioni/settingsRepository'
+import { createMemorySettingsRepository } from '../impostazioni/test/memorySettingsRepository'
 import { createMemorySetlistRepository } from '../scalette/test/memorySetlistRepository'
 import type { LiveSession } from './live.types'
 import { COVO_ITEMS, COVO_SONGS } from './test/liveFixtures'
 import { createMemoryLiveSessionRepository } from './test/memoryLiveSessionRepository'
 import { useLiveSession } from './useLiveSession'
 
-const setUp = async (saved: LiveSession | null = null, setlistId = 1) => {
+const setUp = async (
+  saved: LiveSession | null = null,
+  setlistId = 1,
+  settings: SettingsRepository = createMemorySettingsRepository(),
+) => {
   const sources = {
     songs: createMemorySongRepository(COVO_SONGS),
     setlists: createMemorySetlistRepository([
@@ -15,6 +21,7 @@ const setUp = async (saved: LiveSession | null = null, setlistId = 1) => {
       { name: 'Vuota', date: null, venue: '' },
     ]),
     sessions: createMemoryLiveSessionRepository(saved),
+    settings,
   }
   const { result } = await renderHook(() => useLiveSession(sources, setlistId))
   await waitFor(() => {
@@ -26,7 +33,27 @@ const setUp = async (saved: LiveSession | null = null, setlistId = 1) => {
 const positionOf = (state: ReturnType<typeof useLiveSession>['state']) =>
   state.status === 'ready' ? state.position : null
 
+const clickStartOf = (state: ReturnType<typeof useLiveSession>['state']) =>
+  state.status === 'ready' ? state.clickStart : null
+
 describe('useLiveSession', () => {
+  it('reads when the click starts on the way in', async () => {
+    const { result } = await setUp(null, 1, createMemorySettingsRepository({ clickStart: 'pulsante' }))
+
+    expect(clickStartOf(result.current.state)).toBe('pulsante')
+  })
+
+  it('starts the click with the song when the preferences cannot be read', async () => {
+    const broken: SettingsRepository = {
+      get: () => Promise.reject(new Error('disk')),
+      save: () => Promise.resolve(),
+    }
+    const { result } = await setUp(null, 1, broken)
+
+    expect(positionOf(result.current.state)).toBe(0)
+    expect(clickStartOf(result.current.state)).toBe('subito')
+  })
+
   it('starts from the first item and saves it', async () => {
     const { result, sessions } = await setUp()
 
@@ -81,6 +108,7 @@ describe('useLiveSession', () => {
       songs: createMemorySongRepository(COVO_SONGS),
       setlists: createMemorySetlistRepository([{ name: 'Covo', date: null, venue: '', items: COVO_ITEMS }]),
       sessions,
+      settings: createMemorySettingsRepository(),
     }
     const { result } = await renderHook(() => useLiveSession(sources, 1))
     await waitFor(() => {

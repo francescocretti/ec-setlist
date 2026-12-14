@@ -4,12 +4,14 @@ import { createFakeMetronome } from '../metronomo/test/fakeMetronome'
 import { LiveSongScreen } from './LiveSongScreen'
 import { COVO } from './test/liveFixtures'
 
-const renderSong = async (position: number) => {
+// Most cases are about the button: the click waits for it.
+const renderSong = async (position: number, autoStartClick = false) => {
   const fake = createFakeMetronome()
   const onMove = jest.fn()
   const onShowSetlist = jest.fn()
   const view = await render(
     <LiveSongScreen
+      autoStartClick={autoStartClick}
       metronome={fake.metronome}
       onMove={onMove}
       onShowSetlist={onShowSetlist}
@@ -89,7 +91,7 @@ describe('LiveSongScreen', () => {
   })
 
   describe('click', () => {
-    it('never starts by itself, then plays the count-in of the song', async () => {
+    it('waits for the button when told so, then plays the count-in of the song', async () => {
       const { metronome } = await renderSong(0)
       expect(metronome.start).not.toHaveBeenCalled()
 
@@ -118,6 +120,7 @@ describe('LiveSongScreen', () => {
 
       await view.rerender(
         <LiveSongScreen
+          autoStartClick={false}
           metronome={metronome}
           onMove={jest.fn()}
           onShowSetlist={jest.fn()}
@@ -128,6 +131,62 @@ describe('LiveSongScreen', () => {
 
       expect(metronome.stop).toHaveBeenCalled()
       expect(screen.getByRole('button', { name: 'Avvia il CLICK · Continuo' })).toBeOnTheScreen()
+    })
+
+    describe('starting as soon as the song opens (RF-37)', () => {
+      it('plays the count-in of the song, then the button stops it', async () => {
+        const { metronome } = await renderSong(0, true)
+
+        expect(metronome.start)
+          .toHaveBeenCalledWith({ pulsesPerMinute: 120, accents: [2, 0, 0, 0] }, 2)
+        expect(metronome.start).toHaveBeenCalledTimes(1)
+
+        await press('Ferma il click')
+
+        expect(metronome.stop).toHaveBeenCalled()
+        expect(screen.getByRole('button', { name: 'Avvia il CLICK · Attacco ×2' }))
+          .toBeOnTheScreen()
+      })
+
+      it('plays a continuous click too', async () => {
+        const { metronome } = await renderSong(1, true)
+
+        expect(metronome.start).toHaveBeenCalledWith(expect.anything(), 0)
+        expect(screen.getByRole('button', { name: 'Ferma il click' })).toBeOnTheScreen()
+      })
+
+      it('stops the click of the song before and starts the next one', async () => {
+        const { metronome, view } = await renderSong(0, true)
+        const calls: string[] = []
+        metronome.stop.mockImplementation(() => calls.push('stop'))
+        metronome.start.mockImplementation(() => {
+          calls.push('start')
+          return true
+        })
+
+        await view.rerender(
+          <LiveSongScreen
+            autoStartClick
+            metronome={metronome}
+            onMove={jest.fn()}
+            onShowSetlist={jest.fn()}
+            position={1}
+            setlist={COVO}
+          />,
+        )
+
+        expect(calls).toEqual(['stop', 'start'])
+        expect(metronome.start).toHaveBeenLastCalledWith(expect.anything(), 0)
+      })
+
+      it.each([
+        ['a separator', 2],
+        ['a song without a BPM', 3],
+      ])('starts nothing for %s', async (_name, position) => {
+        const { metronome } = await renderSong(position, true)
+
+        expect(metronome.start).not.toHaveBeenCalled()
+      })
     })
 
     it('stops and says so when the headphones are unplugged', async () => {

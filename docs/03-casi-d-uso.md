@@ -50,7 +50,7 @@ Il Live ha due viste: la **vista scaletta** (la scaletta completa, come quella d
 - **Attacco:** 2 battute al BPM e al metro del brano, primo battito accentato, poi si ferma da solo;
 - **Continuo:** click senza fine, finché non si tocca di nuovo il pulsante.
 
-Il click parte solo con il pulsante, mai da solo quando si avanza. Nel live non si regola niente: BPM, metro e modalità sono quelli del brano. Il tempo resta esatto anche dopo molti minuti di continuo (metronomo nativo, senza deriva). Il click esce in cuffia (cablata o Bluetooth) e lo sente solo chi usa l'app. Insieme al suono, un indicatore visivo dei battiti. Se il brano non ha click, il pulsante non c'è.
+Il click parte da solo appena si apre il brano; chi lo preferisce sceglie in Impostazioni che parta solo col pulsante (decisione del 2026-12-14). Il pulsante lo ferma e lo fa ripartire. Nel live non si regola niente: BPM, metro e modalità sono quelli del brano. Il tempo resta esatto anche dopo molti minuti di continuo (metronomo nativo, senza deriva). Il click esce in cuffia (cablata o Bluetooth) e lo sente solo chi usa l'app. Insieme al suono, un indicatore visivo dei battiti. Se il brano non ha click, il pulsante non c'è.
 
 **CU-18 · Fermare il click e cambiare brano.** Passare a un altro brano o tornare alla scaletta ferma il click (proposta).
 

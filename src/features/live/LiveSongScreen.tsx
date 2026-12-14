@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react'
+import { type ReactElement, useEffect, useMemo } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 import type { Song } from '../brani/brani.types'
@@ -32,6 +32,8 @@ import { useSwipe } from './swipe'
 
 type Props = {
   setlist: LiveSetlist
+  /** RF-37: the click starts as soon as the song opens. */
+  autoStartClick: boolean
   position: number
   metronome: MetronomePort
   onMove: (position: number) => void
@@ -49,10 +51,23 @@ const NOTICES = {
   rejected: 'Errore audio: click fermato.',
 } as const
 
-/** RF-30..RF-37: the one click button of a song, its dots and notices. */
-const SongClick = ({ song, metronome }: { song: Song, metronome: MetronomePort }): ReactElement => {
-  const click = liveClick(song)
+type SongClickProps = { song: Song, metronome: MetronomePort, autoStart: boolean }
+
+/**
+ * RF-30..RF-37: the one click button of a song, its dots and notices. Each
+ * song mounts its own: with `autoStart` the click starts when it mounts, and
+ * the button stops it and starts it again.
+ */
+const SongClick = ({ song, metronome, autoStart }: SongClickProps): ReactElement => {
+  // The song of a Live never changes (RF-00): one click, and one start.
+  const click = useMemo(() => liveClick(song), [song])
   const session = useClickSession(metronome, click?.pattern ?? NO_PATTERN)
+  const { play } = session
+  useEffect(() => {
+    if (autoStart && click !== null) {
+      play(click.pattern, click.bars)
+    }
+  }, [autoStart, click, play])
   if (click === null) {
     return <View />
   }
@@ -93,7 +108,7 @@ const SongClick = ({ song, metronome }: { song: Song, metronome: MetronomePort }
  * button for it). Each item is its own view: leaving it stops the click.
  */
 export const LiveSongScreen = (
-  { setlist, position, metronome, onMove, onShowSetlist }: Props,
+  { setlist, autoStartClick, position, metronome, onMove, onShowSetlist }: Props,
 ): ReactElement => {
   const item = setlist.items[position]
   const last = isLast(setlist, position)
@@ -163,7 +178,12 @@ export const LiveSongScreen = (
                 <Text style={styles.notes}>{item.song.notes}</Text>
               </ScrollView>
             )}
-            <SongClick key={position} metronome={metronome} song={item.song} />
+            <SongClick
+              key={position}
+              autoStart={autoStartClick}
+              metronome={metronome}
+              song={item.song}
+            />
           </>
         )}
       </View>

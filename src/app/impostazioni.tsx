@@ -17,12 +17,16 @@ import {
 } from '../theme/theme.constants'
 import { DataRows } from '../features/dati/DataRows'
 import { exportArchive } from '../features/dati/exportData'
+import { ClickStartSetting } from '../features/impostazioni/ClickStartSetting'
 import { useDependencies } from '../root/dependencies'
 import { BackLink } from '../ui/BackLink'
 
-/** Route "/impostazioni": from the gear of Modifica; data, tools and the app version. */
+/**
+ * Route "/impostazioni": from the gear of Modifica; the Live click, data,
+ * tools and the app version.
+ */
 const ImpostazioniRoute = (): ReactElement => {
-  const { data, files } = useDependencies()
+  const { data, files, settings } = useDependencies()
   const appVersion = Constants.expoConfig?.version ?? ''
   return (
     <SafeAreaView style={styles.screen}>
@@ -34,6 +38,7 @@ const ImpostazioniRoute = (): ReactElement => {
           to="indietro"
         />
         <Text accessibilityRole="header" style={styles.title}>Impostazioni</Text>
+        <ClickStartSetting repository={settings} />
         <DataRows
           onExport={() => exportArchive({ data, files, appVersion })}
           onImport={() => {

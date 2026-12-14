@@ -47,7 +47,7 @@ Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, o
 - Scaletta: nome, data, luogo; elenco numerato dei brani con maniglia per trascinarli; "+ Aggiungi brani" (selezione multipla dall'archivio, con ricerca e "+ Nuovo brano"); "+ Separatore" (proposta); Condividi (manda la scaletta e i suoi brani come file), Duplica, Elimina; in fondo il pulsante rosa grande "Avvia live".
 
 ### Impostazioni e Importa
-- Impostazioni: "Esporta tutto" apre il menu di condivisione di Android con il file di tutti i dati; "Importa da file" apre Importa.
+- Impostazioni: "Il click nel Live", con le opzioni Subito (predefinita) e Col pulsante; "Esporta tutto" apre il menu di condivisione di Android con il file di tutti i dati; "Importa da file" apre Importa.
 - Importa: "Scegli il file" apre il selettore di sistema. Da WhatsApp, Telegram o il file manager si arriva qui anche con Condividi → EC Setlist, e l'anteprima del file ricevuto si apre subito. Un file non valido dice cosa non va e non cambia niente. Poi l'anteprima: scelta tra "Unisci ai miei" e "Sostituisci tutto"; per unire, riquadri con brani nuovi, brani che cambiano (e cosa cambia), scalette nuove e scalette sostituite; per sostituire, quanti brani e scalette si cancellano e quanti arrivano. "Importa" (con seconda conferma per sostituire) e "Annulla". Alla fine il riepilogo e "Fine", che torna alle scalette.
 
 ## Live
@@ -94,7 +94,7 @@ La scaletta di carta, in grande: numero, titolo, BPM e metro per ogni brano; il 
 - **‹ Scaletta** in alto torna alla vista scaletta (e ferma il click).
 - **Swipe** a sinistra = Avanti, a destra = precedente, su tutta l'area del brano. Niente pulsante ‹ (decisione del 2026-12-06).
 - **Battiti:** un pallino per tempo della battuta; il primo è oro e lampeggia più forte. Con l'attacco, sotto i pallini il conto "1 · 2" delle battute.
-- **Pulsante Click:** parte solo quando lo si tocca, mai da solo all'apertura del brano. Dice la modalità del brano. Toccato durante il click, lo ferma. Nel live non ci sono controlli del metronomo: BPM, metro e modalità si cambiano solo in Modifica.
+- **Pulsante Click:** il click parte da solo all'apertura del brano; con "Col pulsante" in Impostazioni parte solo quando lo si tocca (decisione del 2026-12-14). Dice la modalità del brano. Toccato durante il click, lo ferma; toccato di nuovo, lo fa ripartire. Nel live non ci sono controlli del metronomo: BPM, metro e modalità si cambiano solo in Modifica.
 - **Note lunghe:** il testo si riduce fino a un minimo, poi scorre; l'interfaccia non deve mai spingere fuori Avanti.
 - **Separatore:** schermata con l'etichetta grande ("PAUSA") e il brano dopo; niente click.
 - **Fine:** dopo l'ultimo brano "DOPO" dice "Fine"; Avanti è spento.

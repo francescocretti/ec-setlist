@@ -4,7 +4,7 @@ Lo stato di ogni domanda viene aggiornato qui. Le risposte chiuse finiscono in [
 
 ## Sul palco
 
-Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo con il pulsante, tutto in verticale, salto a un brano dalla vista scaletta.
+Chiuse il 2026-12-05 (vedi decisioni): uscita del click in cuffia, click solo con il pulsante (cambiata il 2026-12-14: parte subito, con la scelta in Impostazioni), tutto in verticale, salto a un brano dalla vista scaletta.
 
 1. **Protezione dai tocchi involontari**: serve un blocco? (Proposta: no blocco, lo swipe richiede un movimento deciso e lo swipe indietro rimedia a un errore.)
 2. **Segno dei brani già suonati:** Chiusa il 2026-12-06 (vedi decisioni).

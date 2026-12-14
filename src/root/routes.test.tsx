@@ -24,6 +24,7 @@ import { createMemorySongRepository } from '../features/brani/test/memorySongRep
 import { EMPTY_SONG } from '../features/brani/song'
 import { createFakeFiles } from '../features/dati/test/fakeFiles'
 import { createMemoryDataTransfer } from '../features/dati/test/memoryDataTransfer'
+import { createMemorySettingsRepository } from '../features/impostazioni/test/memorySettingsRepository'
 import { writeTransfer } from '../features/dati/transferFile'
 import type { LiveSession } from '../features/live/live.types'
 import { createMemoryLiveSessionRepository } from '../features/live/test/memoryLiveSessionRepository'
@@ -71,6 +72,7 @@ const start = async (initialUrl: string, saved: LiveSession | null = null) => {
   mockDependencies = {
     metronome: createFakeMetronome().metronome,
     liveSessions,
+    settings: createMemorySettingsRepository(),
     songs,
     setlists,
     data: createMemoryDataTransfer(songs, setlists, liveSessions),

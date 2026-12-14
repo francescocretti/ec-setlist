@@ -44,6 +44,11 @@ export const MIGRATIONS: readonly string[] = [
     position INTEGER NOT NULL CHECK (position >= 0),
     updated_at INTEGER NOT NULL
   )`,
+  // 4: the preferences of this phone (docs/features/click-subito/plan.md).
+  `CREATE TABLE settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  )`,
 ]
 
 type VersionRow = { user_version: number }
