@@ -30,6 +30,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-05 | Anteprima del click nel modulo del brano: ▶/■ suona con BPM, metro e modalità correnti, anche non salvati, con lo stesso motore e gli stessi suoni del Live e l'indicatore dei battiti. | M | 02b |
 | RF-06 | Durante l'anteprima, un cambio di BPM o metro si applica dall'inizio della battuta successiva, senza fermare il click e senza scatti. | M | 02b |
 | RF-07 | L'anteprima si ferma salvando, annullando, uscendo dal modulo o mandando l'app in secondo piano. | M | 02b |
+| RF-08 | Nell'archivio, uno swipe a sinistra su un brano mostra "Elimina", che porta alla conferma di RF-02. Con TalkBack la riga ha l'azione "Elimina". | S | 04 |
 
 ### Scalette
 
@@ -41,6 +42,7 @@ Ogni requisito ha un ID stabile, una priorità e il caso d'uso da cui nasce. Pri
 | RF-13 | Separatori con etichetta (Pausa, Bis, Set 2, libera). | M | 08 |
 | RF-14 | Elenco delle scalette, più recente in alto, con nome, data e numero di brani. | M | 11 |
 | RF-15 | Durata stimata della scaletta. **(proposta, richiede il campo durata)** | C | — |
+| RF-16 | Nell'elenco delle scalette, uno swipe a sinistra su una scaletta mostra "Elimina", che porta alla conferma. Con TalkBack la riga ha l'azione "Elimina". | S | 10 |
 
 ### Live
 

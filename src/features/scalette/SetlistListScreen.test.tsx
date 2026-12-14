@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native'
+import { act, fireEvent, render, screen } from '@testing-library/react-native'
+import { Alert, type AlertButton } from 'react-native'
 
 import { SetlistListScreen } from './SetlistListScreen'
 import type { SetlistRepository } from './setlistRepository'
@@ -74,5 +75,65 @@ describe('SetlistListScreen', () => {
     await renderList(repository)
 
     expect(await screen.findByText('Non riesco a leggere le scalette.')).toBeOnTheScreen()
+  })
+
+  describe('deleting with a swipe (RF-16)', () => {
+    const answer = (choice: AlertButton['style']) =>
+      jest.spyOn(Alert, 'alert').mockImplementation((_title, _message, buttons) => {
+        buttons?.find((button) => button.style === choice)?.onPress?.()
+      })
+
+    afterEach(() => {
+      jest.restoreAllMocks()
+    })
+
+    it('asks first, then deletes the setlist', async () => {
+      const alert = answer('destructive')
+      const repository = createMemorySetlistRepository([
+        { name: 'Covo', date: null, venue: '' },
+        { name: 'Estragon', date: null, venue: '' },
+      ])
+      await renderList(repository)
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Elimina Covo' }))
+
+      expect(alert).toHaveBeenCalledWith(
+        'Eliminare la scaletta?',
+        '"Covo" sarà eliminata. I brani restano nell\'archivio.',
+        expect.anything(),
+      )
+      expect(repository.setlists().map((setlist) => setlist.name)).toEqual(['Estragon'])
+      expect(await screen.findByText('Estragon')).toBeOnTheScreen()
+      expect(screen.queryByText('Covo')).toBeNull()
+    })
+
+    it('offers the same to TalkBack as an action of the row', async () => {
+      const alert = answer('cancel')
+      const repository = createMemorySetlistRepository([{ name: 'Covo', date: null, venue: '' }])
+      await renderList(repository)
+
+      await fireEvent(
+        await screen.findByRole('button', { name: /^Covo,/ }),
+        'accessibilityAction',
+        { nativeEvent: { actionName: 'delete' } },
+      )
+
+      expect(alert).toHaveBeenCalledWith('Eliminare la scaletta?', expect.any(String), expect.anything())
+      expect(repository.setlists()).toHaveLength(1)
+    })
+
+    it('says so when the deletion fails', async () => {
+      answer('destructive')
+      const repository = createMemorySetlistRepository([{ name: 'Covo', date: null, venue: '' }])
+      repository.remove = () => Promise.reject(new Error('disk'))
+      await renderList(repository)
+
+      await fireEvent.press(await screen.findByRole('button', { name: 'Elimina Covo' }))
+      await act(async () => {
+        await Promise.resolve()
+      })
+
+      expect(await screen.findByText('Non riesco a eliminare la scaletta. Riprova.')).toBeOnTheScreen()
+    })
   })
 })

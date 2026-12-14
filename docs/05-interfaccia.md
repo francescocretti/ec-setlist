@@ -33,6 +33,7 @@ Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, o
 ### Brani
 - Elenco alfabetico, una riga per brano: titolo, poi "120 · 4/4" in grigio, a destra l'icona della modalità del click.
 - Ricerca in alto, pulsante "+ Brano".
+- Swipe a sinistra su una riga: compare "Elimina" (bordo e testo rossi), che chiede conferma come nel modulo.
 
 ### Brano (modulo)
 - Titolo.
@@ -43,7 +44,7 @@ Stile ec-cash: tema scuro, card con bordi tenui, rosa per l'azione principale, o
 - Note: testo libero, consigliate 3–4 righe (nel live si leggono da lontano): accordatura, capotasto, suono, cambi di tempo.
 
 ### Scalette
-- Elenco: nome, data e luogo, numero di brani. La più recente in alto.
+- Elenco: nome, data e luogo, numero di brani. La più recente in alto. Swipe a sinistra su una riga: compare "Elimina", che chiede conferma.
 - Scaletta: nome, data, luogo; elenco numerato dei brani con maniglia per trascinarli; "+ Aggiungi brani" (selezione multipla dall'archivio, con ricerca e "+ Nuovo brano"); "+ Separatore" (proposta); Condividi (manda la scaletta e i suoi brani come file), Duplica, Elimina; in fondo il pulsante rosa grande "Avvia live".
 
 ### Impostazioni e Importa

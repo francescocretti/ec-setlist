@@ -19,3 +19,25 @@ jest.mock('react-native-reorderable-list', () => {
     useReorderableDrag: () => () => undefined,
   }
 })
+
+// The swipeable row runs on Reanimated worklets too: here its actions are
+// always shown next to the row. Swiping is checked by hand on a device.
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
+  const { createElement } = require('react')
+  const { View } = require('react-native')
+  const shared = { value: 0 }
+  const methods = {
+    close: () => undefined,
+    openLeft: () => undefined,
+    openRight: () => undefined,
+    reset: () => undefined,
+  }
+  const Swipeable = ({ children, renderLeftActions, renderRightActions }) => createElement(
+    View,
+    null,
+    renderLeftActions?.(shared, shared, methods),
+    children,
+    renderRightActions?.(shared, shared, methods),
+  )
+  return { __esModule: true, default: Swipeable }
+})

@@ -10,3 +10,7 @@ export const whenAndWhere = (details: SetlistDetails): string =>
 /** "1 brano", "14 brani". */
 export const songCountLabel = (count: number): string =>
   count === 1 ? '1 brano' : `${String(count)} brani`
+
+/** The confirmation before deleting a setlist (RF-10). */
+export const setlistRemovalMessage = (name: string): string =>
+  `"${name}" sarà eliminata. I brani restano nell'archivio.`

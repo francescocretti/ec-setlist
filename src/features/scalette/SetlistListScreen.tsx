@@ -1,5 +1,5 @@
-import { type ReactElement, useMemo } from 'react'
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
+import { type ReactElement, useMemo, useState } from 'react'
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native'
 
 import {
   BORDER_THIN,
@@ -15,11 +15,12 @@ import {
   SPACING_XL,
   SPACING_XS,
 } from '../../theme/theme.constants'
+import { SwipeToDelete } from '../../ui/SwipeToDelete'
 import { TabHeader } from '../../ui/TabHeader'
 import { useLoaded } from '../../ui/useLoaded'
 import type { SetlistSummary } from './scalette.types'
 import { sortSetlists } from './setlist'
-import { songCountLabel, whenAndWhere } from './setlistLabels'
+import { setlistRemovalMessage, songCountLabel, whenAndWhere } from './setlistLabels'
 import type { SetlistRepository } from './setlistRepository'
 
 type Props = {
@@ -32,23 +33,53 @@ type Props = {
   onLive: () => void
 }
 
-/** RF-14: the setlists, latest first, with date, venue and number of songs. */
+/**
+ * RF-14, RF-16: the setlists, latest first, with date, venue and number of
+ * songs; swipe to delete.
+ */
 export const SetlistListScreen = (
   { repository, reloadKey, onOpen, onCreate, onLive }: Props,
 ): ReactElement => {
-  const state = useLoaded(repository.list, reloadKey)
+  // Each deletion reads the list again, as coming back to it does.
+  const [removals, setRemovals] = useState(0)
+  const [failure, setFailure] = useState<string | null>(null)
+  const state = useLoaded(repository.list, reloadKey + removals)
   const setlists = useMemo(
     () => (state.status === 'ready' ? sortSetlists(state.value) : []),
     [state],
   )
 
+  const confirmRemove = (setlist: SetlistSummary) => {
+    setFailure(null)
+    Alert.alert('Eliminare la scaletta?', setlistRemovalMessage(setlist.name), [
+      { text: 'Annulla', style: 'cancel' },
+      {
+        text: 'Elimina',
+        style: 'destructive',
+        onPress: () => {
+          repository.remove(setlist.id).then(
+            () => {
+              setRemovals((done) => done + 1)
+            },
+            () => {
+              setFailure('Non riesco a eliminare la scaletta. Riprova.')
+            },
+          )
+        },
+      },
+    ])
+  }
+
   const renderSetlist = ({ item }: { item: SetlistSummary }): ReactElement => {
     const subtitle = whenAndWhere(item)
     const count = songCountLabel(item.songCount)
     return (
-      <Pressable
-        accessibilityRole="button"
+      <SwipeToDelete
         accessibilityLabel={[item.name, subtitle, count].filter((part) => part !== '').join(', ')}
+        name={item.name}
+        onDelete={() => {
+          confirmRemove(item)
+        }}
         onPress={() => {
           onOpen(item.id)
         }}
@@ -59,7 +90,7 @@ export const SetlistListScreen = (
           {subtitle !== '' && <Text style={styles.detail}>{subtitle}</Text>}
         </View>
         <Text style={styles.detail}>{count}</Text>
-      </Pressable>
+      </SwipeToDelete>
     )
   }
 
@@ -93,6 +124,9 @@ export const SetlistListScreen = (
           <Text style={styles.addText}>+ Scaletta</Text>
         </Pressable>
       </TabHeader>
+      {failure !== null && (
+        <Text accessibilityLiveRegion="polite" style={styles.error}>{failure}</Text>
+      )}
       <FlatList
         contentContainerStyle={styles.list}
         data={setlists}
@@ -139,4 +173,5 @@ const styles = StyleSheet.create({
   name: { color: COLORS.text, fontSize: FONT_SIZE_BODY, fontWeight: '700' },
   detail: { color: COLORS.muted, fontSize: FONT_SIZE_LABEL },
   empty: { color: COLORS.muted, fontSize: FONT_SIZE_BODY, paddingVertical: SPACING_XL },
+  error: { color: COLORS.danger, fontSize: FONT_SIZE_BODY },
 })
